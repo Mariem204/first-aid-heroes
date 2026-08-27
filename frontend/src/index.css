@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #061d42;
+  --color-navy-900: #0b2b59;
+  --color-navy-800: #103d75;
+  --color-hero-red: #e9251b;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #eef8ff;
+    color: var(--color-navy-950);
+    font-family: "Nunito", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
