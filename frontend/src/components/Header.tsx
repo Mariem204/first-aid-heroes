@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router-dom'
+import { languages } from '../data/i18n'
+import { useLanguage } from '../contexts/LanguageContext'
 
-const links = [['Accueil', '/'], ['Missions', '/missions'], ['Quiz', '/quiz'], ['Coloriages', '/coloring-books'], ['Boutique', '/shop'], ['À propos', '/about']] as const
+const links = ['/', '/missions', '/quiz', '/coloring-books', '/shop', '/about'] as const
 
 function Brand() {
   return <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label="First Aid Heroes, accueil">
@@ -9,16 +11,28 @@ function Brand() {
   </NavLink>
 }
 
-export function Header() {
-  return <header className="bg-white shadow-[0_2px_10px_rgba(18,63,112,0.08)]">
-    <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+type HeaderProps = { floating?: boolean }
+
+export function Header({ floating = false }: HeaderProps) {
+  const { language, setLanguage, text } = useLanguage()
+  const currentLanguage = languages.find((item) => item.value === language) ?? languages[0]
+
+  return <header className={floating ? 'absolute inset-x-0 top-0 z-30 pt-3 sm:pt-5' : 'bg-white shadow-[0_2px_10px_rgba(18,63,112,0.08)]'}>
+    <div className={`mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 sm:px-6 lg:px-8 ${floating ? 'mx-3 max-w-[calc(100%-1.5rem)] rounded-[22px] bg-white/95 shadow-[0_12px_30px_rgba(18,63,112,0.16)] ring-1 ring-white/80 backdrop-blur sm:mx-auto sm:max-w-[calc(100%-3rem)]' : ''}`}>
       <Brand />
-      <nav aria-label="Navigation principale" className="order-3 flex w-full justify-between gap-4 overflow-x-auto text-[11px] font-extrabold text-navy-950 md:order-none md:w-auto md:justify-start md:gap-7">
-        {links.map(([label, to]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `relative whitespace-nowrap py-2 ${isActive ? 'text-hero-red after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-hero-red' : 'hover:text-hero-red'}`}>{label}</NavLink>)}
+      <nav aria-label={text.header.navigation} className="order-3 flex w-full justify-between gap-4 overflow-x-auto text-[11px] font-extrabold text-navy-950 md:order-none md:w-auto md:justify-start md:gap-7">
+        {links.map((to, index) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `relative whitespace-nowrap py-2 ${isActive ? 'text-hero-red after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-hero-red' : 'hover:text-hero-red'}`}>{text.header.links[index]}</NavLink>)}
       </nav>
       <div className="flex items-center gap-2 text-[11px] font-extrabold">
-        <NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">Connexion</NavLink>
-        <NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">S'inscrire</NavLink>
+        <label className="flex items-center rounded-lg border border-sky-200 bg-white px-2 py-1 text-navy-800 shadow-sm">
+          <span className="sr-only">{text.header.language}</span>
+          <span aria-hidden="true" className="mr-1 text-sm">◎</span>
+          <select value={currentLanguage.value} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label={text.header.language} className="cursor-pointer appearance-none bg-transparent py-1 pr-1 font-black outline-none">
+            {languages.map((item) => <option key={item.value} value={item.value}>{item.shortLabel}</option>)}
+          </select>
+        </label>
+        <NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink>
+        <NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink>
       </div>
     </div>
   </header>
