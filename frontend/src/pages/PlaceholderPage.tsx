@@ -1,6 +1,6 @@
 import { useLanguage } from '../contexts/LanguageContext'
 
-type PlaceholderPageProps = { name: 'dashboard' | 'about' | 'notFound' }
+type PlaceholderPageProps = { name: 'dashboard' | 'notFound' }
 
 export function PlaceholderPage({ name }: PlaceholderPageProps) {
   const { page } = useLanguage()

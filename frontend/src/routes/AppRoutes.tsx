@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { MainLayout } from '../layouts/MainLayout'
+import { AboutPage } from '../pages/AboutPage'
 import { HomePage } from '../pages/HomePage'
 import { MissionsPage } from '../pages/MissionsPage'
 import { MissionDetailPage } from '../pages/MissionDetailPage'
@@ -33,7 +34,7 @@ export function AppRoutes() {
     <Route path="/profile" element={<ProfilePage />} />
     <Route path="/coloring-books" element={<ColoringPage />} />
     <Route path="/dashboard" element={<PlaceholderPage name="dashboard" />} />
-    <Route path="/about" element={<PlaceholderPage name="about" />} />
+    <Route path="/about" element={<AboutPage />} />
     <Route path="*" element={<PlaceholderPage name="notFound" />} />
   </Route></Routes></BrowserRouter>
 }

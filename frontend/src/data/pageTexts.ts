@@ -31,7 +31,7 @@ const fr = {
   },
   game: { musicOff: 'Couper la musique', musicOn: 'Mettre la musique', back: 'Les quiz', question: 'Question', time: 'Temps restant', right: 'Bravo !', wrong: 'Presque !', timeUp: 'Temps écoulé !', next: 'Question suivante', result: 'Voir mon résultat', finished: 'Quiz terminé !', perfect: 'Parfait, tu es un vrai héros !', score: 'Bonnes réponses :', again: 'Rejouer', lesson: 'Revoir la mission', alreadyEarned: 'Pièces déjà gagnées pour ce quiz.' },
   lessons: { steps: 'Ce que je fais', never: 'Ce que je ne fais jamais', remember: 'À retenir', yourTurn: 'À toi de jouer !', quiz: 'Faire le quiz', color: 'Colorier', photo: 'En vrai, ça ressemble à ça', source: 'Leçons simplifiées pour les enfants, d’après le référentiel « Formation aux premiers secours » du Croissant-Rouge Tunisien. Elles sont à lire avec un adulte et ne remplacent pas une formation.' },
-  placeholder: { soon: 'Cette page sera développée dans une prochaine étape.', dashboard: 'Mon tableau de bord', about: 'À propos de First Aid Heroes', notFound: 'Page introuvable', notFoundText: 'Cette page n’existe pas ou a été déplacée.' },
+  placeholder: { soon: 'Cette page sera développée dans une prochaine étape.', dashboard: 'Mon tableau de bord', notFound: 'Page introuvable', notFoundText: 'Cette page n’existe pas ou a été déplacée.' },
 }
 
 export type PageTexts = typeof fr
@@ -67,7 +67,7 @@ const en: PageTexts = {
   },
   game: { musicOff: 'Turn the music off', musicOn: 'Turn the music on', back: 'Quizzes', question: 'Question', time: 'Time left', right: 'Well done!', wrong: 'Almost!', timeUp: 'Time’s up!', next: 'Next question', result: 'See my result', finished: 'Quiz complete!', perfect: 'Perfect, you are a real hero!', score: 'Right answers:', again: 'Play again', lesson: 'Review the mission', alreadyEarned: 'You already earned the coins for this quiz.' },
   lessons: { steps: 'What I do', never: 'What I never do', remember: 'Remember', yourTurn: 'Your turn!', quiz: 'Take the quiz', color: 'Color', photo: 'What it looks like in real life', source: 'Lessons simplified for children, based on the Tunisian Red Crescent’s first aid training reference guide. Read them with an adult; they do not replace training.' },
-  placeholder: { soon: 'This page is coming soon.', dashboard: 'My dashboard', about: 'About First Aid Heroes', notFound: 'Page not found', notFoundText: 'This page does not exist or has been moved.' },
+  placeholder: { soon: 'This page is coming soon.', dashboard: 'My dashboard', notFound: 'Page not found', notFoundText: 'This page does not exist or has been moved.' },
 }
 
 // Arabe tunisien (derja), phrases courtes pour les enfants.
@@ -102,7 +102,7 @@ const ar: PageTexts = {
   },
   game: { musicOff: 'نحّي الموسيقى', musicOn: 'شغّل الموسيقى', back: 'الكويزات', question: 'السؤال', time: 'الوقت اللي بقى', right: 'برافو!', wrong: 'قريب!', timeUp: 'وفى الوقت!', next: 'السؤال الجاي', result: 'شوف النتيجة', finished: 'كمّلت الكويز!', perfect: 'ممتاز، إنتي بطل بالحق!', score: 'الأجوبة الصحيحة:', again: 'عاود العب', lesson: 'راجع المهمة', alreadyEarned: 'النقاط متاع الكويز هاذا ربحتهم قبل.' },
   lessons: { steps: 'شنوّة نعمل', never: 'شنوّة عمري ما نعمل', remember: 'ما تنساش', yourTurn: 'توّا دورك!', quiz: 'اعمل الكويز', color: 'لوّن', photo: 'هكّا تبان في الحقيقة', source: 'دروس مبسّطة للأطفال، مأخوذة من دليل التكوين في الإسعافات الأولية متاع الهلال الأحمر التونسي. اقراها مع حد كبير، وهي ما تعوّضش التكوين.' },
-  placeholder: { soon: 'الصفحة هاذي باش تحضر قريب.', dashboard: 'الصفحة متاعي', about: 'على أبطال الإسعافات', notFound: 'الصفحة ما لقيناهاش', notFoundText: 'الصفحة هاذي ما هيش موجودة ولا تبدّلت بلاصتها.' },
+  placeholder: { soon: 'الصفحة هاذي باش تحضر قريب.', dashboard: 'الصفحة متاعي', notFound: 'الصفحة ما لقيناهاش', notFoundText: 'الصفحة هاذي ما هيش موجودة ولا تبدّلت بلاصتها.' },
 }
 
 export const pageTexts: Record<Language, PageTexts> = { fr, en, ar }
