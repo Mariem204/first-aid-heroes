@@ -1,19 +1,33 @@
-export type HeroAvatar = {
-  id: string
-  name: string
-  personality: string
-  emoji: string
-  color: string
+import type { Language } from './i18n'
+
+export type HeroAvatarId =
+  | 'hero-girl' | 'hero-boy' | 'explorer' | 'doctor' | 'cyclist' | 'firefighter'
+  | 'paramedic' | 'lifeguard' | 'scientist' | 'pilot' | 'astronaut' | 'champion'
+
+export type HeroAvatar = { id: HeroAvatarId; points: number; name: Record<Language, string> }
+
+/** `points` : total de points à gagner aux quiz pour débloquer le héros (0 = disponible tout de suite). */
+export const heroAvatars: HeroAvatar[] = [
+  { id: 'hero-girl', points: 0, name: { fr: 'L’héroïne', en: 'Hero girl', ar: 'البطلة' } },
+  { id: 'hero-boy', points: 0, name: { fr: 'Le héros', en: 'Hero boy', ar: 'البطل' } },
+  { id: 'explorer', points: 0, name: { fr: 'L’explorateur', en: 'Explorer', ar: 'المستكشف' } },
+  { id: 'doctor', points: 200, name: { fr: 'La docteure', en: 'Doctor', ar: 'الطبيبة' } },
+  { id: 'cyclist', points: 400, name: { fr: 'La cycliste', en: 'Cyclist', ar: 'بطلة البسكلات' } },
+  { id: 'firefighter', points: 700, name: { fr: 'Le pompier', en: 'Firefighter', ar: 'البومبي' } },
+  { id: 'paramedic', points: 1000, name: { fr: 'La secouriste', en: 'Paramedic', ar: 'المسعفة' } },
+  { id: 'lifeguard', points: 1300, name: { fr: 'Le maître-nageur', en: 'Lifeguard', ar: 'منقذ البحر' } },
+  { id: 'scientist', points: 1600, name: { fr: 'Le scientifique', en: 'Scientist', ar: 'العالِم' } },
+  { id: 'pilot', points: 2000, name: { fr: 'L’aviatrice', en: 'Pilot', ar: 'الطيّارة' } },
+  { id: 'astronaut', points: 2500, name: { fr: 'L’astronaute', en: 'Astronaut', ar: 'رائد الفضاء' } },
+  { id: 'champion', points: 3000, name: { fr: 'La super championne', en: 'Super champion', ar: 'البطلة الخارقة' } },
+]
+
+const files = import.meta.glob<string>('../assets/3d/avatars/*.webp', { eager: true, query: '?url', import: 'default' })
+
+export function findAvatar(id?: string) {
+  return heroAvatars.find((avatar) => avatar.id === id) ?? heroAvatars[0]
 }
 
-export const heroAvatars: HeroAvatar[] = [
-  { id: 'medic', name: 'Le secouriste', personality: 'Toujours prêt à aider', emoji: '🩹', color: 'bg-red-100' },
-  { id: 'explorer', name: 'L’exploratrice', personality: 'Curieuse et courageuse', emoji: '🧭', color: 'bg-amber-100' },
-  { id: 'scientist', name: 'La scientifique', personality: 'Maligne et observatrice', emoji: '🔬', color: 'bg-sky-100' },
-  { id: 'adventurer', name: 'L’aventurier', personality: 'Rapide et audacieux', emoji: '🧗', color: 'bg-green-100' },
-  { id: 'robot', name: 'Le robot assistant', personality: 'Précis et serviable', emoji: '🤖', color: 'bg-slate-100' },
-  { id: 'athlete', name: 'Le héros sportif', personality: 'Énergique et persévérant', emoji: '🏃', color: 'bg-orange-100' },
-  { id: 'creative', name: 'L’héroïne créative', personality: 'Imaginative et généreuse', emoji: '🎨', color: 'bg-pink-100' },
-  { id: 'helmet', name: 'Le héros casqué', personality: 'Calme et protecteur', emoji: '⛑️', color: 'bg-yellow-100' },
-  { id: 'helper', name: 'La gardienne du kit', personality: 'Organisée et attentive', emoji: '🧰', color: 'bg-teal-100' },
-]
+export function avatarUrl(id?: string) {
+  return files[`../assets/3d/avatars/${findAvatar(id).id}.webp`]
+}

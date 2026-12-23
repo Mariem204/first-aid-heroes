@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const accountTypes = ['child', 'parent'] as const
@@ -65,7 +66,7 @@ export function RegisterPage() {
 
         {step === 1 && <div className="mx-auto mt-10 grid max-w-xl gap-4 sm:grid-cols-2">
           {accountTypes.map((type) => <button key={type} type="button" onClick={() => chooseAccount(type)} className="group rounded-3xl border-2 border-sky-100 bg-sky-50/60 p-6 text-start transition hover:-translate-y-1 hover:border-sky-400 hover:bg-white hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-sky-200">
-            <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white text-4xl shadow-sm">{type === 'child' ? '🦸' : '👨‍👩‍👧'}</span>
+            <span className="flex h-24 w-fit items-end overflow-hidden rounded-2xl bg-white px-1 text-8xl shadow-sm">{type === 'child' ? <Icon3D name="face-hero-boy" /> : <><Icon3D name="face-mom" /><Icon3D name="face-man" className="-ms-6" /></>}</span>
             <h2 className="mt-5 text-xl font-black text-navy-950">{text.register.options[type].title}</h2>
             <p className="mt-2 text-sm font-bold leading-5 text-navy-800">{text.register.options[type].description}</p>
           </button>)}

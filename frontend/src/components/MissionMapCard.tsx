@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Icon3D } from './Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import type { MissionLevel } from '../types/missionTypes'
 
@@ -28,8 +29,8 @@ function MissionCardContent({ mission, statusLabels, difficultyLabels, continueL
         <span className="mission-art-cloud cloud-one" />
         <span className="mission-art-cloud cloud-two" />
         <span className="mission-art-hill" />
-        <span className="mission-art-character">{mission.icon}</span>
-        <span className="mission-art-badge">{mission.image}</span>
+        <span className="mission-art-character"><Icon3D name={mission.icon} /></span>
+        <span className="mission-art-badge"><Icon3D name={mission.image} /></span>
       </div>
 
       <div className="mission-card-body">
@@ -50,13 +51,13 @@ function MissionCardContent({ mission, statusLabels, difficultyLabels, continueL
         </div>
 
         <div className="mission-card-meta">
-          <span>{mission.image} {difficultyLabels[mission.difficulty]}</span>
+          <span className="inline-flex items-center gap-1"><Icon3D name={mission.image} className="text-base" /> {difficultyLabels[mission.difficulty]}</span>
           <span><span dir="ltr">+{mission.xpReward}</span> {xpLabel}</span>
         </div>
 
         <div className="mission-card-footer">
           <div className={`mission-status-pill ${mission.status}`}>
-            <span aria-hidden="true">{isCompleted ? '✓' : isAvailable ? '●' : '🔒'}</span>
+            <span aria-hidden="true">{isCompleted ? '✓' : isAvailable ? '●' : <Icon3D name="lock" />}</span>
             {statusLabel}
           </div>
 

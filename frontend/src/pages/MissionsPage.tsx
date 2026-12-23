@@ -1,17 +1,19 @@
 import type { CSSProperties } from 'react'
+import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import { getMissionLevels } from '../data/missionTexts'
-import { getHeroProfile, type HeroProfile } from '../data/user'
+import { getHeroProfile, getNextAvatar } from '../data/user'
 import { MissionMapCard } from '../components/MissionMapCard'
 import missionHeroBackground from '../assets/mission-hero-background-v2.png'
 
 export function MissionsPage() {
   const { language, text } = useLanguage()
   const missionLevels = getMissionLevels(language)
-  const profile: HeroProfile = getHeroProfile()
+  const { xp } = getHeroProfile()
+  const xpGoal = getNextAvatar(xp)?.points ?? xp
   const availableMission = missionLevels.find((mission) => mission.status === 'available')
   const currentLevel = availableMission?.level ?? missionLevels.length
-  const xpProgress = Math.min(100, Math.round(((profile.xp || 240) / 500) * 100))
+  const xpProgress = Math.min(100, Math.round((xp / xpGoal) * 100))
 
   return (
     <div className="missions-page-shell">
@@ -28,7 +30,7 @@ export function MissionsPage() {
           <div className="missions-hero-visual">
             <div className="mission-progress-card">
               <div className="mission-progress-header">
-                <span><b aria-hidden="true">★</b> {text.missionsMap.levelLabel} {currentLevel}</span>
+                <span><Icon3D name="star" className="inline-block align-middle text-xl" /> {text.missionsMap.levelLabel} {currentLevel}</span>
                 <small>{text.missionsMap.juniorHero}</small>
               </div>
 
@@ -36,16 +38,16 @@ export function MissionsPage() {
                 <span style={{ width: `${xpProgress}%` }} />
               </div>
 
-              <div className="mission-xp-text"><span dir="ltr">240 / 500</span> {text.missionsMap.xp}</div>
+              <div className="mission-xp-text"><span dir="ltr">{xp} / {xpGoal}</span> {text.missionsMap.xp}</div>
 
               <div className="mission-stats-row">
                 <div className="mission-stat-box">
-                  <span aria-hidden="true">🛡️</span>
+                  <span aria-hidden="true"><Icon3D name="shield" /></span>
                   <strong>3</strong>
                   <small>{text.missionsMap.badges}</small>
                 </div>
                 <div className="mission-stat-box">
-                  <span>🔥</span>
+                  <span aria-hidden="true"><Icon3D name="flame" /></span>
                   <strong>2</strong>
                   <small>{text.missionsMap.dayStreak}</small>
                 </div>
@@ -61,7 +63,7 @@ export function MissionsPage() {
             {missionLevels.map((mission, index) => (
               <div key={mission.id} className="mission-map-node" style={{ animationDelay: `${index * 80}ms` }}>
                 <div className={`mission-node-marker ${mission.status}`} aria-hidden="true">
-                  {mission.status === 'completed' ? '✓' : mission.status === 'available' ? '●' : '🔒'}
+                  {mission.status === 'completed' ? '✓' : mission.status === 'available' ? '●' : <Icon3D name="lock" />}
                 </div>
                 <MissionMapCard
                   mission={mission}
@@ -74,7 +76,7 @@ export function MissionsPage() {
             ))}
 
             <div className="mission-end-card">
-              <div className="mission-end-illustration">🏆</div>
+              <div className="mission-end-illustration"><Icon3D name="trophy" /></div>
               <div>
                 <span className="mission-end-tag">{text.missionsMap.heroMaster}</span>
                 <h3>{text.missionsMap.heroMasterTitle}</h3>

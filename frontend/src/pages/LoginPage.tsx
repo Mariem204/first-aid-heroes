@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { HeroAvatar } from '../components/HeroAvatar'
+import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const demoAccount = { email: 'test@gmail.com', password: 'test' }
@@ -26,15 +28,11 @@ export function LoginPage() {
     <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
       <div className="hidden lg:block">
         <div className="relative mx-auto flex h-[430px] max-w-md items-end justify-center overflow-hidden rounded-[42px] bg-[radial-gradient(circle_at_50%_18%,#ffffff_0%,#c8efff_46%,#8dca8a_47%,#5ca260_100%)] shadow-[0_24px_50px_rgba(18,74,118,.16)]">
-          <span className="absolute left-14 top-14 text-4xl">✚</span>
-          <span className="absolute right-14 top-20 text-4xl">⭐</span>
-          <span className="absolute bottom-28 left-14 text-3xl">🩹</span>
-          <div className="relative h-64 w-44 rounded-t-[45%] bg-white shadow-xl">
-            <div className="absolute -top-24 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full border-4 border-white/60 bg-amber-200" />
-            <div className="absolute -top-[5.8rem] left-1/2 h-10 w-32 -translate-x-1/2 rounded-[50%] bg-[#63381f]" />
-            <span className="absolute left-1/2 top-16 grid h-20 w-20 -translate-x-1/2 place-items-center rounded-3xl bg-hero-red text-6xl font-black text-white">+</span>
-            <span className="absolute -right-10 top-8 text-5xl">🛡</span>
-          </div>
+          <Icon3D name="heart" className="absolute left-12 top-12 text-7xl" />
+          <Icon3D name="star" className="absolute right-12 top-16 text-7xl" />
+          <Icon3D name="bandage" className="absolute bottom-24 left-6 text-7xl" />
+          <Icon3D name="shield" className="absolute bottom-24 right-6 text-7xl" />
+          <HeroAvatar avatarId="hero-girl" className="relative mb-4" />
         </div>
       </div>
 

@@ -7,14 +7,14 @@ export type QuizQuestion = { question: string; answers: [right: string, wrong: s
 export type TopicText = { title: string; intro: string; steps: string[]; never: string[]; remember: string; quiz: QuizQuestion[] }
 
 export const topics = [
-  { id: 'call', icon: '📞', accent: 'from-[#4bb9ed] via-[#278ddd] to-[#1667b8]', sheetId: 'lesson-call' },
-  { id: 'protect', icon: '⚠️', accent: 'from-[#ffc85c] via-[#f29b38] to-[#e76b32]', sheetId: 'lesson-protect' },
-  { id: 'wound', icon: '🩹', accent: 'from-[#ff7d73] via-[#ef4e4b] to-[#cf2c3f]', sheetId: 'lesson-wound' },
-  { id: 'nose', icon: '👃', accent: 'from-[#b58af0] via-[#8d5fdb] to-[#6440b4]', sheetId: 'lesson-nose' },
-  { id: 'burn', icon: '💧', accent: 'from-[#58cfd8] via-[#26a5b8] to-[#167892]', sheetId: 'lesson-burn' },
-  { id: 'choking', icon: '🍇', accent: 'from-[#7bc975] via-[#39a76a] to-[#187e64]', sheetId: 'lesson-choking' },
-  { id: 'sting', icon: '🐝', accent: 'from-[#f6c445] via-[#e59f22] to-[#c37512]', sheetId: 'lesson-sting' },
-  { id: 'fall', icon: '🦴', accent: 'from-[#f58fb8] via-[#e0609a] to-[#b93f7c]', sheetId: 'lesson-fall' },
+  { id: 'call', icon: 'phone', accent: 'from-[#4bb9ed] via-[#278ddd] to-[#1667b8]', sheetId: 'lesson-call' },
+  { id: 'protect', icon: 'warning', accent: 'from-[#ffc85c] via-[#f29b38] to-[#e76b32]', sheetId: 'lesson-protect' },
+  { id: 'wound', icon: 'bandage', accent: 'from-[#ff7d73] via-[#ef4e4b] to-[#cf2c3f]', sheetId: 'lesson-wound' },
+  { id: 'nose', icon: 'nose', accent: 'from-[#b58af0] via-[#8d5fdb] to-[#6440b4]', sheetId: 'lesson-nose' },
+  { id: 'burn', icon: 'drop', accent: 'from-[#58cfd8] via-[#26a5b8] to-[#167892]', sheetId: 'lesson-burn' },
+  { id: 'choking', icon: 'grapes', accent: 'from-[#7bc975] via-[#39a76a] to-[#187e64]', sheetId: 'lesson-choking' },
+  { id: 'sting', icon: 'bee', accent: 'from-[#f6c445] via-[#e59f22] to-[#c37512]', sheetId: 'lesson-sting' },
+  { id: 'fall', icon: 'bone', accent: 'from-[#f58fb8] via-[#e0609a] to-[#b93f7c]', sheetId: 'lesson-fall' },
 ] as const
 
 export type Topic = (typeof topics)[number]

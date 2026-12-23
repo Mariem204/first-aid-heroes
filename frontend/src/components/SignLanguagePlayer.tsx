@@ -1,3 +1,4 @@
+import { Icon3D } from './Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 
 type SignLanguagePlayerProps = {
@@ -29,11 +30,11 @@ export function SignLanguagePlayer({ onClose }: SignLanguagePlayerProps) {
           ×
         </button>
 
-        <p className="sign-language-kicker">🤟 {text.missionDetail.signLanguage}</p>
+        <p className="sign-language-kicker"><Icon3D name="hand" className="inline-block align-middle text-2xl" /> {text.missionDetail.signLanguage}</p>
         <h2 id="sign-language-title">{page.mission.signTitle}</h2>
 
         <div className="sign-language-placeholder" aria-live="polite">
-          <span aria-hidden="true">🎬</span>
+          <span aria-hidden="true"><Icon3D name="clapper" /></span>
           <p>{page.mission.signSoon}</p>
         </div>
       </div>

@@ -36,7 +36,7 @@ export function Header({ floating = false }: HeaderProps) {
             {languages.map((item) => <option key={item.value} value={item.value}>{item.shortLabel}</option>)}
           </select>
         </label>
-        {isConnected ? <NavLink to="/create-hero" aria-label={page.common.editAvatar} title={page.common.editAvatar} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId === 'hero-girl' ? 'hero-girl' : 'hero-boy'} color={profile.heroColor} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
+        {isConnected ? <NavLink to="/create-hero" aria-label={page.common.editAvatar} title={page.common.editAvatar} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
       </div>
     </div>
   </header>

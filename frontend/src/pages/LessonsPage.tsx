@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import { topics, topicTexts } from '../data/topics'
 
@@ -15,7 +16,7 @@ export function LessonsPage() {
       </header>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {topics.map((topic, index) => <Link key={topic.id} to={`/lessons/${topic.id}`} className="group flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_14px_28px_rgba(28,94,143,.16)] transition hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-sky-300">
-          <span aria-hidden="true" className={`grid h-32 place-items-center bg-gradient-to-br text-6xl ${topic.accent}`}>{topic.icon}</span>
+          <span aria-hidden="true" className={`grid h-32 place-items-center bg-gradient-to-br text-8xl ${topic.accent}`}><Icon3D name={topic.icon} /></span>
           <span className="flex flex-1 flex-col p-5">
             <span className="text-xs font-black text-sky-700">{t.lesson} {index + 1}</span>
             <span className="mt-1 text-xl font-black leading-snug text-navy-950">{topicTexts[language][topic.id].title}</span>

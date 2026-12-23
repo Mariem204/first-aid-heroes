@@ -21,3 +21,10 @@ export function buildRound(quizId: string): RoundQuestion[] {
   const questions = selected.flatMap(({ id }) => topicTexts.fr[id].quiz.map((_, index) => ({ topicId: id, index, order: shuffle([0, 1, 2]) })))
   return isDaily ? shuffle(questions).slice(0, dailyQuestionCount) : questions
 }
+
+/** Le défi du jour rapporte des points une fois par jour, les autres quiz une seule fois. */
+export function quizPointsKey(quizId: string) {
+  if (quizId !== dailyQuizId) return quizId
+  const today = new Date()
+  return `${dailyQuizId}:${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`
+}

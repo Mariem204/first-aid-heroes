@@ -1,3 +1,5 @@
+import type { IconName } from '../data/icons'
+
 export type MissionStatus = 'completed' | 'available' | 'locked'
 export type MissionDifficulty = 'easy' | 'medium' | 'hard'
 
@@ -5,7 +7,7 @@ export type EmergencyNumber = {
   label: string
   phone: string
   description: string
-  icon: string
+  icon: IconName
 }
 
 export type MissionStoryScene =
@@ -14,19 +16,19 @@ export type MissionStoryScene =
       type: 'narration'
       character?: 'narrator'
       text: string
-      illustration: string
+      illustration: IconName
     }
   | {
       id: string
       type: 'dialogue'
       character: string
       text: string
-      illustration: string
+      illustration: IconName
     }
   | {
       id: string
       type: 'emergencyNumbers'
-      illustration: string
+      illustration: IconName
       numbers: EmergencyNumber[]
     }
   | {
@@ -34,13 +36,13 @@ export type MissionStoryScene =
       type: 'callout'
       title: string
       text: string
-      illustration: string
+      illustration: IconName
     }
 
 export type MissionStoryRecapItem = {
   label: string
   description: string
-  icon: string
+  icon: IconName
 }
 
 export type MissionStory = {
@@ -59,8 +61,8 @@ export type MissionLevel = {
   level: number
   title: string
   description: string
-  image: string
-  icon: string
+  image: IconName
+  icon: IconName
   accent: string
   duration: string
   difficulty: MissionDifficulty
