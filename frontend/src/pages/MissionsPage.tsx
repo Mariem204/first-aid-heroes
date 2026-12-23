@@ -1,12 +1,13 @@
+import type { CSSProperties } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { missionLevels } from '../data/levels'
 import { getHeroProfile, type HeroProfile } from '../data/user'
 import { MissionMapCard } from '../components/MissionMapCard'
+import missionHeroBackground from '../assets/mission-hero-background-v2.png'
 
 export function MissionsPage() {
   const { text } = useLanguage()
   const profile: HeroProfile = getHeroProfile()
-  const completedMissions = missionLevels.filter((mission) => mission.status === 'completed').length
   const availableMission = missionLevels.find((mission) => mission.status === 'available')
   const currentLevel = availableMission?.level ?? missionLevels.length
   const xpProgress = Math.min(100, Math.round(((profile.xp || 240) / 500) * 100))
@@ -14,7 +15,7 @@ export function MissionsPage() {
   return (
     <div className="missions-page-shell">
       <main className="missions-page">
-        <section className="missions-hero">
+        <section className="missions-hero" style={{ '--missions-hero-image': `url(${missionHeroBackground})` } as CSSProperties}>
           <div className="missions-hero-copy">
             <span className="missions-label">Your Adventure</span>
             <h1>
@@ -27,7 +28,7 @@ export function MissionsPage() {
           <div className="missions-hero-visual">
             <div className="mission-progress-card">
               <div className="mission-progress-header">
-                <span>Level 2</span>
+                <span><b aria-hidden="true">★</b> Level {currentLevel}</span>
                 <small>Junior Hero</small>
               </div>
 
@@ -39,7 +40,7 @@ export function MissionsPage() {
 
               <div className="mission-stats-row">
                 <div className="mission-stat-box">
-                  <span>🏅</span>
+                  <span aria-hidden="true">🛡️</span>
                   <strong>3</strong>
                   <small>Badges</small>
                 </div>
@@ -50,50 +51,18 @@ export function MissionsPage() {
                 </div>
               </div>
             </div>
-
-            <div className="mission-hero-character" aria-label="Illustration de héros">
-              <div className="character-glow" />
-              <div className="character-head">
-                <div className="character-cap" />
-                <div className="character-face">
-                  <span className="eye left" />
-                  <span className="eye right" />
-                  <span className="smile" />
-                </div>
-              </div>
-              <div className="character-body">
-                <div className="character-shirt" />
-                <div className="character-bag" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mission-summary-row" aria-label={text.missionsMap.statsLabel}>
-          <div className="summary-pill">
-            <span className="summary-label">Completed</span>
-            <strong>{completedMissions}/{missionLevels.length}</strong>
-          </div>
-          <div className="summary-pill highlight">
-            <span className="summary-label">Current level</span>
-            <strong>{currentLevel}</strong>
-          </div>
-          <div className="summary-pill">
-            <span className="summary-label">XP</span>
-            <strong>{profile.xp || 240}</strong>
           </div>
         </section>
 
         <section className="mission-map-section" aria-labelledby="adventure-map-title">
-          <div className="section-heading">
-            <span className="section-kicker">Adventure Map</span>
-            <h2 id="adventure-map-title">Your hero journey</h2>
-          </div>
+          <h2 id="adventure-map-title" className="sr-only">Your hero journey</h2>
 
           <div className="mission-map">
             {missionLevels.map((mission, index) => (
               <div key={mission.id} className="mission-map-node" style={{ animationDelay: `${index * 80}ms` }}>
-                <div className="mission-node-marker" aria-hidden="true" />
+                <div className={`mission-node-marker ${mission.status}`} aria-hidden="true">
+                  {mission.status === 'completed' ? '✓' : mission.status === 'available' ? '●' : '🔒'}
+                </div>
                 <MissionMapCard
                   mission={mission}
                   statusLabels={text.missionsMap.status}

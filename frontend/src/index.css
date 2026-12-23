@@ -19,49 +19,88 @@
   button, a { -webkit-tap-highlight-color: transparent; }
 }
 
+.parallax-layer { transform: translate3d(0, var(--parallax-y, 0), 0); will-change: transform; }
+.landing-cloud { position: absolute; height: 48px; width: 145px; border-radius: 999px; background: rgba(255,255,255,.9); filter: drop-shadow(0 8px 7px rgba(31,112,172,.12)); }
+.landing-cloud::before, .landing-cloud::after { content: ''; position: absolute; border-radius: 50%; background: inherit; }
+.landing-cloud::before { height: 60px; width: 60px; left: 27px; bottom: 8px; }
+.landing-cloud::after { height: 45px; width: 45px; right: 22px; bottom: 6px; }
+@media (prefers-reduced-motion: reduce), (max-width: 639px) { .parallax-layer { transform: none !important; will-change: auto; } }
+
+@media print {
+  body * { visibility: hidden; }
+  .print-coloring-sheet, .print-coloring-sheet * { visibility: visible; }
+  .print-coloring-sheet { display: block !important; position: fixed; inset: 0; width: 210mm; min-height: 297mm; padding: 12mm; background: white; color: black; }
+  .print-coloring-sheet h1 { margin: 0 0 7mm; text-align: center; font: 700 18pt Arial, sans-serif; }
+  .print-coloring-sheet svg { display: block; width: 100%; height: auto; }
+  @page { size: A4 portrait; margin: 0; }
+}
+
 @layer components {
+  /* Mission map: the existing routes and card interactions remain unchanged. */
   .missions-page-shell {
-    min-height: 100vh;
-    background: linear-gradient(180deg, #dff1fb 0%, #d9edf9 36%, #eaf7ff 100%);
-    padding: 28px 18px 40px;
+    min-height: calc(100vh - 76px);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 16% 11%, rgba(255,255,255,.94) 0 7%, transparent 21%),
+      linear-gradient(180deg, #bfe7ff 0, #e5f6ff 29%, #f8fcff 68%, #eef8ff 100%);
+    padding: 20px 18px 48px;
   }
 
   .missions-page {
-    max-width: 1180px;
+    max-width: 1030px;
     margin: 0 auto;
     position: relative;
   }
 
   .missions-hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: .9fr 1.1fr;
     align-items: center;
-    gap: 24px;
-    padding: 18px 10px 10px;
+    gap: 8px;
+    min-height: 285px;
+    padding: 12px 0 0;
+  }
+
+  .missions-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: -20px -100vw -12px;
+    /* Keep the supplied landscape at its natural proportions inside the banner. */
+    background-color: #b9e7ff;
+    background-image: var(--missions-hero-image);
+    background-position: center 58%;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    border-radius: 0 0 42% 42% / 0 0 13% 13%;
   }
 
   .missions-hero-copy {
-    padding-left: 8px;
+    padding-left: 12px;
+    align-self: start;
+    padding-top: 30px;
   }
 
   .missions-label {
     display: inline-flex;
-    background: rgba(255,255,255,0.7);
-    border: 1px solid rgba(135, 169, 211, 0.22);
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.8);
     border-radius: 999px;
     padding: 9px 16px;
-    font-size: 0.82rem;
+    font-size: .77rem;
     font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: .01em;
+    text-transform: none;
     color: #294b77;
   }
 
   .missions-hero-copy h1 {
-    margin: 20px 0 16px;
-    font-size: clamp(3.1rem, 5vw, 5.4rem);
-    line-height: 0.9;
-    letter-spacing: -0.08em;
+    margin: 14px 0 12px;
+    font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+    line-height: .95;
+    letter-spacing: -.055em;
     font-weight: 900;
     color: #1e2d4a;
   }
@@ -73,8 +112,8 @@
   .missions-hero-copy p {
     margin: 0;
     max-width: 520px;
-    font-size: 1.08rem;
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.38;
     font-weight: 700;
     color: rgba(27,45,77,0.8);
   }
@@ -83,17 +122,21 @@
     display: flex;
     justify-content: center;
     align-items: end;
-    min-height: 330px;
+    min-height: 280px;
+    overflow: visible;
     position: relative;
   }
 
   .mission-progress-card {
-    width: min(100%, 420px);
-    padding: 22px 22px 18px;
-    border-radius: 28px;
-    background: rgba(255, 255, 255, 0.78);
+    position: relative;
+    z-index: 2;
+    width: min(47%, 272px);
+    margin: 26px 12px 0 auto;
+    padding: 17px 17px 14px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .87);
     border: 1px solid rgba(122, 164, 212, 0.2);
-    box-shadow: 0 22px 40px rgba(38, 82, 122, 0.15);
+    box-shadow: 0 14px 29px rgba(38, 82, 122, .13);
     backdrop-filter: blur(10px);
   }
 
@@ -104,20 +147,20 @@
     gap: 12px;
     color: #163a63;
     font-weight: 900;
-    margin-bottom: 16px;
+    margin-bottom: 11px;
   }
 
   .mission-progress-header span {
-    font-size: 1.05rem;
+    font-size: .95rem;
   }
 
   .mission-progress-header small {
-    font-size: 0.75rem;
+    font-size: .7rem;
     opacity: 0.82;
   }
 
   .mission-xp-track {
-    height: 14px;
+    height: 11px;
     border-radius: 999px;
     background: rgba(136, 175, 222, 0.18);
     overflow: hidden;
@@ -127,12 +170,14 @@
   .mission-xp-track span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #ffb36a 0%, #ff7f50 45%, #eb4b38 100%);
+    background: linear-gradient(90deg, #16c678 0%, #48d484 100%);
     border-radius: inherit;
   }
 
   .mission-xp-text {
-    margin-top: 12px;
+    margin-top: 8px;
+    font-size: .74rem;
+    text-align: center;
     font-weight: 900;
     color: #1c3157;
   }
@@ -140,59 +185,63 @@
   .mission-stats-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(120px, 1fr));
-    gap: 14px;
-    margin-top: 20px;
+    gap: 8px;
+    margin-top: 13px;
   }
 
   .mission-stat-box {
     display: grid;
     place-items: center;
-    padding: 16px 10px 12px;
-    border-radius: 18px;
+    grid-template-columns: 26px 1fr;
+    column-gap: 5px;
+    padding: 10px 7px;
+    border-radius: 14px;
     background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(239,247,255,0.9));
     border: 1px solid rgba(119, 171, 221, 0.18);
     color: #1e3a63;
-    text-align: center;
+    text-align: left;
   }
 
   .mission-stat-box span {
-    font-size: 1.3rem;
-    margin-bottom: 6px;
+    grid-row: span 2;
+    font-size: 1.1rem;
+    margin: 0;
   }
 
   .mission-stat-box strong {
-    font-size: 1.4rem;
+    font-size: .9rem;
     line-height: 1;
   }
 
   .mission-stat-box small {
-    font-size: 0.76rem;
-    opacity: 0.8;
-    margin-top: 4px;
+    font-size: .57rem;
+    opacity: .8;
+    margin: 0;
   }
 
   .mission-hero-character {
     position: absolute;
-    right: 50px;
-    bottom: -18px;
-    width: 180px;
-    height: 210px;
+    z-index: 1;
+    left: 23px;
+    bottom: -1px;
+    width: 205px;
+    height: 235px;
     pointer-events: none;
   }
 
   .character-glow {
     position: absolute;
-    inset: 12px 20px 0;
+    inset: 12px 8px 0;
     border-radius: 50%;
     background: radial-gradient(circle at center, rgba(255, 219, 74, 0.35), rgba(255, 219, 74, 0) 70%);
   }
 
   .character-head {
     position: absolute;
-    left: 58px;
-    top: 20px;
-    width: 80px;
-    height: 78px;
+    left: 69px;
+    top: 16px;
+    width: 90px;
+    height: 86px;
     border-radius: 50% 50% 48% 48%;
     background: linear-gradient(180deg, #ffd8b0, #f4bb86);
     box-shadow: inset 0 -8px 0 rgba(0,0,0,0.04);
@@ -200,13 +249,16 @@
 
   .character-cap {
     position: absolute;
-    left: 10px;
-    top: -16px;
-    width: 60px;
-    height: 24px;
-    border-radius: 14px 14px 10px 10px;
-    background: linear-gradient(180deg, #ff6b57, #e52d26);
+    left: -4px;
+    top: -20px;
+    width: 87px;
+    height: 37px;
+    border-radius: 42px 42px 11px 11px;
+    background: linear-gradient(180deg, #fb6854, #e42f27);
+    transform: rotate(-10deg);
   }
+  .character-cap span { display: grid; place-items: center; height: 28px; color: white; font-size: 1rem; transform: rotate(10deg); }
+  .character-hair { position: absolute; top: -2px; left: 15px; width: 58px; height: 28px; border-radius: 50%; background: #402a23; }
 
   .character-face {
     position: absolute;
@@ -215,19 +267,19 @@
 
   .character-face .eye {
     position: absolute;
-    top: 22px;
+    top: 26px;
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: #1e2d4a;
   }
 
-  .character-face .eye.left { left: 18px; }
-  .character-face .eye.right { right: 18px; }
+  .character-face .eye.left { left: 17px; }
+  .character-face .eye.right { right: 17px; }
   .character-face .smile {
     position: absolute;
-    left: 26px;
-    bottom: 10px;
+    left: 30px;
+    bottom: 8px;
     width: 22px;
     height: 12px;
     border-bottom: 4px solid #d96a5d;
@@ -236,33 +288,32 @@
 
   .character-body {
     position: absolute;
-    left: 44px;
-    bottom: 8px;
-    width: 90px;
-    height: 112px;
+    left: 50px;
+    bottom: 0;
+    width: 110px;
+    height: 132px;
   }
 
   .character-shirt {
     position: absolute;
-    left: 14px;
-    right: 14px;
+    left: 16px;
+    right: 16px;
     top: 0;
-    bottom: 18px;
+    bottom: 5px;
     border-radius: 22px 22px 18px 18px;
-    background: linear-gradient(180deg, #2fa7ff, #1186db);
+    background: linear-gradient(180deg, #ff6653, #e83a32);
     box-shadow: inset 0 -10px 0 rgba(11, 100, 160, 0.12);
   }
 
-  .character-bag {
+  .character-shirt span { display: grid; height: 56px; place-items: center; color: white; font-size: 1.7rem; font-weight: 900; }
+  .character-backpack {
     position: absolute;
-    left: 6px;
-    bottom: 0;
-    width: 72px;
-    height: 42px;
-    border-radius: 16px;
-    background: linear-gradient(180deg, #f3c15a, #eb9f32);
-    box-shadow: inset 0 -6px 0 rgba(0,0,0,0.06);
+    left: 1px; bottom: 14px; width: 31px; height: 82px; border-radius: 16px; background: #267cad;
   }
+  .character-arm { position: absolute; top: 26px; width: 25px; height: 79px; background: #f4bb86; border-radius: 16px; }
+  .character-arm.left { left: 4px; transform: rotate(24deg); }.character-arm.right { right: 2px; transform: rotate(-24deg); }
+  .mission-progress-header b { display: inline-grid; width: 30px; height: 30px; margin-right: 8px; place-items: center; border-radius: 10px; background: #ffc936; color: #fff; font-size: 1.25rem; vertical-align: middle; }
+  .missions-sky-cloud { position: absolute; border-radius: 50%; background: rgba(255,255,255,.7); filter: blur(1px); }.missions-sky-cloud-one { width: 100px; height: 38px; left: 3%; top: 33px; }.missions-sky-cloud-two { width: 160px; height: 50px; right: 0; top: 55px; opacity: .65; }.mission-mountains { position:absolute; left: 0; right:0; bottom:0; height: 78px; opacity: .55; background: linear-gradient(145deg, transparent 0 21%, #85b9b6 21.5% 33%, transparent 33.5% 42%, #9bc8b4 42.5% 57%, transparent 57.5%); }
 
   .mission-summary-row {
     display: grid;
@@ -306,8 +357,8 @@
   }
 
   .mission-map-section {
-    margin-top: 32px;
-    padding: 0 10px;
+    margin-top: 4px;
+    padding: 0 0 0 68px;
   }
 
   .section-heading {
@@ -333,7 +384,8 @@
 
   .mission-map {
     display: grid;
-    gap: 18px;
+    gap: 14px;
+    position: relative;
   }
 
   .mission-map-node {
@@ -343,27 +395,36 @@
 
   .mission-node-marker {
     position: absolute;
-    left: 20px;
-    top: 32px;
-    width: 14px;
-    height: 14px;
+    z-index: 2;
+    left: -59px;
+    top: 42px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: #7cc7ff;
-    box-shadow: 0 0 0 6px rgba(124, 199, 255, 0.18);
+    border: 4px solid white;
+    background: #c1cedc;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 900;
+    box-shadow: 0 4px 10px rgba(38,82,122,.17);
   }
+  .mission-map::before { content: ''; position: absolute; left: -48px; top: 59px; bottom: 56px; width: 4px; border-radius: 99px; background: repeating-linear-gradient(to bottom, #c9e5f5 0 15px, transparent 15px 27px); }
+  .mission-node-marker.completed { background: #21c676; }.mission-node-marker.available { background: #1978e5; }.mission-node-marker.locked { font-size: .85rem; }
 
   .mission-card {
     position: relative;
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 18px;
+    grid-template-columns: 168px minmax(0, 1fr) 190px;
+    gap: 17px;
     width: 100%;
-    min-height: 210px;
-    padding: 18px 18px 18px 26px;
-    border-radius: 26px;
+    min-height: 145px;
+    padding: 12px 16px 12px 12px;
+    border-radius: 25px;
     border: 1px solid rgba(118, 166, 214, 0.2);
     background: rgba(255,255,255,0.7);
-    box-shadow: 0 18px 30px rgba(38, 82, 122, 0.08);
+    box-shadow: 0 10px 22px rgba(38, 82, 122, .06);
     color: inherit;
     text-decoration: none;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -393,61 +454,73 @@
   .mission-card-visual {
     display: grid;
     place-items: center;
-    min-height: 160px;
-    border-radius: 22px;
-    font-size: clamp(2.8rem, 3vw, 4rem);
+    min-height: 119px;
+    border-radius: 18px;
+    font-size: 3.5rem;
     box-shadow: inset 0 -8px 0 rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
   }
+
+  .mission-art-cloud { position: absolute; z-index: -1; width: 55px; height: 19px; border-radius: 99px; background: rgba(255,255,255,.7); filter: blur(1px); }
+  .mission-art-cloud::before, .mission-art-cloud::after { content: ''; position: absolute; border-radius: 50%; background: inherit; }
+  .mission-art-cloud::before { width: 22px; height: 22px; left: 10px; bottom: 4px; }.mission-art-cloud::after { width: 29px; height: 29px; right: 8px; bottom: 1px; }
+  .cloud-one { top: 15px; left: -9px; }.cloud-two { top: 34px; right: -16px; transform: scale(.68); }
+  .mission-art-hill { position: absolute; z-index: -1; right: -21px; bottom: -28px; width: 130px; height: 80px; border-radius: 70% 0 0; background: linear-gradient(135deg, #8cccb4, #59a58d); opacity: .73; transform: rotate(-13deg); }
+  .mission-art-character { position: relative; z-index: 1; font-size: 3.3rem; line-height: 1; filter: drop-shadow(0 5px 4px rgba(27,68,94,.2)); }
+  .mission-art-badge { position: absolute; z-index: 2; right: 9px; top: 9px; display: grid; width: 35px; height: 35px; place-items: center; border: 3px solid rgba(255,255,255,.88); border-radius: 50%; background: rgba(255,255,255,.82); font-size: 1rem; box-shadow: 0 3px 7px rgba(36,83,115,.12); }
+  .mission-art-call-for-help .mission-art-badge { background: #f04d45; color: white; border-radius: 12px; transform: rotate(-7deg); }.mission-art-small-burn .mission-art-badge { background: #fff; }.mission-art-feeling-unwell { filter: saturate(.72); }
 
   .mission-card-body {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    justify-content: center;
+    gap: 5px;
+    justify-content: flex-start;
   }
 
   .mission-card-topline {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 10px;
     color: #1d3d68;
-    font-size: 0.86rem;
+    font-size: .75rem;
     font-weight: 900;
   }
 
   .mission-card-level {
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: .01em;
+    text-transform: none;
+    background: #cde6fb;
   }
 
-  .mission-card-time {
-    opacity: 0.8;
-  }
+  .mission-card-time { display: none; }
 
   .mission-card-header-row {
     display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: 14px;
+    display: block;
   }
 
   .mission-card-header-row h3 {
     margin: 0;
-    font-size: clamp(1.6rem, 2.3vw, 2.3rem);
-    line-height: 1.05;
-    letter-spacing: -0.06em;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.08;
+    letter-spacing: -.04em;
     color: #172d4d;
   }
 
   .mission-card-header-row p {
-    margin: 8px 0 0;
-    font-size: 1rem;
-    line-height: 1.45;
+    margin: 4px 0 0;
+    font-size: .85rem;
+    line-height: 1.3;
     color: rgba(25, 56, 90, 0.8);
   }
 
   .mission-state-chip {
+    display: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -478,8 +551,8 @@
   .mission-card-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    font-size: 0.9rem;
+    gap: 18px;
+    font-size: .78rem;
     font-weight: 800;
     color: rgba(23,53,93,0.78);
   }
@@ -487,19 +560,24 @@
   .mission-card-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 4px;
+    justify-content: flex-start;
+    gap: 7px;
+    margin: 0;
   }
 
   .mission-status-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 12px;
-    border-radius: 999px;
-    font-size: 0.8rem;
+    min-width: 156px;
+    padding: 17px 13px;
+    border-radius: 22px;
+    font-size: .85rem;
     font-weight: 900;
+    position: absolute;
+    right: 25px;
+    top: 27px;
+    justify-content: center;
   }
 
   .mission-status-pill.completed {
@@ -522,19 +600,29 @@
     font-size: 0.82rem;
     color: rgba(21, 48, 77, 0.7);
     font-weight: 700;
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    width: 150px;
+    text-align: center;
   }
 
   .mission-progress-block {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex: 1;
-    justify-content: flex-end;
+    position: absolute;
+    right: 26px;
+    bottom: 18px;
+    width: 164px;
+    display: grid;
+    grid-template-columns: 1fr auto;
   }
 
   .mission-progress-track {
     flex: 1;
-    max-width: 180px;
+    grid-column: 1 / -1;
+    max-width: none;
     height: 9px;
     border-radius: 999px;
     background: rgba(112, 159, 206, 0.18);
@@ -545,31 +633,34 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #87d4ab 0%, #6cc69c 100%);
+    background: linear-gradient(90deg, #1981ec 0%, #1970df 100%);
   }
 
   .mission-progress-block strong {
-    font-size: 0.82rem;
+    font-size: .72rem;
     color: #24456f;
   }
 
   .mission-continue-button {
     border: none;
-    border-radius: 12px;
-    background: linear-gradient(180deg, #ff745d 0%, #eb443d 100%);
+    grid-column: 1 / -1;
+    order: -1;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #238af8 0%, #126bda 100%);
     color: white;
     font-weight: 900;
-    padding: 10px 14px;
-    box-shadow: 0 10px 22px rgba(235, 68, 61, 0.22);
+    padding: 13px 14px;
+    box-shadow: 0 10px 18px rgba(25,112,223,.2);
     cursor: pointer;
   }
 
   .mission-end-card {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 24px 26px;
-    border-radius: 26px;
+    gap: 15px;
+    margin-top: 2px;
+    padding: 13px 22px;
+    border-radius: 22px;
     background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(245,249,255,0.9));
     border: 1px solid rgba(118, 166, 214, 0.2);
     box-shadow: 0 16px 28px rgba(38, 82, 122, 0.08);
@@ -578,11 +669,11 @@
   .mission-end-illustration {
     display: grid;
     place-items: center;
-    width: 62px;
-    height: 62px;
-    border-radius: 18px;
+    width: 78px;
+    height: 55px;
+    border-radius: 16px;
     background: linear-gradient(180deg, #fbe6a6, #f7c453);
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
 
   .mission-end-tag {
@@ -597,7 +688,7 @@
 
   .mission-end-card h3 {
     margin: 0;
-    font-size: clamp(1.3rem, 2vw, 2rem);
+    font-size: 1rem;
     color: #1a3354;
     letter-spacing: -0.05em;
   }
@@ -1068,5 +1159,9 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  @media (max-width: 960px) {
+    .missions-page-shell { padding: 12px 12px 35px; }.missions-hero { grid-template-columns: 1fr; }.missions-hero-copy { padding: 14px 7px 0; }.missions-hero-visual { min-height: 255px; }.mission-progress-card { margin-right: 3px; width: 49%; }.mission-hero-character { left: 4%; transform: scale(.9); transform-origin: bottom left; }.mission-map-section { padding-left: 49px; }.mission-map::before { left: -35px; }.mission-node-marker { left: -47px; width: 35px; height: 35px; top: 35px; }.mission-card { grid-template-columns: 98px minmax(0, 1fr); min-height: 130px; gap: 11px; padding: 10px; }.mission-card-visual { min-height: 108px; font-size: 2.7rem; }.mission-card-footer { align-self: end; justify-content: flex-start; }.mission-status-pill { position: static; min-width: 0; padding: 7px 9px; font-size: .67rem; }.mission-progress-block { position: static; width: 100%; display: flex; flex-wrap: wrap; }.mission-continue-button { order: 0; padding: 8px 10px; font-size: .72rem; }.mission-progress-track { order: 2; flex-basis: calc(100% - 33px); }.mission-progress-block strong { order: 3; }.mission-card-meta { font-size: .66rem; gap: 7px; }.mission-card-header-row h3 { font-size: 1.03rem; }.mission-card-header-row p { font-size: .72rem; }.mission-card-lock-note { position: static; width: auto; text-align: left; font-size: .65rem; }.mission-end-card { margin-left: -49px; }.mission-end-card h3 { font-size: .86rem; }
   }
 }

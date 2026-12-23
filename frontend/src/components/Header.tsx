@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router-dom'
 import { languages } from '../data/i18n'
 import { useLanguage } from '../contexts/LanguageContext'
+import { HeroAvatar } from './HeroAvatar'
+import { getHeroProfile } from '../data/user'
 
-const links = ['/', '/missions', '/quiz', '/coloring-books', '/shop', '/about'] as const
+const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
 function Brand() {
   return <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label="First Aid Heroes, accueil">
@@ -16,6 +18,8 @@ type HeaderProps = { floating?: boolean }
 export function Header({ floating = false }: HeaderProps) {
   const { language, setLanguage, text } = useLanguage()
   const currentLanguage = languages.find((item) => item.value === language) ?? languages[0]
+  const isConnected = localStorage.getItem('first-aid-connected') === 'true'
+  const profile = getHeroProfile()
 
   return <header className={floating ? 'absolute inset-x-0 top-0 z-30 pt-3 sm:pt-5' : 'bg-white shadow-[0_2px_10px_rgba(18,63,112,0.08)]'}>
     <div className={`mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 sm:px-6 lg:px-8 ${floating ? 'mx-3 max-w-[calc(100%-1.5rem)] rounded-[22px] bg-white/95 shadow-[0_12px_30px_rgba(18,63,112,0.16)] ring-1 ring-white/80 backdrop-blur sm:mx-auto sm:max-w-[calc(100%-3rem)]' : ''}`}>
@@ -31,8 +35,7 @@ export function Header({ floating = false }: HeaderProps) {
             {languages.map((item) => <option key={item.value} value={item.value}>{item.shortLabel}</option>)}
           </select>
         </label>
-        <NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink>
-        <NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink>
+        {isConnected ? <NavLink to="/create-hero" aria-label="Modifier mon avatar" title="Modifier mon avatar" className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId === 'hero-girl' ? 'hero-girl' : 'hero-boy'} color={profile.heroColor} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
       </div>
     </div>
   </header>

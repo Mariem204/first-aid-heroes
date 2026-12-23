@@ -22,8 +22,12 @@ function MissionCardContent({ mission, statusLabels, difficultyLabels, continueL
 
   return (
     <>
-      <div className="mission-card-visual" style={{ background: mission.accent }} aria-hidden="true">
-        <span>{mission.icon}</span>
+      <div className={`mission-card-visual mission-art-${mission.id}`} style={{ background: mission.accent }} aria-hidden="true">
+        <span className="mission-art-cloud cloud-one" />
+        <span className="mission-art-cloud cloud-two" />
+        <span className="mission-art-hill" />
+        <span className="mission-art-character">{mission.icon}</span>
+        <span className="mission-art-badge">{mission.image}</span>
       </div>
 
       <div className="mission-card-body">

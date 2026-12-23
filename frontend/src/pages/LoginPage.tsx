@@ -2,15 +2,22 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 
+const demoAccount = { email: 'test@gmail.com', password: 'test' }
+
 export function LoginPage() {
   const { text } = useLanguage()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState(demoAccount.email)
+  const [password, setPassword] = useState(demoAccount.password)
   const [message, setMessage] = useState('')
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (email.trim().toLowerCase() !== demoAccount.email || password !== demoAccount.password) {
+      setMessage('Utilise le compte de test indiqué ci-dessous.')
+      return
+    }
+    localStorage.setItem('first-aid-connected', 'true')
     setMessage(text.login.success)
     window.setTimeout(() => navigate('/dashboard'), 500)
   }
@@ -37,6 +44,7 @@ export function LoginPage() {
           <p className="mt-5 text-xs font-black uppercase tracking-[.2em] text-sky-600">First Aid Heroes</p>
           <h1 className="mt-2 text-4xl font-black tracking-tight text-navy-950">{text.login.title}</h1>
           <p className="mt-3 text-sm font-bold leading-6 text-navy-800">{text.login.description}</p>
+          <p className="mt-4 rounded-xl bg-sky-50 px-3 py-2 text-xs font-black text-sky-800">Compte test : test@gmail.com · mot de passe : test</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-5">
           <label className="block text-sm font-black text-navy-900">

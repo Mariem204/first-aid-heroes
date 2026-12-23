@@ -6,9 +6,11 @@ type AccountType = 'child' | 'parent'
 export type HeroProfile = {
   accountType: AccountType
   displayName: string
+  heroName?: string
   ageRange?: AgeRange
   parentEmail?: string
   avatarId?: string
+  heroColor?: string
   level: number
   xp: number
   missions: string[]
