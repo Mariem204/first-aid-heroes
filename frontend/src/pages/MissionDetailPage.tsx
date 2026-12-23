@@ -1,185 +1,66 @@
-import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { SignLanguagePlayer } from '../components/SignLanguagePlayer'
+import { ColoringSheetArt } from '../components/ColoringSheetArt'
 import { Icon3D } from '../components/Icon3D'
+import { StoryPlayer } from '../components/StoryPlayer'
 import { useLanguage } from '../contexts/LanguageContext'
-import { getMissionLevels } from '../data/missionTexts'
-import type { MissionStoryScene } from '../types/missionTypes'
-
-function StorySceneCard({ scene }: { scene: MissionStoryScene }) {
-  const { page } = useLanguage()
-
-  if (scene.type === 'dialogue') {
-    return (
-      <article className="story-scene-card story-scene-dialogue">
-        <div className="story-scene-illustration" aria-hidden="true"><Icon3D name={scene.illustration} /></div>
-        <div className="story-dialogue-bubble">
-          <span className="story-character-tag">{scene.character}</span>
-          <p>{scene.text}</p>
-        </div>
-      </article>
-    )
-  }
-
-  if (scene.type === 'emergencyNumbers') {
-    return (
-      <article className="story-scene-card story-scene-numbers">
-        <div className="story-scene-illustration" aria-hidden="true"><Icon3D name={scene.illustration} /></div>
-        <div className="story-number-grid">
-          {scene.numbers?.map((item) => (
-            <div key={item.label} className="emergency-number-card">
-              <div className="emergency-number-icon" aria-hidden="true"><Icon3D name={item.icon} /></div>
-              <div>
-                <p className="emergency-number-name">{item.label}</p>
-                <strong>{item.phone}</strong>
-                <span>{item.description}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </article>
-    )
-  }
-
-  if (scene.type === 'callout') {
-    return (
-      <article className="story-scene-card story-scene-callout">
-        <div className="story-callout-icon" aria-hidden="true"><Icon3D name={scene.illustration} /></div>
-        <div>
-          <p className="story-callout-label">{page.mission.remember}</p>
-          <h3>{scene.title}</h3>
-          <p>{scene.text}</p>
-        </div>
-      </article>
-    )
-  }
-
-  return (
-    <article className="story-scene-card story-scene-narration">
-      <div className="story-scene-illustration" aria-hidden="true"><Icon3D name={scene.illustration} /></div>
-      <div className="story-narration-box">
-        <span className="story-character-tag">{page.mission.narrator}</span>
-        <p>{scene.text}</p>
-      </div>
-    </article>
-  )
-}
+import { coloringSheets } from '../data/coloring'
+import { lessonPhotos } from '../data/photos'
+import { topics, topicTexts } from '../data/topics'
+import { PlaceholderPage } from './PlaceholderPage'
 
 export function MissionDetailPage() {
   const { missionId } = useParams()
-  const { language, text, page, arrow, backArrow } = useLanguage()
-  const [isSignLanguageOpen, setIsSignLanguageOpen] = useState(false)
+  const { language, page, arrow, backArrow } = useLanguage()
+  const t = page.lessons
+  const position = topics.findIndex((item) => item.id === missionId)
+  if (position < 0) return <PlaceholderPage name="notFound" />
 
-  const mission = useMemo(
-    () => {
-      const missionLevels = getMissionLevels(language)
-      return missionLevels.find((item) => item.id === missionId) ?? missionLevels[1]
-    },
-    [language, missionId],
-  )
+  const topic = topics[position]
+  const next = topics[position + 1]
+  const lesson = topicTexts[language][topic.id]
+  const photo = lessonPhotos[topic.id]
+  const sheet = coloringSheets.find((item) => item.id === topic.sheetId)
 
-  const story = mission.story
+  return <section className="min-h-[calc(100vh-72px)] bg-[linear-gradient(180deg,#e3f6ff,#f8fcff_60%,#fff9e6)] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-4xl">
+      <Link to="/missions" className="font-black text-navy-800 hover:text-hero-red">{backArrow} {page.mission.back}</Link>
+      <header className={`mt-5 flex flex-col items-center gap-5 rounded-[32px] bg-gradient-to-br p-7 text-center text-white shadow-lg sm:flex-row sm:text-start ${topic.accent}`}>
+        <span aria-hidden="true" className="grid h-28 w-28 shrink-0 place-items-center rounded-[28px] bg-white/90 text-7xl shadow"><Icon3D name={topic.icon} /></span>
+        <div><p className="text-sm font-black text-white/90">{page.mission.mission} {position + 1}</p><h1 className="mt-1 text-3xl font-black leading-tight sm:text-5xl">{lesson.title}</h1><p className="mt-3 text-lg font-bold leading-7">{lesson.intro}</p></div>
+      </header>
 
-  return (
-    <div className="mission-detail-page">
-      <div className="mission-detail-shell">
-        <header className="mission-detail-header">
-          <Link to="/missions" className="mission-detail-back-link">{backArrow} {page.mission.back}</Link>
-          <button type="button" className="mission-print-button" onClick={() => window.print()}>
-            <Icon3D name="printer" className="inline-block align-middle" /> {text.missionDetail.print}
-          </button>
-        </header>
+      <section className="mt-9" aria-labelledby="mission-video-title">
+        <h2 id="mission-video-title" className="flex items-center gap-3 text-2xl font-black text-navy-950"><Icon3D name="clapper" className="text-3xl" />{page.mission.watch}</h2>
+        <StoryPlayer key={topic.id} topicId={topic.id} />
+      </section>
 
-        <section className="mission-detail-hero">
-          <div className="mission-detail-copy">
-            <span className="mission-detail-kicker">{page.mission.mission} {mission.level}</span>
-            <h1>{mission.title}</h1>
-            <p>{story?.introduction ?? mission.description}</p>
-          </div>
+      <figure className="mt-9">
+        <h2 className="text-2xl font-black text-navy-950">{t.photo}</h2>
+        <div className="mt-4 overflow-hidden rounded-[32px] border-8 border-white bg-white shadow-[0_14px_28px_rgba(28,94,143,.16)]">
+          <img src={photo.image} alt={photo.caption[language]} loading="lazy" className="mx-auto max-h-[30rem] w-full rounded-[22px] bg-[#f3efe6] object-contain" />
+          <figcaption className="p-4"><p className="text-lg font-bold leading-7 text-navy-900">{photo.caption[language]}</p><p dir="ltr" className="mt-1 text-xs font-bold text-slate-500 rtl:text-right">Photo : <a href={photo.source} target="_blank" rel="noreferrer" className="underline">{photo.author}</a>, <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline">{photo.license}</a>, Wikimedia Commons</p></figcaption>
+        </div>
+      </figure>
 
-          <div className="mission-detail-showcase">
-            <div className="mission-detail-visual" aria-hidden="true"><Icon3D name={mission.icon} /></div>
-            <div className="mission-detail-summary-card">
-              <div className="mission-detail-summary-row">
-                <span>{mission.duration}</span>
-                <strong><span dir="ltr">+{mission.xpReward}</span> {page.common.xp}</strong>
-              </div>
-              <div className="mission-detail-summary-row">
-                <span>{text.missionsMap.difficulty[mission.difficulty]}</span>
-                <strong>{text.missionsMap.status[mission.status]}</strong>
-              </div>
-            </div>
-          </div>
-        </section>
+      <h2 className="mt-9 flex items-center gap-3 text-2xl font-black text-navy-950"><Icon3D name="check" className="text-3xl" />{t.steps}</h2>
+      <ol className="mt-4 grid gap-3">
+        {lesson.steps.map((step, index) => <li key={step} className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-[0_8px_18px_rgba(28,94,143,.1)]"><span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#21c676] text-xl font-black text-white">{index + 1}</span><span className="text-lg font-bold leading-7 text-navy-900">{step}</span></li>)}
+      </ol>
 
-        <section className="mission-video-panel" aria-labelledby="mission-video-title">
-          <div className="mission-video-header">
-            <h2 id="mission-video-title"><Icon3D name="clapper" className="inline-block align-middle" /> {text.missionDetail.videoTitle}</h2>
-            <p>{text.missionDetail.videoDescription}</p>
-          </div>
+      <h2 className="mt-9 flex items-center gap-3 text-2xl font-black text-navy-950"><Icon3D name="cross" className="text-3xl" />{t.never}</h2>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {lesson.never.map((item) => <li key={item} className="flex items-center gap-3 rounded-3xl bg-red-50 p-5 text-base font-bold leading-6 text-navy-900 ring-1 ring-red-200"><Icon3D name="cross" className="shrink-0 text-2xl" />{item}</li>)}
+      </ul>
 
-          <div className="mission-video-placeholder">
-            <div className="mission-video-icon" aria-hidden="true"><Icon3D name="clapper" className="inline-block align-middle" /></div>
-            <div>
-              <p>{text.missionDetail.videoPlaceholder}</p>
-              <div className="mission-video-actions">
-                <button type="button" className="story-primary-button">{text.missionDetail.watchStory}</button>
-                <button type="button" className="story-secondary-button">{text.missionDetail.discoverStory}</button>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div className="mt-9 rounded-[28px] bg-[#fff2bd] p-6 ring-2 ring-[#ffd95c]"><h2 className="flex items-center gap-2 text-xl font-black text-navy-950"><Icon3D name="star" className="text-3xl" />{t.remember}</h2><p className="mt-2 text-lg font-bold leading-8 text-navy-900">{lesson.remember}</p></div>
 
-        <section className="mission-story-section" aria-labelledby="mission-story-title">
-          <div className="mission-story-heading">
-            <span className="mission-story-kicker"><Icon3D name="book" className="inline-block align-middle" /> {text.missionDetail.story}</span>
-            <h2 id="mission-story-title">{text.missionDetail.discoverStory}</h2>
-          </div>
-
-          <div className="mission-story-list">
-            {story?.scenes.map((scene) => (
-              <StorySceneCard key={scene.id} scene={scene} />
-            ))}
-          </div>
-
-          {story?.recap && (
-            <div className="mission-story-recap" aria-labelledby="mission-recap-title">
-              <span className="mission-story-kicker"><Icon3D name="star" className="inline-block align-middle" /> {text.missionDetail.recapTitle}</span>
-              <h3 id="mission-recap-title">{story.recap.title}</h3>
-
-              <div className="mission-recap-grid">
-                {story.recap.items.map((item) => (
-                  <div key={item.label} className="mission-recap-item">
-                    <span aria-hidden="true"><Icon3D name={item.icon} /></span>
-                    <div>
-                      <strong>{item.label}</strong>
-                      <small>{item.description}</small>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="mission-story-footer">
-            <Link to="/quiz" className="story-primary-button">
-              {text.missionDetail.continueToQuiz} {arrow}
-            </Link>
-          </div>
-        </section>
+      <div className="mt-9 grid items-center gap-6 rounded-[32px] bg-white p-6 shadow-[0_14px_28px_rgba(28,94,143,.14)] sm:grid-cols-[180px_1fr]">
+        {sheet && <div className="mx-auto w-[180px] rotate-[-2deg] bg-white p-2 shadow-lg ring-1 ring-sky-100"><div className="aspect-[300/424]"><ColoringSheetArt sheet={sheet} /></div></div>}
+        <div className="text-center sm:text-start"><h2 className="text-2xl font-black text-navy-950">{t.yourTurn}</h2><div className="mt-5 flex flex-wrap justify-center gap-4 sm:justify-start"><Link to={`/quiz/${topic.id}`} className="flex items-center gap-2 rounded-2xl bg-hero-red px-6 py-3 font-black text-white shadow-[0_7px_0_#b51b21] transition hover:-translate-y-0.5"><Icon3D name="brain" className="text-3xl" />{t.quiz}</Link>{sheet && <Link to={`/coloring-books?sheet=${sheet.id}`} className="flex items-center gap-2 rounded-2xl bg-[#ffca28] px-6 py-3 font-black text-navy-950 shadow-[0_7px_0_#d79300] transition hover:-translate-y-0.5"><Icon3D name="crayon" className="text-3xl" />{t.color}</Link>}</div></div>
       </div>
 
-      <button
-        type="button"
-        className="sign-language-fab"
-        aria-label={page.mission.openSign}
-        onClick={() => setIsSignLanguageOpen(true)}
-      >
-        <Icon3D name="hand" className="inline-block align-middle" />
-        <span>{text.missionDetail.signLanguage}</span>
-      </button>
-
-      {isSignLanguageOpen && <SignLanguagePlayer onClose={() => setIsSignLanguageOpen(false)} />}
+      {next && <p className="mt-8 text-center"><Link to={`/missions/${next.id}`} className="text-lg font-black text-sky-700 hover:text-hero-red">{page.mission.next} {topicTexts[language][next.id].title} {arrow}</Link></p>}
+      <p className="mt-8 rounded-2xl bg-white/80 p-4 text-center text-sm font-bold leading-6 text-navy-800">{t.source}</p>
     </div>
-  )
+  </section>
 }

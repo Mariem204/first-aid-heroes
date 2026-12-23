@@ -2,14 +2,15 @@ import { NavLink } from 'react-router-dom'
 import { languages } from '../data/i18n'
 import { useLanguage } from '../contexts/LanguageContext'
 import { HeroAvatar } from './HeroAvatar'
+import { Icon3D } from './Icon3D'
 import { getHeroProfile } from '../data/user'
 
-const links = ['/', '/lessons', '/missions', '/quiz', '/coloring-books', '/about'] as const
+const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
 function Brand() {
   const { page } = useLanguage()
-  return <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label={page.common.home}>
-    <span className="relative grid h-10 w-9 place-items-center rounded-[45%_45%_50%_50%] bg-hero-red text-2xl font-black text-white shadow-sm">+</span>
+  return <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label={page.common.home}>
+    <Icon3D name="rescue" className="text-5xl" />
     <span className="text-[13px] font-black leading-[0.92] tracking-tight text-navy-900">FIRST AID<br /><span className="text-hero-red">HEROES</span></span>
   </NavLink>
 }

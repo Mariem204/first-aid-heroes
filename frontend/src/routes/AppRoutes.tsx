@@ -1,8 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { MainLayout } from '../layouts/MainLayout'
 import { HomePage } from '../pages/HomePage'
-import { LessonsPage } from '../pages/LessonsPage'
-import { LessonPage } from '../pages/LessonPage'
 import { MissionsPage } from '../pages/MissionsPage'
 import { MissionDetailPage } from '../pages/MissionDetailPage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
@@ -14,11 +12,17 @@ import { CreateHeroPage } from '../pages/CreateHeroPage'
 import { ProfilePage } from '../pages/ProfilePage'
 import { ColoringPage } from '../pages/ColoringPage'
 
+// Les leçons font maintenant partie des missions : les anciens liens continuent de marcher.
+function OldLessonLink() {
+  const { topicId } = useParams()
+  return <Navigate to={`/missions/${topicId}`} replace />
+}
+
 export function AppRoutes() {
   return <BrowserRouter><Routes><Route element={<MainLayout />}>
     <Route path="/" element={<HomePage />} />
-    <Route path="/lessons" element={<LessonsPage />} />
-    <Route path="/lessons/:topicId" element={<LessonPage />} />
+    <Route path="/lessons" element={<Navigate to="/missions" replace />} />
+    <Route path="/lessons/:topicId" element={<OldLessonLink />} />
     <Route path="/missions" element={<MissionsPage />} />
     <Route path="/missions/:missionId" element={<MissionDetailPage />} />
     <Route path="/quiz" element={<QuizPage />} />

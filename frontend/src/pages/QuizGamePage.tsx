@@ -7,11 +7,27 @@ import { getQuizColor } from '../data/quizColors'
 import { buildRound, dailyQuizId, quizPointsKey } from '../data/quiz'
 import { topics, topicTexts } from '../data/topics'
 import { awardQuizPoints } from '../data/user'
+import { isMusicOn, playQuizSong, saveMusicOn } from '../utils/quizSong'
 import { PlaceholderPage } from './PlaceholderPage'
 
 const secondsPerQuestion = 30
 const xpPerAnswer = 100
 const letters = { fr: ['A', 'B', 'C'], en: ['A', 'B', 'C'], ar: ['أ', 'ب', 'ج'] }
+
+function MusicButton() {
+  const { page } = useLanguage()
+  const [isOn, setIsOn] = useState(isMusicOn)
+  useEffect(() => (isOn ? playQuizSong() : undefined), [isOn])
+  const toggle = () => {
+    saveMusicOn(!isOn)
+    setIsOn(!isOn)
+  }
+  const label = isOn ? page.game.musicOff : page.game.musicOn
+  return <button type="button" onClick={toggle} aria-label={label} title={label} className="fixed bottom-4 start-4 z-20 grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_5px_0_#ecd3a6] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#8a56e8]">
+    <Icon3D name="music" className={`text-5xl ${isOn ? 'quiz-music-on' : 'opacity-50 grayscale'}`} />
+    {!isOn && <span aria-hidden="true" className="absolute h-1.5 w-14 -rotate-45 rounded-full bg-hero-red ring-2 ring-white" />}
+  </button>
+}
 
 function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => void }) {
   const { language, page, arrow, backArrow } = useLanguage()
@@ -55,7 +71,7 @@ function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => voi
       {reward && reward.unlocked.length > 0 && <div className="mt-6 rounded-3xl bg-[#fff1d6] p-5"><p className="text-xl font-black text-navy-950">{t.unlocked}</p><div className="mt-3 flex justify-center gap-4">{reward.unlocked.map((avatar) => <div key={avatar.id}><HeroAvatar avatarId={avatar.id} className="hero-pop !h-48" /><p className="mt-1 font-black text-navy-950">{avatar.name[language]}</p></div>)}</div><Link to="/create-hero" className="mt-4 inline-block font-black text-hero-red underline underline-offset-4">{t.pickHero} {arrow}</Link></div>}
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <button type="button" onClick={onRestart} className="rounded-2xl bg-hero-red px-6 py-4 font-black text-white shadow-[0_7px_0_#b51b21]">{t.again}</button>
-        <Link to={quizId === dailyQuizId ? '/lessons' : `/lessons/${quizId}`} className="rounded-2xl bg-[#ffca28] px-6 py-4 font-black text-navy-950 shadow-[0_7px_0_#d79300]">{t.lesson}</Link>
+        <Link to={quizId === dailyQuizId ? '/missions' : `/missions/${quizId}`} className="rounded-2xl bg-[#ffca28] px-6 py-4 font-black text-navy-950 shadow-[0_7px_0_#d79300]">{t.lesson}</Link>
       </div>
       <Link to="/quiz" className="mt-8 inline-block font-black text-[#8a4b00]">{backArrow} {t.back}</Link>
     </div></section>
@@ -109,5 +125,8 @@ export function QuizGamePage() {
   const { id = '' } = useParams()
   const [attempt, setAttempt] = useState(0)
   if (id !== dailyQuizId && !topics.some((topic) => topic.id === id)) return <PlaceholderPage name="notFound" />
-  return <QuizRound key={`${id}-${attempt}`} quizId={id} onRestart={() => setAttempt((value) => value + 1)} />
+  return <>
+    <QuizRound key={`${id}-${attempt}`} quizId={id} onRestart={() => setAttempt((value) => value + 1)} />
+    <MusicButton />
+  </>
 }

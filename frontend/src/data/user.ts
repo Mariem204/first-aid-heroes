@@ -14,6 +14,7 @@ export type HeroProfile = {
   xp: number
   /** Meilleur nombre de points déjà obtenu pour chaque quiz (rejouer ne rapporte que la différence). */
   quizPoints: Record<string, number>
+  /** Missions dont l'histoire a été regardée jusqu'au bout. */
   missions: string[]
   badges: string[]
 }
@@ -65,4 +66,16 @@ export function awardQuizPoints(quizKey: string, points: number) {
   const xp = profile.xp + gained
   saveHeroProfile({ ...profile, xp, quizPoints: { ...profile.quizPoints, [quizKey]: points } })
   return { gained, unlocked: heroAvatars.filter((avatar) => avatar.points > profile.xp && avatar.points <= xp) }
+}
+
+export function completeStory(topicId: string) {
+  const profile = getHeroProfile()
+  if (!profile.missions.includes(topicId)) saveHeroProfile({ ...profile, missions: [...profile.missions, topicId] })
+}
+
+/** Une mission est réussie quand l'histoire est regardée et que le quiz a rapporté des points. */
+export function getMissionProgress(profile: HeroProfile, topicId: string) {
+  const hasStory = profile.missions.includes(topicId)
+  const hasQuiz = (profile.quizPoints[topicId] ?? 0) > 0
+  return { hasStory, hasQuiz, isDone: hasStory && hasQuiz }
 }

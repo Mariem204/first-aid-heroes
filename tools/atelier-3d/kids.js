@@ -19,27 +19,33 @@ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
 export function kid(o){
   const m=new Model(),skin=o.skin||'#f0b48c',blush=o.blush||'#ec7f6c',hair=o.hairColor||'#3b2218'
   // peau
-  const lid=mir(inter(.01,ell(.285,H+.02,.575,.215,.25,.17),p=>-(p[1]-(H+(o.girl?.4:o.calm?-.12:.17))+.1*(p[0]-.285))))
+  const lid=mir(inter(.01,ell(.285,H+.02,.575,.215,.25,.17),p=>-(p[1]-(H+(o.girl?.4:o.closed?-9:o.calm?-.12:.17))+.1*(p[0]-.285))))
   const ears=mir(ell(.8,H-.05,-.02,.12,.18,.1))
   m.add(U(.05,U(.09,headCore,ears,ell(0,H-.1,.73,.095,.08,.09)),lid),p=>{const x=Math.abs(p[0]),d=Math.hypot(x-.47,p[1]-(H-.22),(p[2]-.55)*.6);const n=Math.hypot(p[0],p[1]-(H-.1),(p[2]-.8)*.8);return[skin,blush,p[2]>.2?max(.55*(1-smooth(.05,.27,d)),.28*(1-smooth(.03,.15,n))):(x>.78?.3:0)]},'skin',HB,.02)
   function max(a,b){return a>b?a:b}
   m.add(cap([0,1.4,0],[0,1.75,0],.2),skin,'skin',[-.4,1.2,-.4,.4,1.9,.4],.024)
   // yeux
-  const e=(f,c,h=.011,mat='eye')=>m.add(mir(f),c,mat,FB,h,{noOcc:true})
-  e(ell(.285,H+.02,.57,.19,.225,.155),'#ffffff')
   const ex=.268,ey=H+.012
+  const e=(f,c,h=.011,mat='eye')=>m.add(mir(f),c,mat,FB,h,{noOcc:true})
+  if(o.closed)m.add(mir(U(.02,...[-3,-2,-1,0,1,2].map(i=>{const q=t=>[.285+t*.055,H-.09+.012*t*t,.585+.17*Math.sqrt(1-(t*.055/.26)**2)-.012*0];return cap(q(i),q(i+1),.018,.018)}))),'#3a2018','hair',FB,.009,{noOcc:true})
+  else{
+  e(ell(.285,H+.02,.57,.19,.225,.155),'#ffffff')
   e(ell(ex,ey,.66,.125,.15,.082),p=>[o.iris||'#6b3d1e',o.iris2||'#c98444',smooth(.05,-.12,p[1]-ey)])
   e(ell(ex,ey+.005,.685,.075,.095,.072),'#120a08')
-  m.add(U(0,sph(ex+.045,ey+.065,.738,.032),sph(-ex+.045,ey+.065,.738,.032),sph(ex-.04,ey-.055,.735,.016),sph(-ex-.04,ey-.055,.735,.016)),'#ffffff','eye',FB,.008,{noOcc:true,m:{emissive:'#ffffff',emissiveIntensity:.6}})
+  m.add(U(0,sph(ex+.045,ey+.065,.738,.032),sph(-ex+.045,ey+.065,.738,.032),sph(ex-.04,ey-.055,.735,.016),sph(-ex-.04,ey-.055,.735,.016)),'#ffffff','eye',FB,.008,{noOcc:true,m:{emissive:'#ffffff',emissiveIntensity:.6}})}
   // sourcils
-  const by=H+.335,bz=(x,y)=>frontZ(x,y)-.005
-  if(!o.noBrow)m.add(mir(U(.04,cap([.15,by+.005,bz(.15,by+.005)],[.3,by+.035,bz(.3,by+.035)],.034,.04),cap([.3,by+.035,bz(.3,by+.035)],[.44,by-.03,bz(.44,by-.03)],.04,.024))),hair,'hair',FB,.012,{noOcc:true})
+  const W1=o.mouth==='sad'||o.mouth==='oh'?.05:0,by=H+.335,bz=(x,y)=>frontZ(x,y)-.005
+  if(!o.noBrow)m.add(mir(U(.04,cap([.15,by+.005+W1,bz(.15,by+.005+W1)],[.3,by+.035,bz(.3,by+.035)],.034,.04),cap([.3,by+.035,bz(.3,by+.035)],[.44,by-.03-W1,bz(.44,by-.03-W1)],.04,.024))),hair,'hair',FB,.012,{noOcc:true})
   if(o.girl){const a=[160,140,118,95,72,50,30,14].map(d=>{const t=d*Math.PI/180,x=.285+.178*Math.cos(t),y=H+.02+.212*Math.sin(t);return[x,y,Math.max(.57+.06,frontZ(x,y)+.004)]});const e1=a[6],e2=a[5];m.add(mir(U(.02,...a.slice(1).map((b,i)=>cap(a[i],b,.011+i*.0016,.0126+i*.0016)),cap(e1,[e1[0]+.08,e1[1]+.05,e1[2]-.02],.021,.007),cap(e2,[e2[0]+.07,e2[1]+.075,e2[2]],.019,.006))),'#1d110d','hair',FB,.009,{noOcc:true})}
   // bouche
   const my=H-.3,smile=p=>p[1]-(my+.03+.55*p[0]*p[0]),face=infl(headCore,.012)
   const mouth=inter(.02,inter(.02,ell(0,my+.02,.6,.23,.18,.4),smile),face)
-  m.add(mouth,p=>p[1]<my-.075?['#e8646a','#e8646a',1]:'#7a1f28','soft',FB,.011,{noOcc:true})
-  m.add(inter(.012,inter(.01,inter(.01,ell(0,my+.02,.6,.2,.17,.4),smile),infl(headCore,.02)),p=>(my-.035+.4*p[0]*p[0])-p[1]),'#ffffff','eye',FB,.01,{noOcc:true})
+  const arc=(k,y0)=>U(.01,...[-3,-2,-1,0,1,2].map(i=>{const q=t=>{const x=t*.055,y=y0+k*x*x;return[x,y,frontZ(x,y)+.004]};return cap(q(i),q(i+1),.021,.021)}))
+  if(o.mouth==='smile')m.add(arc(3,my-.06),'#8a2a2c','soft',FB,.009,{noOcc:true})
+  else if(o.mouth==='sad')m.add(arc(-3,my+.02),'#8a2a2c','soft',FB,.009,{noOcc:true})
+  else if(o.mouth==='oh')m.add(inter(.02,ell(0,my-.02,.6,.095,.11,.4),face),p=>p[1]<my-.07?'#e8646a':'#7a1f28','soft',FB,.009,{noOcc:true})
+  else{m.add(mouth,p=>p[1]<my-.075?['#e8646a','#e8646a',1]:'#7a1f28','soft',FB,.011,{noOcc:true})
+  m.add(inter(.012,inter(.01,inter(.01,ell(0,my+.02,.6,.2,.17,.4),smile),infl(headCore,.02)),p=>(my-.035+.4*p[0]*p[0])-p[1]),'#ffffff','eye',FB,.01,{noOcc:true})}
   // cheveux
   if(o.hair)m.add(HAIR[o.hair](),p=>[hair,o.hair2||hair,smooth(H-.2,H+.9,p[1])*.8],'hair',HB,.024)
   if(o.hair==='tails')m.add(mir(tor(.9,H+.12,-.09,.13,.06,'x')),'#ffd02e','gloss',HB,.02)

@@ -1,90 +1,68 @@
 import type { CSSProperties } from 'react'
-import { Icon3D } from '../components/Icon3D'
-import { useLanguage } from '../contexts/LanguageContext'
-import { getMissionLevels } from '../data/missionTexts'
-import { getHeroProfile, getNextAvatar } from '../data/user'
-import { MissionMapCard } from '../components/MissionMapCard'
 import missionHeroBackground from '../assets/mission-hero-background-v2.png'
+import { Icon3D } from '../components/Icon3D'
+import { MissionMapCard } from '../components/MissionMapCard'
+import { useLanguage } from '../contexts/LanguageContext'
+import { topics } from '../data/topics'
+import { getHeroProfile, getMissionProgress, getNextAvatar } from '../data/user'
 
 export function MissionsPage() {
-  const { language, text } = useLanguage()
-  const missionLevels = getMissionLevels(language)
-  const { xp } = getHeroProfile()
+  const { text, page } = useLanguage()
+  const profile = getHeroProfile()
+  const { xp } = profile
   const xpGoal = getNextAvatar(xp)?.points ?? xp
-  const availableMission = missionLevels.find((mission) => mission.status === 'available')
-  const currentLevel = availableMission?.level ?? missionLevels.length
-  const xpProgress = Math.min(100, Math.round((xp / xpGoal) * 100))
+  const progress = topics.map((topic) => getMissionProgress(profile, topic.id))
+  const medals = progress.filter((item) => item.isDone).length
+  const stories = progress.filter((item) => item.hasStory).length
 
   return (
     <div className="missions-page-shell">
-      <main className="missions-page">
+      <div className="missions-page">
         <section className="missions-hero" style={{ '--missions-hero-image': `url(${missionHeroBackground})` } as CSSProperties}>
           <div className="missions-hero-copy">
             <span className="missions-label">{text.missionsMap.eyebrow}</span>
-            <h1>
-              {text.missionsMap.title}
-            </h1>
+            <h1>{text.missionsMap.title}</h1>
             <p>{text.missionsMap.description}</p>
           </div>
 
           <div className="missions-hero-visual">
             <div className="mission-progress-card">
               <div className="mission-progress-header">
-                <span><Icon3D name="star" className="inline-block align-middle text-xl" /> {text.missionsMap.levelLabel} {currentLevel}</span>
-                <small>{text.missionsMap.juniorHero}</small>
+                <span><Icon3D name="star" className="inline-block align-middle text-xl" /> {page.mission.points}</span>
               </div>
-
-              <div className="mission-xp-track">
-                <span style={{ width: `${xpProgress}%` }} />
-              </div>
-
+              <div className="mission-xp-track"><span style={{ width: `${xpGoal ? Math.min(100, Math.round((xp / xpGoal) * 100)) : 0}%` }} /></div>
               <div className="mission-xp-text"><span dir="ltr">{xp} / {xpGoal}</span> {text.missionsMap.xp}</div>
-
               <div className="mission-stats-row">
                 <div className="mission-stat-box">
-                  <span aria-hidden="true"><Icon3D name="shield" /></span>
-                  <strong>3</strong>
-                  <small>{text.missionsMap.badges}</small>
+                  <span aria-hidden="true"><Icon3D name="medal" /></span>
+                  <strong dir="ltr">{medals} / {topics.length}</strong>
+                  <small>{page.mission.medals}</small>
                 </div>
                 <div className="mission-stat-box">
-                  <span aria-hidden="true"><Icon3D name="flame" /></span>
-                  <strong>2</strong>
-                  <small>{text.missionsMap.dayStreak}</small>
+                  <span aria-hidden="true"><Icon3D name="clapper" /></span>
+                  <strong dir="ltr">{stories} / {topics.length}</strong>
+                  <small>{page.mission.watched}</small>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="mission-map-section" aria-labelledby="adventure-map-title">
+        <section className="mt-10" aria-labelledby="adventure-map-title">
           <h2 id="adventure-map-title" className="sr-only">{text.missionsMap.mapEyebrow}</h2>
-
-          <div className="mission-map">
-            {missionLevels.map((mission, index) => (
-              <div key={mission.id} className="mission-map-node" style={{ animationDelay: `${index * 80}ms` }}>
-                <div className={`mission-node-marker ${mission.status}`} aria-hidden="true">
-                  {mission.status === 'completed' ? '✓' : mission.status === 'available' ? '●' : <Icon3D name="lock" />}
-                </div>
-                <MissionMapCard
-                  mission={mission}
-                  statusLabels={text.missionsMap.status}
-                  difficultyLabels={text.missionsMap.difficulty}
-                  continueLabel={text.missionsMap.continue}
-                  xpLabel={text.missionsMap.xp}
-                />
-              </div>
-            ))}
-
-            <div className="mission-end-card">
-              <div className="mission-end-illustration"><Icon3D name="trophy" /></div>
-              <div>
-                <span className="mission-end-tag">{text.missionsMap.heroMaster}</span>
-                <h3>{text.missionsMap.heroMasterTitle}</h3>
-              </div>
+          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+            {topics.map((topic, index) => <MissionMapCard key={topic.id} topic={topic} number={index + 1} profile={profile} />)}
+          </div>
+          <div className="mission-end-card mt-8">
+            <div className="mission-end-illustration"><Icon3D name="trophy" /></div>
+            <div>
+              <span className="mission-end-tag">{text.missionsMap.heroMaster}</span>
+              <h3>{text.missionsMap.heroMasterTitle}</h3>
             </div>
           </div>
+          <p className="mx-auto mt-8 max-w-3xl rounded-2xl bg-white/80 p-4 text-center text-sm font-bold leading-6 text-navy-800">{page.lessons.source}</p>
         </section>
-      </main>
+      </div>
     </div>
   )
 }
