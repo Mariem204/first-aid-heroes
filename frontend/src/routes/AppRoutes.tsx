@@ -12,11 +12,6 @@ import { CreateHeroPage } from '../pages/CreateHeroPage'
 import { ProfilePage } from '../pages/ProfilePage'
 import { ColoringPage } from '../pages/ColoringPage'
 
-const pageRoutes = [
-  ['/dashboard', 'Mon tableau de bord'],
-  ['/about', 'À propos de First Aid Heroes'],
-] as const
-
 export function AppRoutes() {
   return <BrowserRouter><Routes><Route element={<MainLayout />}>
     <Route path="/" element={<HomePage />} />
@@ -29,7 +24,8 @@ export function AppRoutes() {
     <Route path="/create-hero" element={<CreateHeroPage />} />
     <Route path="/profile" element={<ProfilePage />} />
     <Route path="/coloring-books" element={<ColoringPage />} />
-    {pageRoutes.map(([path, title]) => <Route key={path} path={path} element={<PlaceholderPage title={title} />} />)}
-    <Route path="*" element={<PlaceholderPage title="Page introuvable" description="Cette page n'existe pas ou a été déplacée." />} />
+    <Route path="/dashboard" element={<PlaceholderPage name="dashboard" />} />
+    <Route path="/about" element={<PlaceholderPage name="about" />} />
+    <Route path="*" element={<PlaceholderPage name="notFound" />} />
   </Route></Routes></BrowserRouter>
 }

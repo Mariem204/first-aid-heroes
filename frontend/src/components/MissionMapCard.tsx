@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../contexts/LanguageContext'
 import type { MissionLevel } from '../types/missionTypes'
 
 type MissionMapCardProps = {
@@ -15,6 +16,7 @@ type MissionMapCardProps = {
 }
 
 function MissionCardContent({ mission, statusLabels, difficultyLabels, continueLabel, xpLabel }: MissionMapCardProps) {
+  const { arrow, page } = useLanguage()
   const isLocked = mission.status === 'locked'
   const isAvailable = mission.status === 'available'
   const isCompleted = mission.status === 'completed'
@@ -32,7 +34,7 @@ function MissionCardContent({ mission, statusLabels, difficultyLabels, continueL
 
       <div className="mission-card-body">
         <div className="mission-card-topline">
-          <span className="mission-card-level">Level {mission.level}</span>
+          <span className="mission-card-level">{page.common.level} {mission.level}</span>
           <span className="mission-card-time">{mission.duration}</span>
         </div>
 
@@ -43,13 +45,13 @@ function MissionCardContent({ mission, statusLabels, difficultyLabels, continueL
           </div>
 
           <div className={`mission-state-chip ${mission.status}`}>
-            {isCompleted ? '✓ Complete' : isAvailable ? 'Available' : 'Locked'}
+            {isCompleted && '✓ '}{statusLabel}
           </div>
         </div>
 
         <div className="mission-card-meta">
           <span>{mission.image} {difficultyLabels[mission.difficulty]}</span>
-          <span>+{mission.xpReward} {xpLabel}</span>
+          <span><span dir="ltr">+{mission.xpReward}</span> {xpLabel}</span>
         </div>
 
         <div className="mission-card-footer">
@@ -68,7 +70,7 @@ function MissionCardContent({ mission, statusLabels, difficultyLabels, continueL
               <strong>{mission.progress}%</strong>
               {isAvailable && (
                 <button type="button" className="mission-continue-button">
-                  {continueLabel} <span>→</span>
+                  {continueLabel} <span>{arrow}</span>
                 </button>
               )}
             </div>

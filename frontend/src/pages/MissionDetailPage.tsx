@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SignLanguagePlayer } from '../components/SignLanguagePlayer'
 import { useLanguage } from '../contexts/LanguageContext'
-import { missionLevels } from '../data/levels'
+import { getMissionLevels } from '../data/missionTexts'
 import type { MissionStoryScene } from '../types/missionTypes'
 
 function StorySceneCard({ scene }: { scene: MissionStoryScene }) {
+  const { page } = useLanguage()
+
   if (scene.type === 'dialogue') {
     return (
       <article className="story-scene-card story-scene-dialogue">
@@ -43,7 +45,7 @@ function StorySceneCard({ scene }: { scene: MissionStoryScene }) {
       <article className="story-scene-card story-scene-callout">
         <div className="story-callout-icon" aria-hidden="true">{scene.illustration}</div>
         <div>
-          <p className="story-callout-label">À retenir</p>
+          <p className="story-callout-label">{page.mission.remember}</p>
           <h3>{scene.title}</h3>
           <p>{scene.text}</p>
         </div>
@@ -55,7 +57,7 @@ function StorySceneCard({ scene }: { scene: MissionStoryScene }) {
     <article className="story-scene-card story-scene-narration">
       <div className="story-scene-illustration" aria-hidden="true">{scene.illustration}</div>
       <div className="story-narration-box">
-        <span className="story-character-tag">Narrateur</span>
+        <span className="story-character-tag">{page.mission.narrator}</span>
         <p>{scene.text}</p>
       </div>
     </article>
@@ -64,12 +66,15 @@ function StorySceneCard({ scene }: { scene: MissionStoryScene }) {
 
 export function MissionDetailPage() {
   const { missionId } = useParams()
-  const { text } = useLanguage()
+  const { language, text, page, arrow, backArrow } = useLanguage()
   const [isSignLanguageOpen, setIsSignLanguageOpen] = useState(false)
 
   const mission = useMemo(
-    () => missionLevels.find((item) => item.id === missionId) ?? missionLevels[1],
-    [missionId],
+    () => {
+      const missionLevels = getMissionLevels(language)
+      return missionLevels.find((item) => item.id === missionId) ?? missionLevels[1]
+    },
+    [language, missionId],
   )
 
   const story = mission.story
@@ -78,7 +83,7 @@ export function MissionDetailPage() {
     <div className="mission-detail-page">
       <div className="mission-detail-shell">
         <header className="mission-detail-header">
-          <Link to="/missions" className="mission-detail-back-link">← Retour aux missions</Link>
+          <Link to="/missions" className="mission-detail-back-link">{backArrow} {page.mission.back}</Link>
           <button type="button" className="mission-print-button" onClick={() => window.print()}>
             🖨️ {text.missionDetail.print}
           </button>
@@ -86,7 +91,7 @@ export function MissionDetailPage() {
 
         <section className="mission-detail-hero">
           <div className="mission-detail-copy">
-            <span className="mission-detail-kicker">Mission {mission.level}</span>
+            <span className="mission-detail-kicker">{page.mission.mission} {mission.level}</span>
             <h1>{mission.title}</h1>
             <p>{story?.introduction ?? mission.description}</p>
           </div>
@@ -96,11 +101,11 @@ export function MissionDetailPage() {
             <div className="mission-detail-summary-card">
               <div className="mission-detail-summary-row">
                 <span>{mission.duration}</span>
-                <strong>+{mission.xpReward} XP</strong>
+                <strong><span dir="ltr">+{mission.xpReward}</span> {page.common.xp}</strong>
               </div>
               <div className="mission-detail-summary-row">
                 <span>{text.missionsMap.difficulty[mission.difficulty]}</span>
-                <strong>{mission.status}</strong>
+                <strong>{text.missionsMap.status[mission.status]}</strong>
               </div>
             </div>
           </div>
@@ -157,7 +162,7 @@ export function MissionDetailPage() {
 
           <div className="mission-story-footer">
             <Link to="/quiz" className="story-primary-button">
-              {text.missionDetail.continueToQuiz} →
+              {text.missionDetail.continueToQuiz} {arrow}
             </Link>
           </div>
         </section>
@@ -166,7 +171,7 @@ export function MissionDetailPage() {
       <button
         type="button"
         className="sign-language-fab"
-        aria-label="Ouvrir la langue des signes"
+        aria-label={page.mission.openSign}
         onClick={() => setIsSignLanguageOpen(true)}
       >
         🤟

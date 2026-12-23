@@ -1,21 +1,29 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { languages, translations, type Language } from '../data/i18n'
+import { defaultLanguage, languages, translations, type Language } from '../data/i18n'
+import { pageTexts } from '../data/pageTexts'
+
+// Nouvelle clé : l'ancienne enregistrait « fr » automatiquement, sans choix de l'utilisateur.
+const storageKey = 'first-aid-language-choice'
 
 const LanguageContext = createContext<{ language: Language; setLanguage: (language: Language) => void }>({
-  language: 'fr',
+  language: defaultLanguage,
   setLanguage: () => undefined,
 })
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('first-aid-language') as Language | null
-    return saved && languages.some((item) => item.value === saved) ? saved : 'fr'
+  const [language, setCurrentLanguage] = useState<Language>(() => {
+    const saved = localStorage.getItem(storageKey)
+    return languages.find((item) => item.value === saved)?.value ?? defaultLanguage
   })
+
+  const setLanguage = (next: Language) => {
+    localStorage.setItem(storageKey, next)
+    setCurrentLanguage(next)
+  }
 
   useEffect(() => {
     const current = languages.find((item) => item.value === language) ?? languages[0]
-    localStorage.setItem('first-aid-language', language)
-    document.documentElement.lang = language
+    document.documentElement.lang = current.locale
     document.documentElement.dir = current.direction
   }, [language])
 
@@ -24,5 +32,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
 export function useLanguage() {
   const { language, setLanguage } = useContext(LanguageContext)
-  return { language, setLanguage, text: translations[language] }
+  const isRtl = language === 'ar'
+  return { language, setLanguage, text: translations[language], page: pageTexts[language], arrow: isRtl ? '←' : '→', backArrow: isRtl ? '→' : '←' }
 }

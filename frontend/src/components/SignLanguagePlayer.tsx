@@ -1,8 +1,12 @@
+import { useLanguage } from '../contexts/LanguageContext'
+
 type SignLanguagePlayerProps = {
   onClose: () => void
 }
 
 export function SignLanguagePlayer({ onClose }: SignLanguagePlayerProps) {
+  const { text, page } = useLanguage()
+
   return (
     <div
       className="sign-language-overlay"
@@ -19,18 +23,18 @@ export function SignLanguagePlayer({ onClose }: SignLanguagePlayerProps) {
         <button
           type="button"
           className="sign-language-close"
-          aria-label="Fermer la langue des signes"
+          aria-label={page.mission.closeSign}
           onClick={onClose}
         >
           ×
         </button>
 
-        <p className="sign-language-kicker">🤟 Langue des signes</p>
-        <h2 id="sign-language-title">Cette histoire en langue des signes</h2>
+        <p className="sign-language-kicker">🤟 {text.missionDetail.signLanguage}</p>
+        <h2 id="sign-language-title">{page.mission.signTitle}</h2>
 
         <div className="sign-language-placeholder" aria-live="polite">
           <span aria-hidden="true">🎬</span>
-          <p>La version en langue des signes sera ajoutée ici prochainement.</p>
+          <p>{page.mission.signSoon}</p>
         </div>
       </div>
     </div>

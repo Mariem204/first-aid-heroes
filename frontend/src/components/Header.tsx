@@ -7,7 +7,8 @@ import { getHeroProfile } from '../data/user'
 const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
 function Brand() {
-  return <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label="First Aid Heroes, accueil">
+  const { page } = useLanguage()
+  return <NavLink to="/" className="flex shrink-0 items-center gap-2.5" aria-label={page.common.home}>
     <span className="relative grid h-10 w-9 place-items-center rounded-[45%_45%_50%_50%] bg-hero-red text-2xl font-black text-white shadow-sm">+</span>
     <span className="text-[13px] font-black leading-[0.92] tracking-tight text-navy-900">FIRST AID<br /><span className="text-hero-red">HEROES</span></span>
   </NavLink>
@@ -16,7 +17,7 @@ function Brand() {
 type HeaderProps = { floating?: boolean }
 
 export function Header({ floating = false }: HeaderProps) {
-  const { language, setLanguage, text } = useLanguage()
+  const { language, setLanguage, text, page } = useLanguage()
   const currentLanguage = languages.find((item) => item.value === language) ?? languages[0]
   const isConnected = localStorage.getItem('first-aid-connected') === 'true'
   const profile = getHeroProfile()
@@ -30,12 +31,12 @@ export function Header({ floating = false }: HeaderProps) {
       <div className="flex items-center gap-2 text-[11px] font-extrabold">
         <label className="flex items-center rounded-lg border border-sky-200 bg-white px-2 py-1 text-navy-800 shadow-sm">
           <span className="sr-only">{text.header.language}</span>
-          <span aria-hidden="true" className="mr-1 text-sm">◎</span>
-          <select value={currentLanguage.value} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label={text.header.language} className="cursor-pointer appearance-none bg-transparent py-1 pr-1 font-black outline-none">
+          <span aria-hidden="true" className="me-1 text-sm">◎</span>
+          <select value={currentLanguage.value} onChange={(event) => setLanguage(event.target.value as typeof language)} aria-label={text.header.language} className="cursor-pointer appearance-none bg-transparent py-1 pe-1 font-black outline-none">
             {languages.map((item) => <option key={item.value} value={item.value}>{item.shortLabel}</option>)}
           </select>
         </label>
-        {isConnected ? <NavLink to="/create-hero" aria-label="Modifier mon avatar" title="Modifier mon avatar" className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId === 'hero-girl' ? 'hero-girl' : 'hero-boy'} color={profile.heroColor} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
+        {isConnected ? <NavLink to="/create-hero" aria-label={page.common.editAvatar} title={page.common.editAvatar} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId === 'hero-girl' ? 'hero-girl' : 'hero-boy'} color={profile.heroColor} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
       </div>
     </div>
   </header>
