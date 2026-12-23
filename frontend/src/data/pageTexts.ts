@@ -1,7 +1,7 @@
 import type { Language } from './i18n'
 
 const fr = {
-  common: { home: 'First Aid Heroes, accueil', free: 'GRATUIT', xp: 'pièces', level: 'Niveau' },
+  common: { siteName: ['First Aid', 'Heroes'], home: 'First Aid Heroes, accueil', free: 'GRATUIT', xp: 'pièces', level: 'Niveau' },
   landing: {
     badge: 'APPRENDS · JOUE · DEVIENS UN HÉROS', titleStart: 'Le monde des petits', titleHero: 'héros', titleEnd: 'commence ici.',
     description: 'Entre dans le monde de First Aid Heroes et découvre les petits gestes courageux qui changent tout.',
@@ -37,7 +37,7 @@ const fr = {
 export type PageTexts = typeof fr
 
 const en: PageTexts = {
-  common: { home: 'First Aid Heroes, home', free: 'FREE', xp: 'coins', level: 'Level' },
+  common: { siteName: ['First Aid', 'Heroes'], home: 'First Aid Heroes, home', free: 'FREE', xp: 'coins', level: 'Level' },
   landing: {
     badge: 'LEARN · PLAY · BECOME A HERO', titleStart: 'A world of little', titleHero: 'heroes', titleEnd: 'starts here.',
     description: 'Enter the First Aid Heroes world and discover brave little actions that make a big difference.',
@@ -72,37 +72,37 @@ const en: PageTexts = {
 
 // Arabe tunisien (derja), phrases courtes pour les enfants.
 const ar: PageTexts = {
-  common: { home: 'First Aid Heroes، الصفحة الرئيسية', free: 'بلاش', xp: 'بياسة', level: 'المستوى' },
+  common: { siteName: ['أبطال', 'الإسعافات'], home: 'أبطال الإسعافات، الصفحة الرئيسية', free: 'بلاش', xp: 'نقطة', level: 'المستوى' },
   landing: {
     badge: 'اتعلّم · العب · ولّي بطل', titleStart: 'من هنا يبدا عالم', titleHero: 'الأبطال', titleEnd: 'الصغار.',
-    description: 'ادخل لعالم First Aid Heroes واكتشف حاجات صغيرة وشجاعة تعمل فرق كبير.',
+    description: 'ادخل لعالم أبطال الإسعافات واكتشف حاجات صغيرة وشجاعة تعمل فرق كبير.',
     start: 'ابدا المغامرة',
-    world: { eyebrow: 'مرحبا بيك يا مستكشف', title: 'مرحبا بيك في عالم First Aid Heroes', text: 'اتعلّم والعب وولّي بطل، واكتشف كيفاش تعاون روحك وتعاون غيرك.' },
+    world: { eyebrow: 'مرحبا بيك يا مستكشف', title: 'مرحبا بيك في عالم أبطال الإسعافات', text: 'اتعلّم والعب وولّي بطل، واكتشف كيفاش تعاون روحك وتعاون غيرك.' },
     learn: { eyebrow: 'اتعلّم', title: 'اتعلّم كيفاش تكون بطل', text: 'حاجات صغيرة تتعلّمها تعطيك الثقة باش تعاون غيرك، بالهداوة ومن غير خطر.', cards: [['الإسعافات الأولية', 'اتعلّم شنوّة تعمل كي يبدا حد محتاج للمعاونة.'], ['السلامة', 'اكتشف كيفاش تحمي روحك في الدار وفي المكتب وفي الشارع.'], ['معاونة الناس', 'اتعلّم كيفاش تتصرّف وتقعد هادي وتعاون غيرك.']] },
     play: { eyebrow: 'العب', title: 'اتعلّم وإنتي تلعب', text: 'كويزات ومهمات إنقاذ وجوائز ومستويات: كل حاجة جديدة تتعلّمها تولّي مغامرة.', button: 'ابدا العب', levelUp: 'طلعت مستوى!', quizTime: 'وقت الكويز!', rescue: 'مهمة إنقاذ' },
     create: { eyebrow: 'على ذوقك', title: 'اصنع البطل متاعك', text: 'اختار البطل متاعك، سمّيه، واعمل شخصية ما كيفها حد.', button: 'اصنع البطل متاعي' },
-    coloring: { eyebrow: 'التلوين', title: 'لوّن مغامرتك', text: 'اطبع ولوّن وخلّي مغامرات First Aid Heroes تحيا.', button: 'شوف صور التلوين' },
+    coloring: { eyebrow: 'التلوين', title: 'لوّن مغامرتك', text: 'اطبع ولوّن وخلّي مغامرات أبطال الإسعافات تحيا.', button: 'شوف صور التلوين' },
     progress: { eyebrow: 'تقدّمك', title: 'كل حاجة باهية تعملها تزيدك قوّة', text: 'كل مهمة تكمّلها تقرّبك أكثر باش تولّي بطل.', steps: ['المستوى 1', 'المستوى 2', 'المستوى 3', 'بطل!'] },
     final: { title: 'حاضر باش تولّي بطل الإسعافات الأولية؟', text: 'اتعلّم. العب. عاون. كون بطل.' },
   },
   login: { testAccount: 'حساب للتجربة', testPassword: 'كلمة السر', wrong: 'الإيميل ولا كلمة السر غالطين.' },
   account: { guest: 'من غير حساب، تقدّمك ما يتسجّلش.', emailTaken: 'الإيميل هاذا عندو حساب.', logOut: 'اخرج من الحساب' },
   createHero: { nameQuestion: 'شنوّة اسم البطل متاعك؟', namePlaceholder: 'سمّي البطل متاعك', myHero: 'البطل متاعي', save: 'كمّل', previous: 'الأبطال اللي قبل', following: 'أبطال أخرين' },
-  shop: { title: 'حانوت الأبطال', why: 'اتفرّج في الحكايات وجاوب في الكويز باش تربح بياسات. بالبياسات متاعك، اشري أبطال وحاجات يلبسوهم!', coins: 'البياسات متاعي', tabs: { hero: 'الأبطال', head: 'للراس', eyes: 'المرايات', bag: 'السيكان', pet: 'الأصحاب' }, buy: 'اشري', free: 'بلاش', owned: 'متاعي', missing: 'مازالك', earn: 'اربح بياسات', open: 'الحانوت' },
+  shop: { title: 'مغازة الأبطال', why: 'اتفرّج في الحكايات وجاوب في الكويز باش تربح نقاط. بالنقاط متاعك، اشري أبطال وحاجات يلبسوهم!', coins: 'النقاط متاعي', tabs: { hero: 'الأبطال', head: 'للراس', eyes: 'المرايات', bag: 'السيكان', pet: 'الأصحاب' }, buy: 'اشري', free: 'بلاش', owned: 'متاعي', missing: 'مازالك', earn: 'اربح نقاط', open: 'المغازة' },
   profile: { eyebrow: 'بطل الإسعافات متاعي', edit: 'بدّل البطل متاعي', next: 'البطل الجاي:' },
   coloring: {
     title: 'مغامرات التلوين', description: 'صور التلوين الكل بلاش. اختار، اطبع، وخرّج أقلامك!', name: 'اسمي:', preview: 'شوف', print: 'اطبع', dialog: 'شوف الصورة قبل ما تطبعها', close: 'سكّر', sheet: 'صورة تلوين A4', ready: 'حاضر باش تطبع؟', printPage: 'اطبع صورة التلوين', slogan: 'لوّن، عاون، وشارك!',
     titles: { 'saves-the-day': 'البطل ينقذ الموقف', 'rescue-station': 'البطل في مركز الإسعاف', 'helping-friend': 'نعاون صاحبي', 'kit-adventure': 'مغامرة صندوق الإسعافات', 'ambulance-rescue': 'سيارة الإسعاف جاية', 'hero-team': 'فريق الأبطال', 'lesson-call': 'نكلّم الإسعاف', 'lesson-protect': 'نحمي روحي أول', 'lesson-wound': 'نغسل الجرح ونحميه', 'lesson-nose': 'نشدّ خشمي', 'lesson-burn': 'الماء على الحرق', 'lesson-choking': 'ناكل وأنا قاعد', 'lesson-sting': 'ردّ بالك من النحلة', 'lesson-fall': 'ما نحرّكش يدّي', 'lesson-bleeding': 'نعفس بالقوي', 'lesson-unwell': 'نرتاح شوية', 'lesson-asleep': 'تسمع فيّ؟', 'lesson-fire': 'النار، نخرج!', 'lesson-quake': 'فيسع، تحت الطاولة', 'lesson-flood': 'نطلع لبلاصة عالية', 'lesson-comfort': 'أنا قاعد معاك', 'lesson-bag': 'الساك متاعي حاضر' },
   },
-  mission: { back: 'المهمات الكل', mission: 'المهمة', next: 'المهمة الجاية:', watch: 'اتفرّج في الحكاية', story: 'الحكاية', quiz: 'الكويز', points: 'البياسات متاعي', locked: 'المهمة مسكّرة', lockedText: 'اتفرّج في الحكاية وجاوب صحيح على سؤال في الكويز متاع المهمة هاذي، باش تتحلّ اللي بعدها:', lockedAfter: 'كمّل قبل المهمة', opened: 'برافو، اتحلّت مهمة جديدة!', watchToOpen: 'اتفرّج زادة في الحكاية للآخر باش تتحلّ المهمة الجاية.', medals: 'مهمات كمّلتهم', watched: 'حكايات شفتهم' },
+  mission: { back: 'المهمات الكل', mission: 'المهمة', next: 'المهمة الجاية:', watch: 'اتفرّج في الحكاية', story: 'الحكاية', quiz: 'الكويز', points: 'النقاط متاعي', locked: 'المهمة مسكّرة', lockedText: 'اتفرّج في الحكاية وجاوب صحيح على سؤال في الكويز متاع المهمة هاذي، باش تتحلّ اللي بعدها:', lockedAfter: 'كمّل قبل المهمة', opened: 'برافو، اتحلّت مهمة جديدة!', watchToOpen: 'اتفرّج زادة في الحكاية للآخر باش تتحلّ المهمة الجاية.', medals: 'مهمات كمّلتهم', watched: 'حكايات شفتهم' },
   player: { play: 'شغّل الحكاية', pause: 'وقّف', again: 'عاود اتفرّج', previous: 'المشهد اللي قبل', next: 'المشهد الجاي', scene: 'المشهد', soundOn: 'رجّع الصوت', soundOff: 'نحّي الصوت', signs: 'لغة الإشارات', signsSoon: 'سيأتي مترجم لغة الإشارة قريبًا. تابع الآن الصور والنص.', fullscreen: 'الشاشة الكل', done: 'أحسنت! والآن العب الاختبار.', noVoice: 'الجهاز هاذا ما فيهش صوت باللغة هاذي: اقرا الكتيبة تحت الصورة.', names: { lina: 'لينا', youssef: 'يوسف', mom: 'الأم', granny: 'الجدة' } },
   quiz: {
     title: 'كويز الأبطال', description: 'حاضر باش تجرّب روحك كمسعف بطل؟', footer: 'كل جواب صحيح يقرّبك للشارة الجاية!',
     daily: { eyebrow: 'مهمة خاصة', title: 'تحدّي اليوم', description: '5 أسئلة مفاجأة من المهمات الكل!' }, quizLabel: 'كويز', count: '3 أسئلة', play: 'العب', stars: 'نجوم',
   },
-  game: { musicOff: 'نحّي الموسيقى', musicOn: 'شغّل الموسيقى', back: 'الكويزات', question: 'السؤال', time: 'الوقت اللي بقى', right: 'برافو!', wrong: 'قريب!', timeUp: 'وفى الوقت!', next: 'السؤال الجاي', result: 'شوف النتيجة', finished: 'كمّلت الكويز!', perfect: 'ممتاز، إنتي بطل بالحق!', score: 'الأجوبة الصحيحة:', again: 'عاود العب', lesson: 'راجع المهمة', alreadyEarned: 'البياسات متاع الكويز هاذا ربحتهم قبل.' },
+  game: { musicOff: 'نحّي الموسيقى', musicOn: 'شغّل الموسيقى', back: 'الكويزات', question: 'السؤال', time: 'الوقت اللي بقى', right: 'برافو!', wrong: 'قريب!', timeUp: 'وفى الوقت!', next: 'السؤال الجاي', result: 'شوف النتيجة', finished: 'كمّلت الكويز!', perfect: 'ممتاز، إنتي بطل بالحق!', score: 'الأجوبة الصحيحة:', again: 'عاود العب', lesson: 'راجع المهمة', alreadyEarned: 'النقاط متاع الكويز هاذا ربحتهم قبل.' },
   lessons: { steps: 'شنوّة نعمل', never: 'شنوّة عمري ما نعمل', remember: 'ما تنساش', yourTurn: 'توّا دورك!', quiz: 'اعمل الكويز', color: 'لوّن', photo: 'هكّا تبان في الحقيقة', source: 'دروس مبسّطة للأطفال، مأخوذة من دليل التكوين في الإسعافات الأولية متاع الهلال الأحمر التونسي. اقراها مع حد كبير، وهي ما تعوّضش التكوين.' },
-  placeholder: { soon: 'الصفحة هاذي باش تحضر قريب.', dashboard: 'الصفحة متاعي', about: 'على First Aid Heroes', notFound: 'الصفحة ما لقيناهاش', notFoundText: 'الصفحة هاذي ما هيش موجودة ولا تبدّلت بلاصتها.' },
+  placeholder: { soon: 'الصفحة هاذي باش تحضر قريب.', dashboard: 'الصفحة متاعي', about: 'على أبطال الإسعافات', notFound: 'الصفحة ما لقيناهاش', notFoundText: 'الصفحة هاذي ما هيش موجودة ولا تبدّلت بلاصتها.' },
 }
 
 export const pageTexts: Record<Language, PageTexts> = { fr, en, ar }

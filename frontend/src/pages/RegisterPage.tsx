@@ -58,7 +58,7 @@ export function RegisterPage() {
       <section className="rounded-[32px] bg-white p-6 shadow-[0_20px_45px_rgba(18,74,118,.12)] ring-1 ring-sky-100 sm:p-10">
         <div className="mx-auto max-w-xl text-center">
           <Icon3D name="rescue" className="mx-auto text-8xl" />
-          <p className="mt-5 text-xs font-black uppercase tracking-[.2em] text-sky-600">First Aid Heroes</p>
+          <p className="mt-5 text-xs font-black uppercase tracking-[.2em] text-sky-600">{page.common.siteName.join(' ')}</p>
           <h1 className="mt-2 text-4xl font-black tracking-tight text-navy-950">{text.register.title}</h1>
           <p className="mt-3 text-base font-bold leading-7 text-navy-800">{text.register.description}</p>
           <div className="mt-7 flex items-center gap-3 text-start">

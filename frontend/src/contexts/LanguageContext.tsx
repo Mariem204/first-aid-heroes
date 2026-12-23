@@ -25,6 +25,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const current = languages.find((item) => item.value === language) ?? languages[0]
     document.documentElement.lang = current.locale
     document.documentElement.dir = current.direction
+    document.title = pageTexts[language].common.siteName.join(' ')
   }, [language])
 
   return <LanguageContext.Provider value={{ language, setLanguage }}>{children}</LanguageContext.Provider>

@@ -9,10 +9,10 @@ import { getCoins, isConnected, useHeroProfile } from '../data/user'
 const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
 function Brand() {
-  const { page } = useLanguage()
+  const { language, page } = useLanguage()
   return <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label={page.common.home}>
     <Icon3D name="rescue" className="text-5xl" />
-    <span className="text-[13px] font-black leading-[0.92] tracking-tight text-navy-900">FIRST AID<br /><span className="text-hero-red">HEROES</span></span>
+    <span className={`font-black uppercase tracking-tight text-navy-900 ${language === 'ar' ? 'text-base leading-tight' : 'text-[13px] leading-[0.92]'}`}>{page.common.siteName[0]}<br /><span className="text-hero-red">{page.common.siteName[1]}</span></span>
   </NavLink>
 }
 
