@@ -5,7 +5,7 @@ const fr = {
   landing: {
     badge: 'APPRENDS · JOUE · DEVIENS UN HÉROS', titleStart: 'Le monde des petits', titleHero: 'héros', titleEnd: 'commence ici.',
     description: 'Entre dans le monde de First Aid Heroes et découvre les petits gestes courageux qui changent tout.',
-    start: 'Commencer l’aventure', explore: 'Découvrir First Aid Heroes',
+    start: 'Commencer l’aventure',
     world: { eyebrow: 'Bienvenue, explorateur', title: 'Bienvenue dans le monde de First Aid Heroes', text: 'Apprends, joue et deviens un héros en découvrant comment t’aider et aider les autres.' },
     learn: { eyebrow: 'Apprendre', title: 'Apprends à être un héros', text: 'De petits gestes donnent aux héros la confiance pour aider, calmement et sans danger.', cards: [['Premiers secours', 'Apprends quoi faire quand quelqu’un a besoin d’aide.'], ['Sécurité', 'Découvre comment rester en sécurité à la maison, à l’école et dehors.'], ['Aider les autres', 'Apprends à réagir, à rester calme et à aider les autres.']] },
     play: { eyebrow: 'Jouer', title: 'Apprends en jouant', text: 'Quiz, missions de secours, récompenses et niveaux : chaque nouveau geste devient une aventure.', button: 'Commencer à jouer', levelUp: 'Niveau supérieur !', quizTime: 'C’est l’heure du quiz !', rescue: 'Mission de secours' },
@@ -14,7 +14,8 @@ const fr = {
     progress: { eyebrow: 'Ta progression', title: 'Chaque bonne action te rend plus fort', text: 'Chaque mission ajoute une étincelle à ton parcours de héros.', steps: ['Niveau 1', 'Niveau 2', 'Niveau 3', 'Héros !'] },
     final: { title: 'Prêt à devenir un First Aid Hero ?', text: 'Apprends. Joue. Aide. Sois un héros.' },
   },
-  login: { testAccount: 'Compte test', testPassword: 'mot de passe', wrong: 'Utilise le compte de test indiqué ci-dessus.' },
+  login: { testAccount: 'Compte test', testPassword: 'mot de passe', wrong: 'Email ou mot de passe incorrect.' },
+  account: { guest: 'Sans compte, ton avancement n’est pas gardé.', emailTaken: 'Cet email a déjà un compte.', logOut: 'Se déconnecter' },
   createHero: { choose: 'Choisis ton héros', pick: 'Choisis ton avatar', nameQuestion: 'Comment s’appelle ton héros ?', namePlaceholder: 'Donne-lui un nom', myHero: 'Mon héros', save: 'Continuer', myPoints: 'Mes points :', locked: 'verrouillé', missing: 'Pour débloquer ce héros, il te manque', earn: 'Gagne des points aux quiz', previous: 'Héros précédents', following: 'Héros suivants' },
   profile: { eyebrow: 'Mon First Aid Hero', edit: 'Modifier mon héros', next: 'Prochain héros :' },
   coloring: {
@@ -39,7 +40,7 @@ const en: PageTexts = {
   landing: {
     badge: 'LEARN · PLAY · BECOME A HERO', titleStart: 'A world of little', titleHero: 'heroes', titleEnd: 'starts here.',
     description: 'Enter the First Aid Heroes world and discover brave little actions that make a big difference.',
-    start: 'Start Your Adventure', explore: 'Explore First Aid Heroes',
+    start: 'Start Your Adventure',
     world: { eyebrow: 'Welcome, explorer', title: 'Welcome to the World of First Aid Heroes', text: 'Learn, play and become a hero by discovering how to help yourself and others.' },
     learn: { eyebrow: 'Learn', title: 'Learn to Be a Hero', text: 'Small skills give heroes the confidence to help, safely and calmly.', cards: [['First Aid', 'Learn what to do when someone needs help.'], ['Safety', 'Discover how to stay safe at home, school and outside.'], ['Helping Others', 'Learn to react, stay calm and help others.']] },
     play: { eyebrow: 'Play', title: 'Learn Through Play', text: 'Quiz challenges, rescue missions, rewards and levels turn every new skill into an adventure.', button: 'Start Playing', levelUp: 'Level up!', quizTime: 'Quiz time!', rescue: 'Rescue mission' },
@@ -48,7 +49,8 @@ const en: PageTexts = {
     progress: { eyebrow: 'Your progress', title: 'Every Good Deed Makes You Stronger', text: 'Each mission adds a little more sparkle to your hero journey.', steps: ['Level 1', 'Level 2', 'Level 3', 'Hero!'] },
     final: { title: 'Ready to Become a First Aid Hero?', text: 'Learn. Play. Help. Be a Hero.' },
   },
-  login: { testAccount: 'Test account', testPassword: 'password', wrong: 'Use the test account shown above.' },
+  login: { testAccount: 'Test account', testPassword: 'password', wrong: 'Wrong email or password.' },
+  account: { guest: 'Without an account, your progress is not saved.', emailTaken: 'This email already has an account.', logOut: 'Log out' },
   createHero: { choose: 'Choose your hero', pick: 'Choose your avatar', nameQuestion: 'What’s your hero’s name?', namePlaceholder: 'Name your hero', myHero: 'My hero', save: 'Continue', myPoints: 'My points:', locked: 'locked', missing: 'To unlock this hero, you still need', earn: 'Earn points in the quizzes', previous: 'Previous heroes', following: 'More heroes' },
   profile: { eyebrow: 'My First Aid Hero', edit: 'Edit My Hero', next: 'Next hero:' },
   coloring: {
@@ -72,7 +74,7 @@ const ar: PageTexts = {
   landing: {
     badge: 'اتعلّم · العب · ولّي بطل', titleStart: 'من هنا يبدا عالم', titleHero: 'الأبطال', titleEnd: 'الصغار.',
     description: 'ادخل لعالم First Aid Heroes واكتشف حاجات صغيرة وشجاعة تعمل فرق كبير.',
-    start: 'ابدا المغامرة', explore: 'اكتشف First Aid Heroes',
+    start: 'ابدا المغامرة',
     world: { eyebrow: 'مرحبا بيك يا مستكشف', title: 'مرحبا بيك في عالم First Aid Heroes', text: 'اتعلّم والعب وولّي بطل، واكتشف كيفاش تعاون روحك وتعاون غيرك.' },
     learn: { eyebrow: 'اتعلّم', title: 'اتعلّم كيفاش تكون بطل', text: 'حاجات صغيرة تتعلّمها تعطيك الثقة باش تعاون غيرك، بالهداوة ومن غير خطر.', cards: [['الإسعافات الأولية', 'اتعلّم شنوّة تعمل كي يبدا حد محتاج للمعاونة.'], ['السلامة', 'اكتشف كيفاش تحمي روحك في الدار وفي المكتب وفي الشارع.'], ['معاونة الناس', 'اتعلّم كيفاش تتصرّف وتقعد هادي وتعاون غيرك.']] },
     play: { eyebrow: 'العب', title: 'اتعلّم وإنتي تلعب', text: 'كويزات ومهمات إنقاذ وجوائز ومستويات: كل حاجة جديدة تتعلّمها تولّي مغامرة.', button: 'ابدا العب', levelUp: 'طلعت مستوى!', quizTime: 'وقت الكويز!', rescue: 'مهمة إنقاذ' },
@@ -81,7 +83,8 @@ const ar: PageTexts = {
     progress: { eyebrow: 'تقدّمك', title: 'كل حاجة باهية تعملها تزيدك قوّة', text: 'كل مهمة تكمّلها تقرّبك أكثر باش تولّي بطل.', steps: ['المستوى 1', 'المستوى 2', 'المستوى 3', 'بطل!'] },
     final: { title: 'حاضر باش تولّي بطل الإسعافات الأولية؟', text: 'اتعلّم. العب. عاون. كون بطل.' },
   },
-  login: { testAccount: 'حساب للتجربة', testPassword: 'كلمة السر', wrong: 'استعمل حساب التجربة المكتوب الفوق.' },
+  login: { testAccount: 'حساب للتجربة', testPassword: 'كلمة السر', wrong: 'الإيميل ولا كلمة السر غالطين.' },
+  account: { guest: 'من غير حساب، تقدّمك ما يتسجّلش.', emailTaken: 'الإيميل هاذا عندو حساب.', logOut: 'اخرج من الحساب' },
   createHero: { choose: 'اختار البطل متاعك', pick: 'اختار الأفاتار متاعك', nameQuestion: 'شنوّة اسم البطل متاعك؟', namePlaceholder: 'سمّي البطل متاعك', myHero: 'البطل متاعي', save: 'كمّل', myPoints: 'النقاط متاعي:', locked: 'مسكّر', missing: 'باش تحلّ البطل هاذا، مازالك', earn: 'اربح نقاط في الكويز', previous: 'الأبطال اللي قبل', following: 'أبطال أخرين' },
   profile: { eyebrow: 'بطل الإسعافات متاعي', edit: 'بدّل البطل متاعي', next: 'البطل الجاي:' },
   coloring: {

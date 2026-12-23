@@ -31,20 +31,61 @@ export const emptyHeroProfile: HeroProfile = {
   badges: [],
 }
 
-export function saveHeroProfile(profile: HeroProfile) {
-  localStorage.setItem(profileStorageKey, JSON.stringify(profile))
+// Sans compte, l'avancement reste en mémoire : il disparaît quand on ferme ou recharge le site.
+let guestProfile = emptyHeroProfile
+
+export const isConnected = () => localStorage.getItem('first-aid-account') !== null
+
+export function storeProfile(account: string, profile: HeroProfile) {
+  localStorage.setItem(`${profileStorageKey}:${account}`, JSON.stringify(profile))
+}
+
+export function loadProfile(account: string): HeroProfile | undefined {
+  const saved = localStorage.getItem(`${profileStorageKey}:${account}`)
+  if (!saved) return undefined
+  try {
+    const profile = { ...emptyHeroProfile, ...(JSON.parse(saved) as HeroProfile) }
+    const hasValidAvatar = heroAvatars.some((avatar) => avatar.id === profile.avatarId)
+    return hasValidAvatar ? profile : { ...profile, avatarId: undefined }
+  } catch {
+    return undefined
+  }
 }
 
 export function getHeroProfile(): HeroProfile {
-  const savedProfile = localStorage.getItem(profileStorageKey)
-  if (!savedProfile) return emptyHeroProfile
+  const account = localStorage.getItem('first-aid-account')
+  return account === null ? guestProfile : loadProfile(account) ?? emptyHeroProfile
+}
 
-  try {
-    const profile = JSON.parse(savedProfile) as HeroProfile
-    const hasValidAvatar = !profile.avatarId || heroAvatars.some((avatar) => avatar.id === profile.avatarId)
-    return hasValidAvatar ? { ...emptyHeroProfile, ...profile } : { ...emptyHeroProfile, ...profile, avatarId: undefined }
-  } catch {
-    return emptyHeroProfile
+export function saveHeroProfile(profile: HeroProfile) {
+  const account = localStorage.getItem('first-aid-account')
+  if (account === null) guestProfile = profile
+  else storeProfile(account, profile)
+}
+
+export function takeGuestProfile() {
+  const profile = guestProfile
+  guestProfile = emptyHeroProfile
+  return profile
+}
+
+/** Réunit deux avancements sans compter deux fois les points d'un même quiz. */
+export function mergeProgress(saved: HeroProfile, guest: HeroProfile): HeroProfile {
+  const quizPoints = { ...saved.quizPoints }
+  let { xp } = saved
+  for (const [quiz, points] of Object.entries(guest.quizPoints)) {
+    const best = quizPoints[quiz] ?? 0
+    if (points <= best) continue
+    xp += points - best
+    quizPoints[quiz] = points
+  }
+  return {
+    ...saved,
+    avatarId: saved.avatarId ?? guest.avatarId,
+    heroName: saved.heroName ?? guest.heroName,
+    xp,
+    quizPoints,
+    missions: [...new Set([...saved.missions, ...guest.missions])],
   }
 }
 

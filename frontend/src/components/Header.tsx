@@ -3,7 +3,7 @@ import { languages } from '../data/i18n'
 import { useLanguage } from '../contexts/LanguageContext'
 import { HeroAvatar } from './HeroAvatar'
 import { Icon3D } from './Icon3D'
-import { getHeroProfile } from '../data/user'
+import { getHeroProfile, isConnected } from '../data/user'
 
 const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
@@ -20,7 +20,6 @@ type HeaderProps = { floating?: boolean }
 export function Header({ floating = false }: HeaderProps) {
   const { language, setLanguage, text, page } = useLanguage()
   const currentLanguage = languages.find((item) => item.value === language) ?? languages[0]
-  const isConnected = localStorage.getItem('first-aid-connected') === 'true'
   const profile = getHeroProfile()
 
   return <header className={floating ? 'absolute inset-x-0 top-0 z-30 pt-3 sm:pt-5' : 'bg-white shadow-[0_2px_10px_rgba(18,63,112,0.08)]'}>
@@ -37,7 +36,7 @@ export function Header({ floating = false }: HeaderProps) {
             {languages.map((item) => <option key={item.value} value={item.value}>{item.shortLabel}</option>)}
           </select>
         </label>
-        {isConnected ? <NavLink to="/create-hero" aria-label={page.common.editAvatar} title={page.common.editAvatar} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
+        {isConnected() ? <NavLink to="/profile" aria-label={page.createHero.myHero} title={page.createHero.myHero} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId} size="small" /></NavLink> : <><NavLink to="/login" className="rounded-lg border border-sky-300 px-4 py-2 text-navy-800 transition hover:bg-sky-50">{text.header.login}</NavLink><NavLink to="/register" className="rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.register}</NavLink></>}
       </div>
     </div>
   </header>

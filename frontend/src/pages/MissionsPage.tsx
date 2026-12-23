@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import missionHeroBackground from '../assets/mission-hero-background-v2.png'
+import { GuestNotice } from '../components/GuestNotice'
 import { Icon3D } from '../components/Icon3D'
 import { MissionMapCard } from '../components/MissionMapCard'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -50,6 +51,7 @@ export function MissionsPage() {
 
         <section className="mt-10" aria-labelledby="adventure-map-title">
           <h2 id="adventure-map-title" className="sr-only">{text.missionsMap.mapEyebrow}</h2>
+          <GuestNotice className="mb-7" />
           <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
             {topics.map((topic, index) => <MissionMapCard key={topic.id} topic={topic} number={index + 1} profile={profile} />)}
           </div>

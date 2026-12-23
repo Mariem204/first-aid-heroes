@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { GuestNotice } from '../components/GuestNotice'
 import { HeroAvatar } from '../components/HeroAvatar'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -69,6 +70,7 @@ function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => voi
       <p className="mt-4 text-lg font-bold text-navy-800">{t.score} <strong dir="ltr" className="text-2xl text-hero-red">{score} / {round.length}</strong></p>
       <p className="mt-1 text-xl font-black text-[#2f7a33]">{score > 0 && reward?.gained === 0 ? t.alreadyEarned : <><span dir="ltr">+{reward?.gained ?? 0}</span> {page.common.xp}</>}</p>
       {reward && reward.unlocked.length > 0 && <div className="mt-6 rounded-3xl bg-[#fff1d6] p-5"><p className="text-xl font-black text-navy-950">{t.unlocked}</p><div className="mt-3 flex justify-center gap-4">{reward.unlocked.map((avatar) => <div key={avatar.id}><HeroAvatar avatarId={avatar.id} className="hero-pop !h-48" /><p className="mt-1 font-black text-navy-950">{avatar.name[language]}</p></div>)}</div><Link to="/create-hero" className="mt-4 inline-block font-black text-hero-red underline underline-offset-4">{t.pickHero} {arrow}</Link></div>}
+      <GuestNotice className="mt-6" />
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <button type="button" onClick={onRestart} className="rounded-2xl bg-hero-red px-6 py-4 font-black text-white shadow-[0_7px_0_#b51b21]">{t.again}</button>
         <Link to={quizId === dailyQuizId ? '/missions' : `/missions/${quizId}`} className="rounded-2xl bg-[#ffca28] px-6 py-4 font-black text-navy-950 shadow-[0_7px_0_#d79300]">{t.lesson}</Link>

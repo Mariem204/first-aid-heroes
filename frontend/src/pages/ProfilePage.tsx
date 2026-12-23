@@ -1,13 +1,16 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import cloud from '../assets/3d/cloud.webp'
+import { GuestNotice } from '../components/GuestNotice'
 import { HeroAvatar } from '../components/HeroAvatar'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import { avatarUrl, findAvatar } from '../data/avatars'
-import { getHeroProfile, getNextAvatar } from '../data/user'
+import { logOut } from '../data/account'
+import { getHeroProfile, getNextAvatar, isConnected } from '../data/user'
 
 export function ProfilePage() {
   const { language, page } = useLanguage()
+  const navigate = useNavigate()
   const profile = getHeroProfile()
   const hero = findAvatar(profile.avatarId)
   const next = getNextAvatar(profile.xp)
@@ -26,6 +29,8 @@ export function ProfilePage() {
         </div>}
         <div className="mt-6 flex flex-wrap justify-center gap-4"><Link to="/quiz" className="rounded-2xl bg-[#ffca28] px-6 py-4 font-black text-navy-950 shadow-[0_7px_0_#d79300]">{page.createHero.earn}</Link><Link to="/create-hero" className="rounded-2xl bg-hero-red px-6 py-4 font-black text-white shadow-[0_7px_0_#b51b21]">{page.profile.edit}</Link></div>
       </div>
+      <GuestNotice className="mt-6" />
+      {isConnected() && <button type="button" onClick={() => { logOut(); navigate('/') }} className="mt-6 font-black text-navy-800 underline underline-offset-4 hover:text-hero-red">{page.account.logOut}</button>}
     </section>
   </main>
 }

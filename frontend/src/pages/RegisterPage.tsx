@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
+import { createParentAccount, openChildAccount } from '../data/account'
 
 const accountTypes = ['child', 'parent'] as const
 type AccountType = typeof accountTypes[number]
 
 export function RegisterPage() {
-  const { text } = useLanguage()
+  const { text, page } = useLanguage()
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [accountType, setAccountType] = useState<AccountType | null>(null)
@@ -24,7 +25,7 @@ export function RegisterPage() {
     setAccountType(type)
     setError('')
     if (type === 'child') {
-      localStorage.setItem('first-aid-account-type', type)
+      openChildAccount()
       navigate('/create-hero')
       return
     }
@@ -32,22 +33,24 @@ export function RegisterPage() {
   }
 
   const continueParent = () => {
-    if (step === 2 && (!parentDetails.firstName || !parentDetails.lastName || !parentDetails.email)) {
+    if (step === 2 && (!parentDetails.firstName || !parentDetails.lastName || !/^\S+@\S+\.\S+$/.test(parentDetails.email.trim()))) {
       setError(text.register.required)
       return
     }
     setStep(3)
   }
 
-  const submitParent = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitParent = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (parentDetails.password.length < 6 || parentDetails.password !== parentDetails.confirmation) {
       setError(text.register.passwordError)
       return
     }
-    localStorage.setItem('first-aid-account-type', 'parent')
-    localStorage.setItem('first-aid-parent-profile', JSON.stringify(parentDetails))
-    navigate('/dashboard')
+    if (!(await createParentAccount(parentDetails.email, parentDetails.password, parentDetails.childName))) {
+      setError(page.account.emailTaken)
+      return
+    }
+    navigate('/missions')
   }
 
   return <main className="min-h-[calc(100vh-72px)] bg-[linear-gradient(135deg,#edf8ff_0%,#f8fbff_58%,#dff3ff_100%)] px-4 py-10 sm:px-6 sm:py-16">

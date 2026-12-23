@@ -3,8 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { HeroAvatar } from '../components/HeroAvatar'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
-
-const demoAccount = { email: 'test@gmail.com', password: 'test' }
+import { demoAccount, logIn } from '../data/account'
 
 export function LoginPage() {
   const { text, page } = useLanguage()
@@ -13,15 +12,13 @@ export function LoginPage() {
   const [password, setPassword] = useState(demoAccount.password)
   const [message, setMessage] = useState('')
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (email.trim().toLowerCase() !== demoAccount.email || password !== demoAccount.password) {
+    if (!(await logIn(email, password))) {
       setMessage(page.login.wrong)
       return
     }
-    localStorage.setItem('first-aid-connected', 'true')
-    setMessage(text.login.success)
-    window.setTimeout(() => navigate('/dashboard'), 500)
+    navigate('/missions')
   }
 
   return <main className="min-h-[calc(100vh-72px)] bg-[linear-gradient(135deg,#edf8ff_0%,#f7fbff_56%,#dff3ff_100%)] px-4 py-12 sm:px-6 sm:py-16">
@@ -51,11 +48,11 @@ export function LoginPage() {
           </label>
           <label className="block text-sm font-black text-navy-900">
             {text.login.password}
-            <input required minLength={6} type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••••" className="mt-2 w-full rounded-2xl border-2 border-sky-100 bg-sky-50/50 px-4 py-3.5 font-bold text-navy-950 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:bg-white" />
+            <input required type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••••" className="mt-2 w-full rounded-2xl border-2 border-sky-100 bg-sky-50/50 px-4 py-3.5 font-bold text-navy-950 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:bg-white" />
           </label>
           <div className="text-end"><button type="button" onClick={() => setMessage(text.login.forgotMessage)} className="text-sm font-black text-sky-700 transition hover:text-hero-red">{text.login.forgot}</button></div>
           <button type="submit" className="w-full rounded-2xl bg-hero-red px-6 py-4 text-base font-black text-white shadow-[0_7px_0_#b51b21] transition hover:-translate-y-0.5 hover:bg-red-700 active:translate-y-1 active:shadow-[0_3px_0_#b51b21]">{text.login.submit}</button>
-          {message && <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-center text-sm font-black text-green-700">{message}</p>}
+          {message && <p role="status" className="rounded-xl bg-[#fff2bd] px-4 py-3 text-center text-sm font-black text-[#5c4300]">{message}</p>}
         </form>
         <p className="mt-8 text-center text-sm font-bold text-slate-600">{text.login.noAccount} <Link to="/register" className="font-black text-hero-red hover:underline">{text.login.create}</Link></p>
       </section>
