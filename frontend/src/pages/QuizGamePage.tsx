@@ -1,71 +1,104 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
+import { buildRound, dailyQuizId } from '../data/quiz'
+import { topics, topicTexts } from '../data/topics'
+import { PlaceholderPage } from './PlaceholderPage'
 
-type Answer = { id: string; icon: string; color: string; correct?: boolean }
-
-const answers: Answer[] = [
-  { id: 'clean', icon: '●', color: 'from-[#f45c5c] to-[#da3138]', correct: true },
-  { id: 'dirt', icon: '▲', color: 'from-[#3c9ddd] to-[#2276c2]' },
-  { id: 'play', icon: '■', color: 'from-[#f4bc3c] to-[#e79a25]' },
-  { id: 'scratch', icon: '◆', color: 'from-[#46b47d] to-[#198f61]' },
+const secondsPerQuestion = 30
+const xpPerAnswer = 100
+const styles = [
+  { icon: '●', color: 'from-[#f45c5c] to-[#da3138]' },
+  { icon: '▲', color: 'from-[#3c9ddd] to-[#2276c2]' },
+  { icon: '■', color: 'from-[#f0a92e] to-[#d98412]' },
 ]
 
-function SituationIllustration() {
-  const { page } = useLanguage()
-  return <div className="relative min-h-48 overflow-hidden rounded-[26px] bg-[linear-gradient(145deg,#8ed8f5,#c8efff_62%,#9fc979_63%,#6da154)] sm:min-h-56" aria-label={page.game.illustration} role="img">
-    <div className="absolute bottom-0 left-1/2 h-36 w-28 -translate-x-1/2 rounded-t-[48%] bg-[#3c87ce]" />
-    <div className="absolute bottom-28 left-1/2 h-20 w-20 -translate-x-1/2 rounded-full border-4 border-white/50 bg-amber-200" />
-    <div className="absolute bottom-[8.5rem] left-1/2 h-7 w-24 -translate-x-1/2 rounded-[50%] bg-amber-900" />
-    <span className="absolute bottom-12 left-[calc(50%+35px)] rotate-[-25deg] text-4xl">🩹</span>
-    <span className="absolute left-5 top-5 rounded-full bg-white/85 px-3 py-1.5 text-xs font-black text-navy-900">{page.game.caption}</span>
-  </div>
+function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => void }) {
+  const { language, page, arrow, backArrow } = useLanguage()
+  const t = page.game
+  const [round] = useState(() => buildRound(quizId))
+  const [current, setCurrent] = useState(0)
+  const [selected, setSelected] = useState<number | null>(null)
+  const [score, setScore] = useState(0)
+  const [seconds, setSeconds] = useState(secondsPerQuestion)
+
+  const isFinished = current >= round.length
+  const isAnswered = selected !== null || seconds === 0
+
+  useEffect(() => {
+    if (isAnswered || isFinished) return
+    const timer = window.setTimeout(() => setSeconds((value) => value - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [seconds, isAnswered, isFinished])
+
+  const choose = (answer: number) => {
+    setSelected(answer)
+    if (answer === 0) setScore((value) => value + 1)
+  }
+  const goNext = () => {
+    setCurrent((value) => value + 1)
+    setSelected(null)
+    setSeconds(secondsPerQuestion)
+  }
+
+  const shell = 'min-h-[calc(100vh-72px)] bg-[radial-gradient(circle_at_50%_0%,#1c6cac_0%,#0c417e_43%,#061d42_100%)] px-4 py-7 sm:px-6 sm:py-10'
+
+  if (isFinished) {
+    const isPerfect = score === round.length
+    return <section className={shell}><div className="mx-auto max-w-xl rounded-[32px] bg-white p-8 text-center shadow-2xl sm:p-10">
+      <p aria-hidden="true" className="text-7xl">{isPerfect ? '🏆' : '⭐'}</p>
+      <h1 className="mt-4 text-3xl font-black text-navy-950 sm:text-4xl">{isPerfect ? t.perfect : t.finished}</h1>
+      <p className="mt-4 text-lg font-bold text-navy-800">{t.score} <strong dir="ltr" className="text-2xl text-hero-red">{score} / {round.length}</strong></p>
+      <p className="mt-1 font-black text-sky-700"><span dir="ltr">+{score * xpPerAnswer}</span> {page.common.xp}</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <button type="button" onClick={onRestart} className="rounded-2xl bg-hero-red px-6 py-4 font-black text-white shadow-[0_7px_0_#b51b21]">{t.again}</button>
+        <Link to={quizId === dailyQuizId ? '/lessons' : `/lessons/${quizId}`} className="rounded-2xl bg-[#ffca28] px-6 py-4 font-black text-navy-950 shadow-[0_7px_0_#d79300]">{t.lesson}</Link>
+      </div>
+      <Link to="/quiz" className="mt-8 inline-block font-black text-sky-700">{backArrow} {t.back}</Link>
+    </div></section>
+  }
+
+  const { topicId, index, order } = round[current]
+  const topic = topics.find((item) => item.id === topicId) ?? topics[0]
+  const text = topicTexts[language][topicId]
+  const question = text.quiz[index]
+  const isRight = selected === 0
+
+  return <section className={shell}>
+    <div className="mx-auto max-w-3xl">
+      <div className="flex items-center justify-between gap-3 text-white">
+        <Link to="/quiz" className="rounded-xl bg-white/10 px-4 py-2 text-xs font-black transition hover:bg-white/20">{backArrow} {t.back}</Link>
+        <div className="text-center"><p className="text-xs font-black text-sky-200">{t.question} <span dir="ltr">{current + 1} / {round.length}</span></p><div className="mt-2 h-2 w-32 overflow-hidden rounded-full bg-white/20 sm:w-48"><div className="h-full rounded-full bg-[#55d37b] transition-all" style={{ width: `${((current + 1) / round.length) * 100}%` }} /></div></div>
+        <div className="rounded-xl bg-white px-3 py-2 text-sm font-black text-navy-900">⭐ {score * xpPerAnswer} {page.common.xp}</div>
+      </div>
+
+      <article className="mt-6 rounded-[30px] bg-white p-5 shadow-[0_18px_45px_rgba(2,18,52,0.34)] sm:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <div><p className="text-sm font-black text-sky-600">{text.title}</p><h1 className="mt-2 text-2xl font-black leading-tight text-navy-950 sm:text-3xl">{question.question}</h1></div>
+          <div role="timer" aria-label={t.time} className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-4 border-[#ffdc69] bg-[#fff7c9] text-2xl font-black text-hero-red shadow-md">{seconds}</div>
+        </div>
+        <div aria-hidden="true" className={`mt-6 grid h-36 place-items-center rounded-[26px] bg-gradient-to-br text-7xl sm:h-44 ${topic.accent}`}>{topic.icon}</div>
+        <div className="mt-6 grid gap-3">
+          {order.map((answer, slot) => {
+            const showCorrect = isAnswered && answer === 0
+            const resultClass = showCorrect ? 'ring-4 ring-[#34b86d]' : isAnswered ? 'opacity-55' : 'hover:-translate-y-0.5 hover:shadow-xl'
+            return <button key={answer} type="button" onClick={() => choose(answer)} disabled={isAnswered} className={`rounded-2xl bg-gradient-to-br p-4 text-start text-white shadow-lg transition disabled:cursor-default ${styles[slot].color} ${resultClass}`}><span className="flex items-center gap-3"><span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/20 text-xl font-black">{styles[slot].icon}</span><span className="text-base font-black leading-snug">{question.answers[answer]}</span>{showCorrect && <span className="ms-auto text-xl">✓</span>}{selected === answer && !isRight && <span className="ms-auto text-xl">✕</span>}</span></button>
+          })}
+        </div>
+      </article>
+
+      {isAnswered && <div role="status" className={`mt-5 rounded-2xl border p-5 text-center shadow-lg ${isRight ? 'border-green-200 bg-[#edfff3] text-[#12703e]' : 'border-yellow-200 bg-[#fff9df] text-[#725414]'}`}>
+        <p className="text-xl font-black">{isRight ? <>{t.right} <span dir="ltr">+{xpPerAnswer}</span> {page.common.xp}</> : selected === null ? t.timeUp : t.wrong}</p>
+        <p className="mt-2 font-bold leading-7">{question.why}</p>
+        <button type="button" onClick={goNext} className="mt-4 rounded-2xl bg-hero-red px-7 py-3 font-black text-white shadow-[0_5px_0_#b51b21]">{current + 1 === round.length ? t.result : t.next} {arrow}</button>
+      </div>}
+    </div>
+  </section>
 }
 
 export function QuizGamePage() {
-  const { page, backArrow } = useLanguage()
-  const t = page.game
-  const [seconds, setSeconds] = useState(15)
-  const [selected, setSelected] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (selected || seconds === 0) return
-    const timer = window.setInterval(() => setSeconds((value) => value - 1), 1000)
-    return () => window.clearInterval(timer)
-  }, [seconds, selected])
-
-  const selectedAnswer = answers.find((answer) => answer.id === selected)
-
-  return <section className="min-h-[calc(100vh-72px)] bg-[radial-gradient(circle_at_50%_0%,#1c6cac_0%,#0c417e_43%,#061d42_100%)] px-4 py-7 sm:px-6 sm:py-10">
-    <div className="mx-auto max-w-5xl">
-      <div className="flex items-center justify-between gap-3 text-white">
-        <Link to="/quiz" className="rounded-xl bg-white/10 px-4 py-2 text-xs font-black transition hover:bg-white/20">{backArrow} {t.back}</Link>
-        <div className="text-center"><p className="text-xs font-black uppercase tracking-[0.14em] text-sky-200">{t.question} <span dir="ltr">3 / 10</span></p><div className="mt-2 h-2 w-32 overflow-hidden rounded-full bg-white/20 sm:w-48"><div className="h-full w-[30%] rounded-full bg-[#55d37b]" /></div></div>
-        <div className="rounded-xl bg-white px-3 py-2 text-sm font-black text-navy-900">⭐ 240 {page.common.xp}</div>
-      </div>
-
-      <div className="mt-6 grid items-start gap-5 lg:grid-cols-[1fr_165px]">
-        <article className="rounded-[30px] bg-white p-5 shadow-[0_18px_45px_rgba(2,18,52,0.34)] sm:p-8">
-          <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-black uppercase tracking-[0.16em] text-sky-600">{t.topic}</p><h1 className="mt-2 max-w-2xl text-2xl font-black leading-tight text-navy-950 sm:text-3xl">{t.prompt}</h1></div><div className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-4 border-[#ffdc69] bg-[#fff7c9] text-2xl font-black text-hero-red shadow-md">{seconds}</div></div>
-          <div className="mt-6"><SituationIllustration /></div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {answers.map((answer) => {
-              const isSelected = selected === answer.id
-              const showCorrect = selected !== null && answer.correct
-              const resultClass = showCorrect ? 'ring-4 ring-[#34b86d] brightness-110' : isSelected ? 'ring-4 ring-white/80 opacity-80' : ''
-              return <button key={answer.id} type="button" onClick={() => setSelected(answer.id)} disabled={selected !== null} className={`min-h-22 rounded-2xl bg-gradient-to-br ${answer.color} p-4 text-start text-white shadow-lg transition duration-150 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 disabled:cursor-default ${resultClass}`}><span className="flex items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/20 text-xl font-black">{answer.icon}</span><span className="text-base font-black leading-tight">{t.answers[answer.id]}</span>{showCorrect && <span className="ms-auto text-xl">✓</span>}</span></button>
-            })}
-          </div>
-        </article>
-
-        <aside className="rounded-[26px] bg-white/10 p-4 text-center text-white ring-1 ring-white/15 lg:mt-20">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-hero-red text-3xl shadow-lg">✚</div>
-          <p className="mt-3 text-sm font-black">{t.streak}</p><p className="mt-1 text-xs font-bold text-sky-100">{t.streakText}</p>
-          <div className="mt-5 border-t border-white/15 pt-4"><p className="text-xs font-black text-yellow-200">{t.badge}</p><div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full w-3/4 rounded-full bg-yellow-300" /></div></div>
-        </aside>
-      </div>
-
-      {selectedAnswer && <div className={`mx-auto mt-5 max-w-2xl rounded-2xl border p-4 text-center shadow-lg ${selectedAnswer.correct ? 'border-green-200 bg-[#edfff3] text-[#12703e]' : 'border-yellow-200 bg-[#fff9df] text-[#725414]'}`}><p className="text-lg font-black">{selectedAnswer.correct ? <>{t.right} <span dir="ltr">+100</span> {page.common.xp}</> : t.wrong}</p><p className="mt-1 text-sm font-bold">{selectedAnswer.correct ? t.rightText : t.wrongText}</p></div>}
-    </div>
-  </section>
+  const { id = '' } = useParams()
+  const [attempt, setAttempt] = useState(0)
+  if (id !== dailyQuizId && !topics.some((topic) => topic.id === id)) return <PlaceholderPage name="notFound" />
+  return <QuizRound key={`${id}-${attempt}`} quizId={id} onRestart={() => setAttempt((value) => value + 1)} />
 }

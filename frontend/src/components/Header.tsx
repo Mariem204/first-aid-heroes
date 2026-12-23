@@ -4,7 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { HeroAvatar } from './HeroAvatar'
 import { getHeroProfile } from '../data/user'
 
-const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
+const links = ['/', '/lessons', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
 function Brand() {
   const { page } = useLanguage()

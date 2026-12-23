@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 import { ColoringSheetArt } from '../components/ColoringSheetArt'
 import { coloringSheets, type ColoringSheet } from '../data/coloring'
@@ -6,7 +7,8 @@ import { coloringSheets, type ColoringSheet } from '../data/coloring'
 export function ColoringPage() {
   const { page } = useLanguage()
   const t = page.coloring
-  const [selected, setSelected] = useState<ColoringSheet | null>(null)
+  const [searchParams] = useSearchParams()
+  const [selected, setSelected] = useState<ColoringSheet | null>(() => coloringSheets.find((sheet) => sheet.id === searchParams.get('sheet') && sheet.access === 'free') ?? null)
   const [notice, setNotice] = useState('')
   const isAvailable = (sheet: ColoringSheet) => sheet.access === 'free'
   const buy = (sheet: ColoringSheet) => {
