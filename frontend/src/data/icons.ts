@@ -1,6 +1,6 @@
 export type IconName =
   | 'ambulance' | 'backpack' | 'bandage' | 'bee' | 'bolt' | 'bone' | 'book' | 'brain' | 'check' | 'clapper'
-  | 'clock' | 'cloud' | 'crayon' | 'cross' | 'drop' | 'flame' | 'flower' | 'grapes' | 'hand' | 'heart'
+  | 'clock' | 'cloud' | 'coin' | 'crayon' | 'cross' | 'drop' | 'flame' | 'flower' | 'grapes' | 'hand' | 'heart'
   | 'helmet' | 'helmet-red' | 'kit' | 'lifebuoy' | 'lock' | 'medal' | 'megaphone' | 'music' | 'nose' | 'note' | 'phone'
   | 'police' | 'printer' | 'rescue' | 'rocket' | 'school' | 'shield' | 'siren' | 'star' | 'station' | 'stethoscope'
   | 'table' | 'tree' | 'trophy' | 'warning' | 'face-boy' | 'face-girl' | 'face-calm' | 'face-mom' | 'face-man'

@@ -1,19 +1,23 @@
 import { Link, useParams } from 'react-router-dom'
 import { ColoringSheetArt } from '../components/ColoringSheetArt'
 import { Icon3D } from '../components/Icon3D'
+import { LockedMission } from '../components/LockedMission'
 import { StoryPlayer } from '../components/StoryPlayer'
 import { useLanguage } from '../contexts/LanguageContext'
 import { coloringSheets } from '../data/coloring'
 import { lessonPhotos } from '../data/photos'
 import { topics, topicTexts } from '../data/topics'
+import { isMissionOpen, useHeroProfile } from '../data/user'
 import { PlaceholderPage } from './PlaceholderPage'
 
 export function MissionDetailPage() {
   const { missionId } = useParams()
   const { language, page, arrow, backArrow } = useLanguage()
   const t = page.lessons
+  const profile = useHeroProfile()
   const position = topics.findIndex((item) => item.id === missionId)
   if (position < 0) return <PlaceholderPage name="notFound" />
+  if (!isMissionOpen(profile, position)) return <LockedMission />
 
   const topic = topics[position]
   const next = topics[position + 1]
@@ -59,7 +63,7 @@ export function MissionDetailPage() {
         <div className="text-center sm:text-start"><h2 className="text-2xl font-black text-navy-950">{t.yourTurn}</h2><div className="mt-5 flex flex-wrap justify-center gap-4 sm:justify-start"><Link to={`/quiz/${topic.id}`} className="flex items-center gap-2 rounded-2xl bg-hero-red px-6 py-3 font-black text-white shadow-[0_7px_0_#b51b21] transition hover:-translate-y-0.5"><Icon3D name="brain" className="text-3xl" />{t.quiz}</Link>{sheet && <Link to={`/coloring-books?sheet=${sheet.id}`} className="flex items-center gap-2 rounded-2xl bg-[#ffca28] px-6 py-3 font-black text-navy-950 shadow-[0_7px_0_#d79300] transition hover:-translate-y-0.5"><Icon3D name="crayon" className="text-3xl" />{t.color}</Link>}</div></div>
       </div>
 
-      {next && <p className="mt-8 text-center"><Link to={`/missions/${next.id}`} className="text-lg font-black text-sky-700 hover:text-hero-red">{page.mission.next} {topicTexts[language][next.id].title} {arrow}</Link></p>}
+      {next && isMissionOpen(profile, position + 1) && <p className="mt-8 text-center"><Link to={`/missions/${next.id}`} className="text-lg font-black text-sky-700 hover:text-hero-red">{page.mission.next} {topicTexts[language][next.id].title} {arrow}</Link></p>}
       <p className="mt-8 rounded-2xl bg-white/80 p-4 text-center text-sm font-bold leading-6 text-navy-800">{t.source}</p>
     </div>
   </section>

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { GuestNotice } from '../components/GuestNotice'
-import { HeroAvatar } from '../components/HeroAvatar'
 import { Icon3D } from '../components/Icon3D'
+import { LockedMission } from '../components/LockedMission'
 import { useLanguage } from '../contexts/LanguageContext'
 import { getQuizColor } from '../data/quizColors'
 import { buildRound, dailyQuizId, quizPointsKey } from '../data/quiz'
 import { topics, topicTexts } from '../data/topics'
-import { awardQuizPoints } from '../data/user'
+import { awardQuizPoints, getMissionProgress, isMissionOpen, useHeroProfile } from '../data/user'
 import { isMusicOn, playQuizSong, saveMusicOn } from '../utils/quizSong'
 import { PlaceholderPage } from './PlaceholderPage'
 
@@ -38,7 +38,8 @@ function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => voi
   const [selected, setSelected] = useState<number | null>(null)
   const [score, setScore] = useState(0)
   const [seconds, setSeconds] = useState(secondsPerQuestion)
-  const [reward, setReward] = useState<ReturnType<typeof awardQuizPoints> | null>(null)
+  const [reward, setReward] = useState(0)
+  const profile = useHeroProfile()
 
   const isFinished = current >= round.length
   const isAnswered = selected !== null || seconds === 0
@@ -64,12 +65,17 @@ function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => voi
 
   if (isFinished) {
     const isPerfect = score === round.length
+    const position = topics.findIndex((item) => item.id === quizId)
+    const nextTopic = position < 0 ? undefined : topics[position + 1]
+    const { hasStory, isDone } = getMissionProgress(profile, quizId)
     return <section className={shell}><div className="mx-auto max-w-xl rounded-[36px] bg-white p-8 text-center shadow-[0_10px_0_#ffc93c] sm:p-10">
       {isPerfect ? <Icon3D name="trophy" className="mx-auto text-9xl" /> : <div aria-hidden="true" className="flex justify-center gap-1 text-6xl">{round.map((_, index) => <Icon3D key={index} name="star" className={index < score ? '' : 'opacity-25 grayscale'} />)}</div>}
       <h1 className="mt-4 text-3xl font-black text-navy-950 sm:text-4xl">{isPerfect ? t.perfect : t.finished}</h1>
       <p className="mt-4 text-lg font-bold text-navy-800">{t.score} <strong dir="ltr" className="text-2xl text-hero-red">{score} / {round.length}</strong></p>
-      <p className="mt-1 text-xl font-black text-[#2f7a33]">{score > 0 && reward?.gained === 0 ? t.alreadyEarned : <><span dir="ltr">+{reward?.gained ?? 0}</span> {page.common.xp}</>}</p>
-      {reward && reward.unlocked.length > 0 && <div className="mt-6 rounded-3xl bg-[#fff1d6] p-5"><p className="text-xl font-black text-navy-950">{t.unlocked}</p><div className="mt-3 flex justify-center gap-4">{reward.unlocked.map((avatar) => <div key={avatar.id}><HeroAvatar avatarId={avatar.id} className="hero-pop !h-48" /><p className="mt-1 font-black text-navy-950">{avatar.name[language]}</p></div>)}</div><Link to="/create-hero" className="mt-4 inline-block font-black text-hero-red underline underline-offset-4">{t.pickHero} {arrow}</Link></div>}
+      <p className="mt-1 text-xl font-black text-[#2f7a33]">{score > 0 && reward === 0 ? t.alreadyEarned : <><span dir="ltr">+{reward}</span> {page.common.xp}</>}</p>
+      {nextTopic && isDone && <div className="mt-6 rounded-3xl bg-[#fff1d6] p-5"><p className="text-xl font-black text-navy-950">{page.mission.opened}</p><Link to={`/missions/${nextTopic.id}`} className="mt-3 inline-flex items-center gap-2 font-black text-hero-red underline underline-offset-4"><Icon3D name={nextTopic.icon} className="text-4xl" />{topicTexts[language][nextTopic.id].title} {arrow}</Link></div>}
+      {nextTopic && !hasStory && <p className="mt-6 rounded-3xl bg-[#fff1d6] p-5 font-black text-navy-950">{page.mission.watchToOpen}</p>}
+      <p className="mt-5"><Link to="/create-hero" className="inline-flex items-center gap-2 font-black text-hero-red underline underline-offset-4"><Icon3D name="coin" className="text-3xl" />{page.shop.open} {arrow}</Link></p>
       <GuestNotice className="mt-6" />
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <button type="button" onClick={onRestart} className="rounded-2xl bg-hero-red px-6 py-4 font-black text-white shadow-[0_7px_0_#b51b21]">{t.again}</button>
@@ -92,7 +98,7 @@ function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => voi
       <div className="flex items-center justify-between gap-3">
         <Link to="/quiz" className="rounded-2xl bg-white px-4 py-2.5 text-sm font-black text-navy-950 shadow-[0_4px_0_#ecd3a6] transition hover:-translate-y-0.5">{backArrow} {t.back}</Link>
         <div className="flex gap-2" role="img" aria-label={`${t.question} ${current + 1} / ${round.length}`}>{round.map((_, index) => <span key={index} className={`h-3.5 rounded-full transition-all ${index === current ? 'w-9' : 'w-3.5'}`} style={{ background: index <= current ? color.strong : '#ecd3a6' }} />)}</div>
-        <div className="rounded-2xl bg-white px-3 py-2 text-sm font-black text-navy-950 shadow-[0_4px_0_#ecd3a6]"><Icon3D name="star" className="inline-block align-middle text-xl" /> {score * xpPerAnswer} {page.common.xp}</div>
+        <div className="rounded-2xl bg-white px-3 py-2 text-sm font-black text-navy-950 shadow-[0_4px_0_#ecd3a6]"><Icon3D name="coin" className="inline-block align-middle text-xl" /> {score * xpPerAnswer} {page.common.xp}</div>
       </div>
 
       <article className="mt-6 overflow-hidden rounded-[36px] bg-white" style={{ boxShadow: `0 10px 0 ${color.strong}` }}>
@@ -126,7 +132,9 @@ function QuizRound({ quizId, onRestart }: { quizId: string; onRestart: () => voi
 export function QuizGamePage() {
   const { id = '' } = useParams()
   const [attempt, setAttempt] = useState(0)
+  const profile = useHeroProfile()
   if (id !== dailyQuizId && !topics.some((topic) => topic.id === id)) return <PlaceholderPage name="notFound" />
+  if (!isMissionOpen(profile, topics.findIndex((topic) => topic.id === id))) return <LockedMission />
   return <>
     <QuizRound key={`${id}-${attempt}`} quizId={id} onRestart={() => setAttempt((value) => value + 1)} />
     <MusicButton />

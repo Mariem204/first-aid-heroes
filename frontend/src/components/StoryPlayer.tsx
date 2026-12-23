@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
-import { getStory, signClip, storyImage, voiceRecording, type PoseName, type StoryScene } from '../data/stories'
-import { topicTexts, type TopicId } from '../data/topics'
+import { getStory, getStoryTitle, signClip, storyImage, voiceRecording, type PoseName, type StoryScene } from '../data/stories'
+import type { TopicId } from '../data/topics'
 import { completeStory } from '../data/user'
 import { hasVoice, narrate, subscribeToVoices } from '../utils/narrator'
 import { Icon3D } from './Icon3D'
@@ -116,7 +116,7 @@ export function StoryPlayer({ topicId }: { topicId: TopicId }) {
       </div>}
       {!isPlaying && <button type="button" onClick={toggle} className="story-cover" aria-label={isEnded ? t.again : t.play}>
         <span className="story-cover-button"><Symbol name={isEnded ? 'again' : 'play'} className="h-[9cqw] w-[9cqw]" /></span>
-        {!isStarted && <span className="story-cover-title" dir="auto">{topicTexts[language][topicId].title}</span>}
+        {!isStarted && <span className="story-cover-title" dir="auto">{getStoryTitle(topicId, language)}</span>}
         {isEnded && <span className="story-cover-title" dir="auto">{t.done}</span>}
       </button>}
     </div>

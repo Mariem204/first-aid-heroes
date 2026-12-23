@@ -1,5 +1,6 @@
 import type { IconName } from './icons'
 import type { Language } from './i18n'
+import { neverArabic, storyArabic } from './storyArabic'
 import { topicTexts, type TopicId } from './topics'
 
 // Chaque mission est une petite histoire animée : décor + personnages 3D + texte lu à voix haute.
@@ -56,10 +57,11 @@ const plots: Record<TopicId, Plot> = {
     { left: 'lina-point', props: ['drop', 'grapes', 'backpack'] }, { left: 'lina-point', props: ['megaphone', 'bolt', 'backpack'] }, { left: 'lina-point', right: 'mom-idle', props: ['kit'] }, { left: 'lina-phone', right: 'mom-phone', props: ['tree'] }], end: { left: 'lina-wave', right: 'mom-idle', props: ['backpack'] } },
 }
 
+// L'arabe est dans storyArabic.ts : les vidéos sont en arabe standard, pas en tunisien.
 // Pour chaque mission : [début raconté, réplique du personnage, fin heureuse].
 type Lines = [open: string, line: string, end: string]
 
-const lines: Record<Language, { never: string } & Record<TopicId, Lines>> = {
+const lines: Record<Exclude<Language, 'ar'>, { never: string } & Record<TopicId, Lines>> = {
   fr: {
     never: 'Attention ! Voici ce qu’on ne fait jamais.',
     call: ['Youssef rentre de l’école. Sur la table, il trouve une feuille avec plein de numéros.', 'Lina, c’est quoi, tous ces numéros ?', 'Merci Lina ! Maintenant, je sais qui appeler.'],
@@ -98,31 +100,19 @@ const lines: Record<Language, { never: string } & Record<TopicId, Lines>> = {
     comfort: ['In the playground, Youssef can’t find his mum. He feels like crying.', 'I’m all alone. I’m scared.', 'Thank you for staying with me. I’m not scared anymore!'],
     bag: ['Today, Lina’s family is packing a very special bag.', 'Lina, will you help me pack the emergency bag?', 'Well done! Our family is ready.'],
   },
-  ar: {
-    never: 'ردّ بالك! هاو شنوّة عمرنا ما نعملو.',
-    call: ['يوسف روّح من المكتب. لقى على الطاولة ورقة فيها برشا نوامر.', 'لينا، شنوّة النوامر هاذم الكل؟', 'يعيّشك لينا! توّا نعرف شكون نكلّم.'],
-    protect: ['في الشارع، طفل طاح من البسكلات في وسط الكياس. يوسف يحبّ يجري ليه.', 'فيسع، نجري نعاونو!', 'فهمت! أول حاجة نحمي روحي، ومن بعد نعاون.'],
-    wound: ['يوسف يلعب بالكورة. أوبس! زلق وطاح على ركبتو.', 'آي! ركبتي تكشطت.', 'يعيّشك لينا! ركبتي ولّات نظيفة.'],
-    nose: ['في القسم، يوسف حسّ حاجة تسيل. خشمو يسيل بالدم!', 'يا لينا، خشمي يسيل بالدم! خايف.', 'هاو وقف، ما عادش يسيل!'],
-    burn: ['في الكوجينة، الطنجرة مازالت سخونة برشا. يوسف مسّها.', 'آي! يدّي! تحرق فيّ!', 'الحمد لله، الماء ريّحني. ما عادش نمسّ الطنجرة!'],
-    choking: ['يوسف ياكل في العنب ويضحك. فجأة، ولّى يكحّ بالقوي.', 'كح، كح! شرقت بالعنب!', 'توّا خير! من اليوم ناكل وأنا قاعد وما نضحكش.'],
-    sting: ['يوسف يشمّ في نوّارة مزيانة. أما كانت فوقها نحلة!', 'آي! النحلة لسعتني!', 'الوجيعة نقصت. ما عادش نقلّق النحل!'],
-    fall: ['يوسف راكب على البسكلات في الجنينة. العجلة زلقت وطاح.', 'آي! يدّي توجع فيّ برشا!', 'الطبيب داوالي يدّي. ومليح اللي كنت لابس الكاسك!'],
-    bleeding: ['كاس تكسّر في الكوجينة. ماما قصّت يدّها والدم يسيل بالقوي.', 'لينا، الدم يسيل برشا!', 'برافو لينا! بفضلك الإسعاف جا فيسع وداواني.'],
-    unwell: ['ميمتي تحكي في حكاية. فجأة سكتت، ووجهها ولّى أصفر.', 'ماني لاباس. راسي يدور بيّ.', 'يعيّشك يا لينا. قعدت معايا، وتوّا ولّيت خير.'],
-    asleep: ['لينا دخلت للصالة. لقات ميمتها طايحة على القاعة وعينيها مسكّرين.', 'ميمتي؟ ميمتي، تسمع فيّ؟', 'الإسعاف جا فيسع. يعيّشك على خاطرك عيّطت للمعاونة!'],
-    fire: ['في الكوجينة، شعلت النار في منديلة. الدخّان طالع فيسع!', 'النار! ماشي نجيب لعبتي!', 'أحنا الكل البرّا. اللعبة تتعوّض، أما أحنا لا!'],
-    quake: ['في المكتب، الطواول تتحرّك وحدها. الأرض ترعش!', 'كل شي يتحرّك! نحبّ نجري للبرّا!', 'وفات. الطاولة حماتنا.'],
-    flood: ['المطر تصبّ بالقوي من الصباح. الماء بدا يطلع في الشارع.', 'شوف لينا! نمشيو نلعبو في الماء؟', 'من الفوق، الماء يبان قوي برشا! الحمد لله أحنا في بلاصة آمنة.'],
-    comfort: ['في ساحة المكتب، يوسف ما لقاش أمّو. جاتو البكية.', 'أنا وحدي. خايف.', 'يعيّشك على خاطرك قعدت معايا. ما عادش خايف!'],
-    bag: ['اليوم، عايلة لينا تحضّر في ساك مهمّ برشا.', 'لينا، تعاونني نحضّر ساك الطوارئ؟', 'برافو! عايلتنا حاضرة.'],
-  },
 }
+
+function getStoryTexts(topicId: TopicId, language: Language) {
+  if (language === 'ar') return { ...storyArabic[topicId], neverTitle: neverArabic }
+  return { ...topicTexts[language][topicId], lines: lines[language][topicId], neverTitle: lines[language].never }
+}
+
+export const getStoryTitle = (topicId: TopicId, language: Language) => getStoryTexts(topicId, language).title
 
 export function getStory(topicId: TopicId, language: Language): StoryScene[] {
   const plot = plots[topicId]
-  const lesson = topicTexts[language][topicId]
-  const [open, line, end] = lines[language][topicId]
+  const lesson = getStoryTexts(topicId, language)
+  const [open, line, end] = lesson.lines
   const scene = (speaker: Speaker, text: string, { props = [], ...shot }: Shot): StoryScene => ({
     speaker, text, place: plot.place, ...shot, props: props.map((prop) => (typeof prop === 'string' ? { icon: prop } : prop)),
   })
@@ -131,7 +121,7 @@ export function getStory(topicId: TopicId, language: Language): StoryScene[] {
     // Dans « asleep », c'est Lina qui parle : grand-mère ne répond pas.
     scene(topicId === 'asleep' ? 'lina' : plot.friend, line, plot.line),
     ...lesson.steps.map((step, index) => scene('lina', step, plot.steps[index])),
-    scene('lina', [lines[language].never, ...lesson.never].join(' '), { left: 'lina-stop', props: ['cross'], place: plot.end.place ?? plot.place }),
+    scene('lina', [lesson.neverTitle, ...lesson.never].join(' '), { left: 'lina-stop', props: ['cross'], place: plot.end.place ?? plot.place }),
     scene(plot.friend, end, plot.end),
     scene('lina', lesson.remember, { left: 'lina-wave', props: ['star'], place: plot.end.place ?? plot.place }),
   ]

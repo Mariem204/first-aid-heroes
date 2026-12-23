@@ -12,6 +12,7 @@ const HAIR={
   bun:()=>U(.1,sub(.08,ell(0,H+.12,-.08,.88,.79,.79),ell(0,H-.22,.62,.73,.64,.62)),ell(-.34,H+.57,.46,.4,.17,.22),ell(.36,H+.57,.44,.36,.17,.22),sph(0,H+.98,-.2,.33)),
   undertails:()=>U(.06,HAIR.under(),mir(U(.08,sph(.95,H-.12,-.05,.2),cap([.98,H-.2,-.02],[1.08,H-.72,.06],.2,.1)))),
   underlong:()=>U(.1,HAIR.under(),mir(cap([.72,H-.05,-.14],[.82,H-.88,-.1],.24,.17)),ell(0,H-.35,-.5,.72,.72,.34)),
+  undercurly:()=>{const L=[];for(let i=0;i<90;i++){const t=(i+.5)/90,ph=Math.acos(1-1.75*t),th=i*2.39996,x=Math.sin(ph)*Math.cos(th),y=Math.cos(ph),z=Math.sin(ph)*Math.sin(th);if(y>.3||z>.42)continue;L.push(sph(x*.8,H+.12+y*.74,-.08+z*.74,.19+.03*Math.sin(i*7)))}return U(.05,HAIR.under(),...L)},
   under:()=>sub(.08,ell(0,H+.06,-.08,.86,.74,.78),ell(0,H-.18,.62,.73,.66,.62)),
 }
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
@@ -123,5 +124,11 @@ export const P={
 function kitbox(m,x,y,z){const B=[x-.45,y-.4,z-.35,x+.45,y+.5,z+.35];m.add(box(x,y,z,.33,.23,.15,.07),'#ffffff','gloss',B,.016);m.add(inter(.01,box(x,y,z,.34,.24,.16,.075),p=>Math.abs(p[1]-y-.05)-.02),'#ee352e','gloss',B,.013);m.add(U(.03,cap([x-.12,y+.2,z],[x-.12,y+.3,z],.03),cap([x+.12,y+.2,z],[x+.12,y+.3,z],.03),cap([x-.12,y+.3,z],[x+.12,y+.3,z],.03)),'#ee352e','gloss',B,.012);m.add(heart(x,y-.16,z+.15,.12),'#ee352e','gloss',B,.01)}
 export {star,heart}
 export {FACES}
-export const shootKid=(id,o={})=>shoot(kid(P[id]),o)
+// Variantes pour les accessoires : « hat » = sans chapeau et cheveux aplatis, « eyes » = sans les lunettes du personnage.
+const FLAT={short:'under',curly:'undercurly',long:'underlong',tails:'undertails',bun:'under'}
+export const variant=(id,{hat,eyes}={})=>{const o=P[id];return{...o,hair:hat?FLAT[o.hair]||o.hair:o.hair,kit:o.kit&&((m,c)=>{
+  const onHead=B=>B&&B[4]>=3.4,skip=B=>onHead(B)&&(id==='scientist'?eyes:hat)
+  o.kit({add:(f,col,mat,B,...r)=>skip(B)?m:m.add(f,col,mat,B,...r),extra:m.extra},c)})}}
+export {headCore,tilt,upper,H,HB}
+export const shootKid=(id,o={})=>shoot(kid(o.hat||o.eyes?variant(id,o):P[id]),o)
 export const shootFace=(id,o={})=>shoot(kid(FACES[id]||P[id]),{w:256,h:256,look:[0,2.32,0],dist:7.6,yaw:-.12,...o})

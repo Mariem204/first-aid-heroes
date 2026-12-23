@@ -1,9 +1,10 @@
 import { NavLink } from 'react-router-dom'
 import { languages } from '../data/i18n'
 import { useLanguage } from '../contexts/LanguageContext'
+import { Coins } from './Coins'
 import { HeroAvatar } from './HeroAvatar'
 import { Icon3D } from './Icon3D'
-import { getHeroProfile, isConnected } from '../data/user'
+import { getCoins, isConnected, useHeroProfile } from '../data/user'
 
 const links = ['/', '/missions', '/quiz', '/coloring-books', '/about'] as const
 
@@ -20,7 +21,7 @@ type HeaderProps = { floating?: boolean }
 export function Header({ floating = false }: HeaderProps) {
   const { language, setLanguage, text, page } = useLanguage()
   const currentLanguage = languages.find((item) => item.value === language) ?? languages[0]
-  const profile = getHeroProfile()
+  const profile = useHeroProfile()
 
   return <header className={floating ? 'absolute inset-x-0 top-0 z-30 pt-3 sm:pt-5' : 'bg-white shadow-[0_2px_10px_rgba(18,63,112,0.08)]'}>
     <div className={`mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 sm:px-6 lg:px-8 ${floating ? 'mx-3 max-w-[calc(100%-1.5rem)] rounded-[22px] bg-white/95 shadow-[0_12px_30px_rgba(18,63,112,0.16)] ring-1 ring-white/80 backdrop-blur sm:mx-auto sm:max-w-[calc(100%-3rem)]' : ''}`}>
@@ -36,7 +37,8 @@ export function Header({ floating = false }: HeaderProps) {
             {languages.map((item) => <option key={item.value} value={item.value}>{item.shortLabel}</option>)}
           </select>
         </label>
-        {isConnected() ? <NavLink to="/profile" aria-label={page.createHero.myHero} title={page.createHero.myHero} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId} size="small" /></NavLink> : <NavLink to="/login" className="whitespace-nowrap rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.login}</NavLink>}
+        <NavLink to="/create-hero" aria-label={`${page.shop.open}, ${getCoins(profile)} ${page.common.xp}`} title={page.shop.open} className="rounded-full bg-yellow-100 px-3 py-1 text-sm transition hover:-translate-y-0.5 hover:bg-yellow-200"><Coins amount={getCoins(profile)} /></NavLink>
+        {isConnected() ? <NavLink to="/profile" aria-label={page.createHero.myHero} title={page.createHero.myHero} className="overflow-hidden rounded-full ring-2 ring-sky-300 transition hover:-translate-y-0.5 hover:ring-hero-red focus:outline-none focus:ring-4 focus:ring-sky-200"><HeroAvatar avatarId={profile.avatarId} outfit={profile.outfit} size="small" /></NavLink> : <NavLink to="/login" className="whitespace-nowrap rounded-lg bg-hero-red px-4 py-2 text-white shadow-sm transition hover:bg-red-700">{text.header.login}</NavLink>}
       </div>
     </div>
   </header>

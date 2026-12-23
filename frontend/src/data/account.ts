@@ -1,4 +1,4 @@
-import { emptyHeroProfile, loadProfile, mergeProgress, storeProfile, takeGuestProfile, type HeroProfile } from './user'
+import { emptyHeroProfile, loadProfile, mergeProgress, notifyProfileChange, storeProfile, takeGuestProfile, type HeroProfile } from './user'
 
 // Comptes gardés dans ce navigateur, en attendant un vrai serveur.
 // Le mot de passe n'est jamais écrit en clair : on garde seulement une empreinte.
@@ -31,6 +31,7 @@ function openAccount(id: string, details: Partial<HeroProfile> = {}) {
   const saved = loadProfile(id) ?? { ...emptyHeroProfile, ...details }
   storeProfile(id, mergeProgress(saved, takeGuestProfile()))
   localStorage.setItem('first-aid-account', id)
+  notifyProfileChange()
 }
 
 export const openChildAccount = () => openAccount(childAccount)
@@ -61,4 +62,7 @@ export async function logIn(email: string, password: string): Promise<boolean> {
   return true
 }
 
-export const logOut = () => localStorage.removeItem('first-aid-account')
+export function logOut() {
+  localStorage.removeItem('first-aid-account')
+  notifyProfileChange()
+}
