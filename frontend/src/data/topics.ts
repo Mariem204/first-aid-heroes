@@ -15,6 +15,14 @@ export const topics = [
   { id: 'choking', icon: 'grapes', accent: 'from-[#7bc975] via-[#39a76a] to-[#187e64]', sheetId: 'lesson-choking' },
   { id: 'sting', icon: 'bee', accent: 'from-[#f6c445] via-[#e59f22] to-[#c37512]', sheetId: 'lesson-sting' },
   { id: 'fall', icon: 'bone', accent: 'from-[#f58fb8] via-[#e0609a] to-[#b93f7c]', sheetId: 'lesson-fall' },
+  { id: 'bleeding', icon: 'kit', accent: 'from-[#ff8a7a] via-[#e0403f] to-[#a81f35]', sheetId: 'lesson-bleeding' },
+  { id: 'unwell', icon: 'stethoscope', accent: 'from-[#8fd6c4] via-[#3fae97] to-[#1f7f73]', sheetId: 'lesson-unwell' },
+  { id: 'asleep', icon: 'siren', accent: 'from-[#ffa98a] via-[#f0714d] to-[#c9452f]', sheetId: 'lesson-asleep' },
+  { id: 'fire', icon: 'flame', accent: 'from-[#ffc34d] via-[#f77f2b] to-[#dd3f22]', sheetId: 'lesson-fire' },
+  { id: 'quake', icon: 'helmet', accent: 'from-[#d9b98c] via-[#b58656] to-[#835a36]', sheetId: 'lesson-quake' },
+  { id: 'flood', icon: 'lifebuoy', accent: 'from-[#6cc6f0] via-[#3196cf] to-[#1c649f]', sheetId: 'lesson-flood' },
+  { id: 'comfort', icon: 'heart', accent: 'from-[#ffb3cd] via-[#f07ba6] to-[#c94c83]', sheetId: 'lesson-comfort' },
+  { id: 'bag', icon: 'backpack', accent: 'from-[#c4a2f2] via-[#9a6ddd] to-[#6d43b5]', sheetId: 'lesson-bag' },
 ] as const
 
 export type Topic = (typeof topics)[number]
@@ -111,6 +119,94 @@ const fr: Record<TopicId, TopicText> = {
       q('Tu t’es cogné la tête, mais ça va. Que fais-tu ?', 'Je le dis quand même à un adulte', 'Je n’en parle pas', 'Je recommence', 'Un problème peut apparaître plus tard. Un adulte doit te surveiller.'),
     ],
   },
+  bleeding: {
+    title: 'Quand ça saigne beaucoup', intro: 'Si le sang coule fort et ne s’arrête pas, chaque minute compte. Le geste à retenir : appuyer !',
+    steps: ['Crie pour appeler un adulte et faites appeler le 190.', 'La personne blessée s’allonge et appuie fort sur sa plaie avec un tissu propre.', 'Si elle n’y arrive pas, un adulte appuie à sa place, avec des gants ou un sac propre sur la main.', 'On continue d’appuyer, sans lâcher, jusqu’à l’arrivée des secours. Parle-lui pour la rassurer.'],
+    never: ['Lâcher pour regarder si ça saigne encore.', 'Retirer un objet planté dans la plaie.', 'Toucher le sang avec les mains nues.'],
+    remember: 'Ça saigne beaucoup ? On s’allonge, on appuie fort, on appelle le 190.',
+    quiz: [
+      q('Comment savoir si un saignement est grave ?', 'Un mouchoir est plein de sang en quelques secondes', 'Il y a une toute petite goutte', 'La peau est un peu rose', 'Si le sang remplit vite un mouchoir et ne s’arrête pas, c’est une urgence.'),
+      q('Quel geste aide à arrêter le sang ?', 'Appuyer fort sur la plaie sans lâcher', 'Souffler sur la plaie', 'Secouer le bras', 'Appuyer sans relâcher empêche le sang de sortir.'),
+      q('La personne blessée a la tête qui tourne. Comment l’installer ?', 'Allongée', 'Debout', 'En train de marcher', 'Allongée, elle ne risque pas de tomber et son corps résiste mieux.'),
+    ],
+  },
+  unwell: {
+    title: 'Quelqu’un se sent mal', intro: 'Tout pâle, en sueur, mal au ventre ou à la poitrine : c’est un malaise. Ton rôle : le repos et l’alerte.',
+    steps: ['Dis à la personne d’arrêter ce qu’elle fait et de s’allonger. Si elle respire mal, elle reste assise.', 'Appelle un adulte tout de suite.', 'Demande : « Où as-tu mal ? Depuis quand ? Est-ce la première fois ? »', 'L’adulte appelle le 190 et répète tes informations. Reste près d’elle et rassure-la.'],
+    never: ['Lui donner un médicament toi-même.', 'La laisser seule.', 'Lui dire de continuer à jouer ou à courir.'],
+    remember: 'Bouche de travers, bras tout faible, mots bizarres ou douleur dans la poitrine : on appelle le 190 tout de suite.',
+    quiz: [
+      q('Ton camarade est tout pâle et transpire. Que fais-tu ?', 'Je le fais s’allonger et j’appelle un adulte', 'Je lui dis de courir un peu', 'Je lui donne un médicament', 'Le repos évite une chute, et l’adulte saura demander un avis médical.'),
+      q('Une personne a du mal à respirer. Comment l’installer ?', 'Assise', 'À plat ventre', 'La tête en bas', 'Assise, elle respire plus facilement.'),
+      q('Papi parle bizarrement et sa bouche est de travers. Que faut-il faire ?', 'Appeler le 190 tout de suite', 'Attendre demain', 'Lui faire faire du sport', 'Ces signes soudains sont une grande urgence : il faut vite des médecins.'),
+    ],
+  },
+  asleep: {
+    title: 'Une personne ne répond plus', intro: 'Elle est par terre, comme endormie, mais ne se réveille pas ? Un héros vérifie, crie et appelle.',
+    steps: ['Regarde d’abord s’il n’y a pas de danger autour.', 'Parle-lui fort : « Tu m’entends ? Ouvre les yeux ! » et serre-lui doucement la main.', 'Elle ne répond pas ? Crie « À l’aide ! » pour qu’un adulte vienne.', 'Appelez le 190, mettez le haut-parleur et faites exactement ce que les secours disent.'],
+    never: ['Lui donner à boire ou à manger.', 'Croire qu’elle dort et s’en aller.', 'Lui verser de l’eau ou la secouer fort.'],
+    remember: 'Je parle, je serre la main, je crie à l’aide, on appelle le 190.',
+    quiz: [
+      q('Mamie est par terre. Comment savoir si elle t’entend ?', 'Je lui parle et je lui serre la main', 'Je lui verse de l’eau', 'Je m’en vais sans rien dire', 'Si elle t’entend, elle peut ouvrir les yeux ou serrer ta main.'),
+      q('Elle ne répond pas. Que fais-tu ?', 'Je crie à l’aide et on appelle le 190', 'Je la laisse dormir', 'Je lui donne à boire', 'Une personne qui ne répond pas a besoin de secours très vite.'),
+      q('Pourquoi ne faut-il pas lui donner à boire ?', 'Elle pourrait s’étouffer', 'Elle n’aime pas l’eau', 'Le verre est trop petit', 'Quand on ne réagit plus, on ne peut pas bien avaler.'),
+    ],
+  },
+  fire: {
+    title: 'Au feu !', intro: 'Le feu et la fumée vont très vite. Le plus important : sortir, puis appeler.',
+    steps: ['Préviens tout le monde : crie « Au feu ! »', 'Sors vite, sans rien emporter. S’il y a de la fumée, avance tout près du sol.', 'Prends l’escalier et ferme les portes derrière toi si tu peux.', 'Une fois dehors, avec un adulte, appelez la Protection Civile au 198.'],
+    never: ['Se cacher sous le lit ou dans un placard.', 'Prendre l’ascenseur.', 'Retourner à l’intérieur, même pour un jouet.'],
+    remember: 'Je sors, j’appelle le 198, je ne retourne jamais dedans.',
+    quiz: [
+      q('Il y a le feu à la maison. Que fais-tu ?', 'Je sors vite et je préviens tout le monde', 'Je me cache sous mon lit', 'Je cherche mes jouets', 'Si tu te caches, les pompiers auront du mal à te trouver.'),
+      q('Il y a de la fumée. Comment avances-tu ?', 'Tout près du sol', 'Debout en courant', 'En sautant', 'La fumée monte : l’air est meilleur près du sol.'),
+      q('Tu es dehors, mais ton doudou est resté dedans. Que fais-tu ?', 'Je reste dehors et je le dis aux pompiers', 'Je retourne le chercher', 'J’envoie mon petit frère', 'On ne retourne jamais dans une maison en feu. Ta vie est plus précieuse.'),
+    ],
+  },
+  quake: {
+    title: 'Quand la terre tremble', intro: 'Un séisme secoue tout pendant quelques secondes. On ne court pas : on s’abrite.',
+    steps: ['À l’intérieur : reste dedans et glisse-toi sous une table solide.', 'Éloigne-toi des fenêtres et des meubles qui peuvent tomber.', 'Dehors : va dans un endroit dégagé, loin des murs et des fils électriques.', 'Quand ça s’arrête, sors calmement avec un adulte, par l’escalier. La terre peut trembler encore.'],
+    never: ['Courir dehors pendant les secousses.', 'Prendre l’ascenseur.', 'Allumer une bougie ou une allumette après.'],
+    remember: 'Pendant : sous la table. Après : dehors, loin des murs.',
+    quiz: [
+      q('La terre tremble et tu es en classe. Où te mets-tu ?', 'Sous une table solide', 'Près de la fenêtre', 'Dans l’ascenseur', 'La table te protège des objets qui tombent.'),
+      q('La terre tremble et tu es dehors. Que fais-tu ?', 'Je m’éloigne des murs et des fils électriques', 'Je me colle contre un mur', 'Je rentre vite dans une maison', 'Des morceaux de mur, des tuiles ou des fils peuvent tomber.'),
+      q('Après la secousse, pourquoi faut-il rester prudent ?', 'La terre peut trembler encore', 'Il va neiger', 'Il est l’heure de dormir', 'Après un séisme, il y a souvent d’autres petites secousses.'),
+    ],
+  },
+  flood: {
+    title: 'L’eau monte !', intro: 'Après une grosse pluie, un oued ou une rue peut se remplir très vite. L’eau est plus forte que toi !',
+    steps: ['Va en hauteur : à l’étage ou sur une colline, avec un adulte.', 'Reste loin des oueds, des ponts et des rues inondées.', 'Un adulte coupe l’électricité et le gaz si c’est sans danger.', 'Écoutez les consignes et attendez les secours en faisant signe depuis en haut.'],
+    never: ['Marcher, jouer ou nager dans l’eau qui coule.', 'Traverser un oued en voiture ou à pied.', 'Toucher un appareil électrique mouillé.'],
+    remember: 'L’eau monte ? Moi aussi : je vais en hauteur et j’attends les secours.',
+    quiz: [
+      q('L’eau entre dans la maison. Où vas-tu ?', 'À l’étage, avec un adulte', 'À la cave', 'Dans la rue inondée', 'Plus on est haut, plus on est loin de l’eau.'),
+      q('La route est couverte d’eau. Que fait-on ?', 'On ne la traverse pas', 'On traverse en courant', 'On y joue', 'On ne voit pas les trous, et le courant peut emporter même une voiture.'),
+      q('Ton ballon est tombé dans l’oued qui coule fort. Que fais-tu ?', 'Je le laisse et je m’éloigne', 'Je vais le chercher', 'Je me penche pour l’attraper', 'Un ballon se remplace. Le courant peut t’emporter en un instant.'),
+    ],
+  },
+  comfort: {
+    title: 'Rassurer quelqu’un', intro: 'Pas besoin de super-pouvoir : une voix douce, c’est déjà du secours !',
+    steps: ['Mets-toi à sa hauteur et dis ton prénom.', 'Parle doucement et explique : « Un adulte arrive, je reste avec toi. »', 'Écoute, sans te moquer. Pleurer, c’est normal.', 'Propose-lui ta main. Respirez ensemble, lentement.'],
+    never: ['Se moquer ou filmer.', 'Dire « Ce n’est rien » quand la personne a mal.', 'La forcer à parler ou à bouger.'],
+    remember: 'Toi aussi, tu as eu peur ? Parles-en à un adulte. Même les héros en ont besoin.',
+    quiz: [
+      q('Un enfant pleure après une chute. Que lui dis-tu ?', '« Je reste avec toi, un adulte arrive »', '« Arrête de pleurer ! »', '« Tu es un bébé »', 'Une présence calme et gentille aide à avoir moins peur.'),
+      q('Quelqu’un s’est fait mal et tes amis veulent filmer. Que fais-tu ?', 'Je leur dis d’arrêter et d’aller chercher de l’aide', 'Je filme aussi', 'Je ris avec eux', 'Une personne blessée a besoin de respect et d’aide, pas d’une vidéo.'),
+      q('Après un accident, tu fais des cauchemars. Que fais-tu ?', 'J’en parle à un adulte de confiance', 'Je garde ça pour moi', 'J’ai honte', 'Avoir peur après est normal. En parler fait du bien.'),
+    ],
+  },
+  bag: {
+    title: 'Le sac d’urgence', intro: 'Un héros se prépare avant ! Avec ta famille, remplis un sac prêt à emporter.',
+    steps: ['Mettez de l’eau et de la nourriture qui se garde longtemps.', 'Ajoutez une lampe, une radio et un sifflet pour appeler les secours.', 'Ajoutez une trousse de secours, une couverture et les médicaments de la famille, rangés par un adulte.', 'Choisissez ensemble un lieu de rendez-vous et apprends par cœur le numéro d’un parent.'],
+    never: ['Prendre des choses dans le sac pour jouer.', 'Toucher aux médicaments, aux ciseaux ou aux allumettes.', 'Oublier de vérifier les dates avec un adulte.'],
+    remember: 'Eau, lampe, radio, sifflet, trousse, couverture : le sac est prêt !',
+    quiz: [
+      q('À quoi sert le sifflet dans le sac ?', 'À appeler les secours de loin', 'À jouer à l’arbitre', 'À réveiller le chat', 'Le son d’un sifflet porte plus loin que la voix.'),
+      q('Que met-on dans le sac d’urgence ?', 'De l’eau, une lampe et une trousse de secours', 'Une console et des bonbons', 'Un vase', 'On choisit ce qui aide à boire, à voir et à se soigner.'),
+      q('Pourquoi choisir un lieu de rendez-vous en famille ?', 'Pour se retrouver si on est séparés', 'Pour jouer à cache-cache', 'Pour acheter du pain', 'Après une catastrophe, le téléphone peut ne plus marcher.'),
+    ],
+  },
 }
 
 const en: Record<TopicId, TopicText> = {
@@ -202,6 +298,94 @@ const en: Record<TopicId, TopicText> = {
       q('You bumped your head but feel fine. What do you do?', 'I still tell an adult', 'I keep it to myself', 'I do it again', 'A problem can appear later. An adult should keep an eye on you.'),
     ],
   },
+  bleeding: {
+    title: 'Heavy bleeding', intro: 'If blood flows fast and does not stop, every minute counts. The move to remember: press!',
+    steps: ['Shout for an adult and have someone call 190.', 'The injured person lies down and presses hard on the wound with a clean cloth.', 'If they cannot, an adult presses for them, with gloves or a clean bag over the hand.', 'Keep pressing, without letting go, until help arrives. Talk to them and reassure them.'],
+    never: ['Let go to check whether it is still bleeding.', 'Pull out an object stuck in the wound.', 'Touch the blood with bare hands.'],
+    remember: 'Bleeding a lot? Lie down, press hard, call 190.',
+    quiz: [
+      q('How can you tell that bleeding is serious?', 'A tissue fills with blood in a few seconds', 'There is one tiny drop', 'The skin is a little pink', 'If blood quickly fills a tissue and does not stop, it is an emergency.'),
+      q('What helps to stop the blood?', 'Pressing hard on the wound without letting go', 'Blowing on the wound', 'Shaking the arm', 'Steady pressure keeps the blood from coming out.'),
+      q('The injured person feels dizzy. What position is best?', 'Lying down', 'Standing up', 'Walking around', 'Lying down, they cannot fall and their body copes better.'),
+    ],
+  },
+  unwell: {
+    title: 'Someone feels unwell', intro: 'Very pale, sweating, pain in the tummy or chest: the person is unwell. Your job: rest and alert.',
+    steps: ['Tell the person to stop what they are doing and lie down. If breathing is hard, they stay sitting.', 'Call an adult right away.', 'Ask: “Where does it hurt? Since when? Is it the first time?”', 'The adult calls 190 and passes on what you learned. Stay close and reassure the person.'],
+    never: ['Give them medicine yourself.', 'Leave them alone.', 'Tell them to keep playing or running.'],
+    remember: 'Crooked mouth, very weak arm, strange words or chest pain: call 190 right away.',
+    quiz: [
+      q('Your classmate is very pale and sweating. What do you do?', 'Have them lie down and call an adult', 'Tell them to run a little', 'Give them medicine', 'Resting prevents a fall, and the adult can ask for medical advice.'),
+      q('Someone finds it hard to breathe. What position is best?', 'Sitting', 'Flat on their tummy', 'Head down', 'Breathing is easier when sitting.'),
+      q('Grandpa speaks strangely and his mouth is crooked. What should be done?', 'Call 190 right away', 'Wait until tomorrow', 'Make him exercise', 'These sudden signs are a big emergency: doctors are needed fast.'),
+    ],
+  },
+  asleep: {
+    title: 'Someone does not answer', intro: 'They are on the floor, as if asleep, but won’t wake up? A hero checks, shouts and calls.',
+    steps: ['First look around for any danger.', 'Speak loudly: “Can you hear me? Open your eyes!” and gently squeeze their hand.', 'No answer? Shout “Help!” so an adult comes.', 'Call 190, turn on the speaker and do exactly what the emergency team says.'],
+    never: ['Give them food or drink.', 'Think they are just sleeping and walk away.', 'Pour water on them or shake them hard.'],
+    remember: 'I talk, I squeeze the hand, I shout for help, we call 190.',
+    quiz: [
+      q('Grandma is on the floor. How do you know if she hears you?', 'I talk to her and squeeze her hand', 'I pour water on her', 'I leave without a word', 'If she hears you, she may open her eyes or squeeze your hand.'),
+      q('She does not answer. What do you do?', 'Shout for help and we call 190', 'Let her sleep', 'Give her a drink', 'Someone who does not answer needs help very quickly.'),
+      q('Why must you not give her a drink?', 'She could choke', 'She does not like water', 'The glass is too small', 'A person who does not react cannot swallow properly.'),
+    ],
+  },
+  fire: {
+    title: 'Fire!', intro: 'Fire and smoke move very fast. The most important thing: get out, then call.',
+    steps: ['Warn everyone: shout “Fire!”', 'Get out fast and take nothing with you. If there is smoke, stay close to the floor.', 'Use the stairs and close doors behind you if you can.', 'Once outside, with an adult, call Civil Protection on 198.'],
+    never: ['Hide under the bed or in a cupboard.', 'Take the lift.', 'Go back inside, even for a toy.'],
+    remember: 'I get out, I call 198, I never go back in.',
+    quiz: [
+      q('There is a fire at home. What do you do?', 'Get out fast and warn everyone', 'Hide under my bed', 'Look for my toys', 'If you hide, firefighters will struggle to find you.'),
+      q('There is smoke. How do you move?', 'Close to the floor', 'Standing up and running', 'Jumping', 'Smoke rises: the air is better near the floor.'),
+      q('You are outside but your teddy is still inside. What do you do?', 'Stay outside and tell the firefighters', 'Go back to get it', 'Send my little brother', 'Never go back into a burning house. Your life is worth more.'),
+    ],
+  },
+  quake: {
+    title: 'When the ground shakes', intro: 'An earthquake shakes everything for a few seconds. Don’t run: take cover.',
+    steps: ['Indoors: stay inside and get under a strong table.', 'Keep away from windows and furniture that could fall.', 'Outdoors: go to an open space, far from walls and electric wires.', 'When it stops, leave calmly with an adult, using the stairs. The ground may shake again.'],
+    never: ['Run outside while it is shaking.', 'Take the lift.', 'Light a candle or a match afterwards.'],
+    remember: 'During: under the table. After: outside, far from walls.',
+    quiz: [
+      q('The ground shakes and you are in class. Where do you go?', 'Under a strong table', 'Next to the window', 'Into the lift', 'The table protects you from falling objects.'),
+      q('The ground shakes and you are outside. What do you do?', 'Move away from walls and electric wires', 'Press against a wall', 'Quickly enter a house', 'Pieces of wall, tiles or wires can fall.'),
+      q('After the shaking, why must you stay careful?', 'The ground may shake again', 'It is going to snow', 'It is bedtime', 'Smaller shakes often follow an earthquake.'),
+    ],
+  },
+  flood: {
+    title: 'The water is rising!', intro: 'After heavy rain, a river bed or a street can fill up very fast. Water is stronger than you!',
+    steps: ['Go up high: upstairs or onto a hill, with an adult.', 'Stay away from rivers, bridges and flooded streets.', 'An adult turns off the electricity and gas if it is safe.', 'Listen to the instructions and wait for help, waving from up high.'],
+    never: ['Walk, play or swim in flowing water.', 'Cross a flooded river bed by car or on foot.', 'Touch a wet electrical device.'],
+    remember: 'Water rising? So am I: I go up high and wait for help.',
+    quiz: [
+      q('Water is coming into the house. Where do you go?', 'Upstairs, with an adult', 'To the basement', 'Into the flooded street', 'The higher you are, the further you are from the water.'),
+      q('The road is covered with water. What do we do?', 'We do not cross it', 'We run across', 'We play in it', 'You can’t see the holes, and the current can carry away even a car.'),
+      q('Your ball fell into a fast river. What do you do?', 'Leave it and move away', 'Go in to get it', 'Lean over to catch it', 'A ball can be replaced. The current can sweep you away in a moment.'),
+    ],
+  },
+  comfort: {
+    title: 'Comforting someone', intro: 'No superpower needed: a gentle voice is already first aid!',
+    steps: ['Get down to their level and say your name.', 'Speak softly and explain: “An adult is coming, I’m staying with you.”', 'Listen, without making fun. Crying is normal.', 'Offer your hand. Breathe slowly together.'],
+    never: ['Make fun or film.', 'Say “It’s nothing” when the person is in pain.', 'Force them to talk or move.'],
+    remember: 'Were you scared too? Talk to an adult. Even heroes need it.',
+    quiz: [
+      q('A child is crying after a fall. What do you say?', '“I’m staying with you, an adult is coming”', '“Stop crying!”', '“You’re a baby”', 'A calm and kind person nearby makes things less scary.'),
+      q('Someone is hurt and your friends want to film. What do you do?', 'Tell them to stop and get help', 'Film too', 'Laugh with them', 'An injured person needs respect and help, not a video.'),
+      q('After an accident you have nightmares. What do you do?', 'Talk to an adult I trust', 'Keep it to myself', 'Feel ashamed', 'Being scared afterwards is normal. Talking helps.'),
+    ],
+  },
+  bag: {
+    title: 'The emergency bag', intro: 'Heroes get ready early! With your family, pack a bag that is ready to go.',
+    steps: ['Pack water and food that keeps for a long time.', 'Add a torch, a radio and a whistle to call for help.', 'Add a first aid kit, a blanket and the family’s medicines, packed by an adult.', 'Choose a meeting place together and learn a parent’s phone number by heart.'],
+    never: ['Take things out of the bag to play.', 'Touch the medicines, scissors or matches.', 'Forget to check the dates with an adult.'],
+    remember: 'Water, torch, radio, whistle, first aid kit, blanket: the bag is ready!',
+    quiz: [
+      q('What is the whistle in the bag for?', 'Calling for help from far away', 'Playing referee', 'Waking the cat', 'A whistle carries further than your voice.'),
+      q('What goes in the emergency bag?', 'Water, a torch and a first aid kit', 'A game console and sweets', 'A vase', 'We choose things that help us drink, see and treat wounds.'),
+      q('Why choose a family meeting place?', 'To find each other if we are separated', 'To play hide-and-seek', 'To buy bread', 'After a disaster, phones may stop working.'),
+    ],
+  },
 }
 
 const ar: Record<TopicId, TopicText> = {
@@ -291,6 +475,94 @@ const ar: Record<TopicId, TopicText> = {
       q('صاحبك طاح ويدّو توجع فيه برشا. شنوّة تعمل؟', 'نقلّو ما تحرّكهاش ونعيّط لحد كبير', 'نجبدلو يدّو', 'نقلّو كمّل العب', 'كان العظم تضرّ، الحركة تنجّم تزيد الجرح.'),
       q('واحد طاح وظهرو يوجع فيه. شنوّة تعمل؟', 'نخلّيه في بلاصتو ونطلب المعاونة', 'نوقّفو فيسع', 'نخلّيه يمشي', 'الظهر والرقبة حسّاسين. ما نحرّكوهش من بلاصتو.'),
       q('ضربت راسك أما لاباس عليك. شنوّة تعمل؟', 'نقول لحد كبير على كل حال', 'ما نقول شي', 'نعاودها', 'المشكلة تنجّم تظهر من بعد. لازم حد كبير يردّ بالو عليك.'),
+    ],
+  },
+  bleeding: {
+    title: 'كي الدم يسيل برشا', intro: 'كان الدم يسيل بالقوي وما يوقفش، كل دقيقة تفرق. الحركة اللي لازم تحفظها: اعفس!',
+    steps: ['صيح باش يجي حد كبير وخلّيو واحد يكلّم 190.', 'المجروح يتكّى ويعفس بالقوي على الجرح بقماشة نظيفة.', 'كان ما ينجّمش، حد كبير يعفس في بلاصتو، بقفّازات ولا بساشية نظيفة على يدّو.', 'يكمّلو يعفسو من غير ما يسيّبو حتى يجي الإسعاف. احكي معاه وطمّنو.'],
+    never: ['تسيّب باش تشوف كان مازال يسيل.', 'تنحّي حاجة داخلة في الجرح.', 'تمسّ الدم بيديك عريانين.'],
+    remember: 'الدم يسيل برشا؟ يتكّى، نعفسو بالقوي، ونكلّمو 190.',
+    quiz: [
+      q('كيفاش تعرف اللي الدم اللي يسيل خطير؟', 'الكلينكس يتعبّى بالدم في ثواني', 'فمّا قطرة صغيرة برك', 'الجلدة حمرا شوية', 'كان الدم يعبّي الكلينكس فيسع وما يوقفش، هاذي حالة مستعجلة.'),
+      q('شنوّة يعاون باش الدم يوقف؟', 'نعفسو بالقوي على الجرح من غير ما نسيّبو', 'ننفخو على الجرح', 'ننفضو اليد', 'كي نعفسو من غير ما نسيّبو، الدم ما عادش يخرج.'),
+      q('المجروح داير بيه راسو. كيفاش نحطّوه؟', 'متكّي', 'واقف', 'يمشي', 'كي يتكّى ما يطيحش وبدنو يستحمل أكثر.'),
+    ],
+  },
+  unwell: {
+    title: 'كي حد يدوخ ولا يمرض', intro: 'وجهو أصفر، يعرق، كرشو ولا صدرو يوجع: موش لاباس عليه. دورك إنتي: خلّيه يرتاح ونبّه الكبار.',
+    steps: ['قلّو يوقف اللي يعمل فيه ويتكّى. كان صعيب عليه يتنفّس، يقعد قاعد.', 'عيّط لحد كبير طول.', 'اسألو: «وين يوجعك؟ من وقتاش؟ أول مرة؟»', 'حد كبير يكلّم 190 ويقوللهم اللي قالو. ابقى بحذاه وطمّنو.'],
+    never: ['تعطيه دواء وحدك.', 'تخلّيه وحدو.', 'تقلّو كمّل العب ولا اجري.'],
+    remember: 'فمّو معوّج، يدّو فاشلة، كلامو موش مفهوم ولا صدرو يوجع: نكلّمو 190 طول.',
+    quiz: [
+      q('صاحبك وجهو أصفر ويعرق. شنوّة تعمل؟', 'نخلّيه يتكّى ونعيّط لحد كبير', 'نقلّو اجري شوية', 'نعطيه دواء', 'كي يرتاح ما يطيحش، والكبير يعرف يسأل الطبيب.'),
+      q('واحد صعيب عليه يتنفّس. كيفاش نحطّوه؟', 'قاعد', 'متكّي على كرشو', 'راسو لوطى', 'كي يبدا قاعد، التنفّس أسهل.'),
+      q('جدّي يحكي بالغريب وفمّو معوّج. شنوّة لازم نعملو؟', 'نكلّمو 190 طول', 'نستنّاو لغدوة', 'نخلّيوه يعمل الرياضة', 'العلامات هاذم كي يجيو فجأة حالة مستعجلة برشا: لازم الأطبّاء فيسع.'),
+    ],
+  },
+  asleep: {
+    title: 'واحد ما عادش يجاوب', intro: 'طايح على القاعة كاينّو راقد، أما ما يفيقش؟ البطل يثبّت، يصيح ويكلّم الإسعاف.',
+    steps: ['قبل كل شي شوف كان فمّا خطر بحذاك.', 'احكي معاه بالقوي: «تسمع فيّ؟ حلّ عينيك!» وشدّلو يدّو بالشوية.', 'ما جاوبش؟ صيح «عاونوني!» باش يجي حد كبير.', 'كلّمو 190، حلّو الهوبارلور، واعملو بالضبط اللي يقولولكم عليه.'],
+    never: ['تعطيه ياكل ولا يشرب.', 'تقول راقد وتمشي وتخلّيه.', 'تصبّ عليه الماء ولا تنفضو بالقوي.'],
+    remember: 'نحكي معاه، نشدّلو يدّو، نصيح، ونكلّمو 190.',
+    quiz: [
+      q('جدّتي طايحة على القاعة. كيفاش تعرف كان تسمعك؟', 'نحكي معاها ونشدّلها يدّها', 'نصبّ عليها الماء', 'نمشي من غير ما نقول شي', 'كان تسمعك، تنجّم تحلّ عينيها ولا تزيّر على يدّك.'),
+      q('ما جاوبتكش. شنوّة تعمل؟', 'نصيح باش يعاونوني ونكلّمو 190', 'نخلّيها ترقد', 'نعطيها تشرب', 'اللي ما يجاوبش لازمو الإسعاف فيسع فيسع.'),
+      q('علاش ما نعطيوهاش تشرب؟', 'على خاطرها تنجّم تشرق', 'على خاطرها ما تحبّش الماء', 'على خاطر الكاس صغير', 'اللي ما عادش يجاوب ما ينجّمش يبلع مليح.'),
+    ],
+  },
+  fire: {
+    title: 'النار!', intro: 'النار والدخّان يمشيو فيسع برشا. أهمّ حاجة: اخرج، ومن بعد كلّم.',
+    steps: ['نبّه الناس الكل: صيح «النار!»', 'اخرج فيسع وما تهزّ معاك شي. كان فمّا دخّان، امشي قريب للقاعة.', 'اهبط من الدروج وسكّر البيبان وراك كان تنجّم.', 'كي تولّي البرّا، مع حد كبير، كلّمو الحماية المدنية على 198.'],
+    never: ['تتخبّى تحت الفرش ولا في الخزانة.', 'تاخو الأسنسور.', 'ترجع للداخل، حتى على لعبة.'],
+    remember: 'نخرج، نكلّم 198، وعمري ما نرجع للداخل.',
+    quiz: [
+      q('شعلت النار في الدار. شنوّة تعمل؟', 'نخرج فيسع وننبّه الناس الكل', 'نتخبّى تحت الفرش', 'نلوّج على لعبي', 'كان تتخبّى، البومبية يصعب عليهم يلقاوك.'),
+      q('فمّا دخّان. كيفاش تمشي؟', 'قريب للقاعة', 'واقف ونجري', 'ننقّز', 'الدخّان يطلع لفوق: الهواء أحسن قريب للقاعة.'),
+      q('إنتي البرّا والدبدوب متاعك بقى الداخل. شنوّة تعمل؟', 'نقعد البرّا ونقول للبومبية', 'نرجع نجيبو', 'نبعث خويا الصغير', 'عمرنا ما نرجعو لدار تتحرق. حياتك أغلى.'),
+    ],
+  },
+  quake: {
+    title: 'كي الأرض ترعش', intro: 'الزلزال يرعّش كل شي لثواني. ما نجريوش: نتخبّاو في بلاصة تحمينا.',
+    steps: ['الداخل: ما تخرجش، وادخل تحت طاولة صحيحة.', 'ابعد على الشبابك والموبيليا اللي تنجّم تطيح.', 'البرّا: امشي لبلاصة واسعة، بعيد على الحيوط وخيوط الضو.', 'كي توقف، اخرج بالهداوة مع حد كبير، من الدروج. الأرض تنجّم تعاود ترعش.'],
+    never: ['تجري للبرّا وقت اللي الأرض ترعش.', 'تاخو الأسنسور.', 'تشعّل شمعة ولا وقيد من بعد.'],
+    remember: 'وقتها: تحت الطاولة. من بعد: البرّا، بعيد على الحيوط.',
+    quiz: [
+      q('الأرض ترعش وإنتي في القسم. وين تمشي؟', 'تحت طاولة صحيحة', 'بحذا الشبّاك', 'في الأسنسور', 'الطاولة تحميك من الحاجات اللي تطيح.'),
+      q('الأرض ترعش وإنتي البرّا. شنوّة تعمل؟', 'نبعد على الحيوط وخيوط الضو', 'نلصق في الحيط', 'ندخل فيسع لدار', 'ينجّم يطيح حجر ولا قرميد ولا خيوط الضو.'),
+      q('كي توقف الرعشة، علاش لازم نردّو بالنا؟', 'الأرض تنجّم تعاود ترعش', 'باش يطيح الثلج', 'جا وقت الرقاد', 'بعد الزلزال، ساعات يجيو رعشات أخرى أصغر.'),
+    ],
+  },
+  flood: {
+    title: 'الماء طالع!', intro: 'بعد مطر قوية، الواد ولا الكياس ينجّم يتعبّى فيسع. الماء أقوى منّك!',
+    steps: ['اطلع لبلاصة عالية: للطابق الفوقاني ولا لربوة، مع حد كبير.', 'ابعد على الواد والقناطر والكياسات المعبّية بالماء.', 'حد كبير يقصّ الضو والغاز كان ما فمّاش خطر.', 'اسمعو التعليمات واستنّاو الإسعاف وشيّرو من الفوق.'],
+    never: ['تمشي ولا تلعب ولا تعوم في ماء يجري.', 'تقصّ الواد بالكرهبة ولا على ساقيك.', 'تمسّ ماكينة ضو مبلولة.'],
+    remember: 'الماء طالع؟ أنا زادة نطلع: نمشي لبلاصة عالية ونستنّى الإسعاف.',
+    quiz: [
+      q('الماء داخل للدار. وين تمشي؟', 'للطابق الفوقاني مع حد كبير', 'للكاف', 'للكياس المعبّي بالماء', 'قدّ ما تطلع، قدّ ما تبعد على الماء.'),
+      q('الكياس مغطّي بالماء. شنوّة نعملو؟', 'ما نقصّوهش', 'نقصّوه نجريو', 'نلعبو فيه', 'ما نشوفوش الحفر، والماء ينجّم يهزّ حتى كرهبة.'),
+      q('كورتك طاحت في واد يجري بالقوي. شنوّة تعمل؟', 'نخلّيها ونبعد', 'نمشي نجيبها', 'نطلّ باش نشدّها', 'الكورة تتعوّض. الماء ينجّم يهزّك في لحظة.'),
+    ],
+  },
+  comfort: {
+    title: 'كيفاش نطمّنو حد', intro: 'ما يلزمكش قوّة خارقة: كلمة حنينة هي وحدها إسعاف!',
+    steps: ['اهبط لمستواه وقلّو اسمك.', 'احكي بالشوية وفسّرلو: «حد كبير جاي، وأنا قاعد معاك.»', 'اسمعو وما تضحكش عليه. البكاء حاجة عادية.', 'مدّلو يدّك. اتنفّسو مع بعضكم بالشوية.'],
+    never: ['تضحك عليه ولا تصوّر.', 'تقلّو «ما فيك شي» وهو موجوع.', 'تفرض عليه يحكي ولا يتحرّك.'],
+    remember: 'إنتي زادة خفت؟ احكي مع حد كبير. حتى الأبطال يحتاجو هاذا.',
+    quiz: [
+      q('طفل يبكي بعد ما طاح. شنوّة تقلّو؟', '«أنا قاعد معاك، حد كبير جاي»', '«يزّي من البكاء!»', '«إنتي بيبي»', 'كي يبدا معاه واحد هادي وحنين، الخوف ينقص.'),
+      q('واحد توجّع وصحابك يحبّو يصوّروه. شنوّة تعمل؟', 'نقوللهم يوقفو ويجيبو شكون يعاون', 'نصوّر أنا زادة', 'نضحك معاهم', 'المجروح يلزمو الاحترام والمعاونة، موش فيديو.'),
+      q('بعد حادث، ولّيت تحلم أحلام تخوّف. شنوّة تعمل؟', 'نحكي مع حد كبير نثق فيه', 'نخبّيها في قلبي', 'نحشم', 'عادي تخاف من بعد. كي تحكي ترتاح.'),
+    ],
+  },
+  bag: {
+    title: 'ساك الطوارئ', intro: 'البطل يحضّر روحو قبل! مع عايلتك، حضّرو ساك تهزّوه وقت اللي يلزم.',
+    steps: ['حطّو الماء وماكلة تقعد برشا وقت.', 'زيدو لمبة، راديو وصفّارة باش تعيّطو للإسعاف.', 'زيدو صندوق إسعافات، غطاء ودواء العايلة، يرتّبهم حد كبير.', 'اختارو مع بعضكم بلاصة تتقابلو فيها، واحفظ نومرو ماما ولا بابا.'],
+    never: ['تاخو حاجات من الساك باش تلعب.', 'تمسّ الدواء ولا المقصّ ولا الوقيد.', 'تنسى تثبّت في التواريخ مع حد كبير.'],
+    remember: 'ماء، لمبة، راديو، صفّارة، صندوق إسعافات، غطاء: الساك حاضر!',
+    quiz: [
+      q('علاش نحطّو صفّارة في الساك؟', 'باش نعيّطو للإسعاف من بعيد', 'باش نلعبو حَكَم', 'باش نفيّقو القطّوس', 'صوت الصفّارة يوصل أبعد من صوتك.'),
+      q('شنوّة نحطّو في ساك الطوارئ؟', 'ماء ولمبة وصندوق إسعافات', 'كونسول وحلوى', 'فاز متاع نوّار', 'نختارو اللي يعاونّا نشربو ونشوفو ونداويو.'),
+      q('علاش العايلة تختار بلاصة تتقابل فيها؟', 'باش نتلقاو كان تفرّقنا', 'باش نلعبو الغمّيضة', 'باش نشريو الخبز', 'بعد كارثة، التليفون ينجّم ما يخدمش.'),
     ],
   },
 }

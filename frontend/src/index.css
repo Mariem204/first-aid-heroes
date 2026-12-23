@@ -22,16 +22,37 @@
 .parallax-layer { transform: translate3d(0, var(--parallax-y, 0), 0); will-change: transform; }
 @media (prefers-reduced-motion: reduce), (max-width: 639px) { .parallax-layer { transform: none !important; will-change: auto; } }
 
+/* Accueil : les icônes tournent sur une ellipse autour de l'héroïne. */
+@property --orbit { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@keyframes hero-orbit { to { --orbit: 360deg; } }
+@keyframes hero-float { 50% { translate: 0 -10px; } }
+
 @media print {
   body * { visibility: hidden; }
   .print-coloring-sheet, .print-coloring-sheet * { visibility: visible; }
-  .print-coloring-sheet { display: block !important; position: fixed; inset: 0; width: 210mm; min-height: 297mm; padding: 12mm; background: white; color: black; }
-  .print-coloring-sheet h1 { margin: 0 0 7mm; text-align: center; font: 700 18pt Arial, sans-serif; }
-  .print-coloring-sheet svg { display: block; width: 100%; height: auto; }
+  .print-coloring-sheet { display: block !important; position: fixed; inset: 0; width: 210mm; height: 297mm; padding: 6mm; background: white; }
+  .print-coloring-sheet svg { display: block; width: 100%; height: 100%; }
   @page { size: A4 portrait; margin: 0; }
 }
 
 @layer components {
+  .hero-orbit { --rx: min(39vw, 430px); --ry: 92px; position: relative; isolation: isolate; display: grid; place-items: center; height: 500px; margin: 24px auto 0; animation: hero-orbit 26s linear infinite; }
+  .hero-orbit-hero { z-index: 10; animation: hero-float 4s ease-in-out infinite; }
+  .hero-orbit-ring { position: absolute; top: calc(50% + 30px); left: 50%; width: calc(var(--rx) * 2); height: calc(var(--ry) * 2); translate: -50% -50%; border: 4px dashed #8fd3f3; border-radius: 50%; }
+  .hero-orbit-item {
+    --angle: calc(var(--orbit) + var(--start));
+    position: absolute; top: calc(50% + 30px); left: 50%;
+    z-index: calc(10 + 9 * sin(var(--angle)));
+    translate: calc(-50% + var(--rx) * cos(var(--angle))) calc(-50% + var(--ry) * sin(var(--angle)));
+    scale: calc(.82 + .26 * sin(var(--angle)));
+    font-size: clamp(4.6rem, 9vw, 6.6rem);
+    filter: drop-shadow(0 12px 8px rgba(7, 42, 91, .2));
+  }
+  @media (max-width: 639px) { .hero-orbit { --ry: 100px; height: 430px; margin-top: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-orbit, .hero-orbit-hero { animation: none; } }
+
+  .quiz-paper { background: #fff1d6 radial-gradient(#fbd99b 2.5px, transparent 3px) 0 0 / 30px 30px; }
+
   /* Mission map: the existing routes and card interactions remain unchanged. */
   .missions-page-shell {
     min-height: calc(100vh - 76px);

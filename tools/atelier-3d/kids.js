@@ -52,6 +52,7 @@ export function kid(o){
   const A=o.pose||'wave',sl=o.sleeve||top
   const R0=[-.33,1.33,0],L0=[.33,1.33,0]
   const J={wave:[[-.72,1.14,.12],[-1.0,1.58,.26]],thumb:[[-.62,1.0,.16],[-.66,1.22,.56]],salute:[[-.8,1.3,.16],[-.93,1.9,.34]],salute2:[[-.7,1.12,.14],[-.98,1.42,.36]],hip:[[-.76,1.05,-.02],[-.46,.82,.24]]}
+  Object.assign(J,{phone:[[-.88,1.2,.2],[-.93,1.93,.42]],nose:[[-.82,1.25,.55],[-.2,2.0,1.02]],nose2:[[-.8,1.3,.6],[-.1,2.14,1.0]],reach:[[-.8,1.05,.35],[-1.2,1.0,.72]],stop:[[-.68,1.12,.35],[-.8,1.5,.95]],hold:[[-.66,.98,.2],[-.34,1.0,.78]],press:[[-.66,1.0,.3],[.12,1.08,.72]],down:[[-.6,.95,.02],[-.62,.6,.12]]});
   const [rE,rH]=J[A],[lE,lH]=(o.poseL?J[o.poseL]:J.hip).map(v=>[-v[0],v[1],v[2]])
   const AB=[-1.4,.5,-.5,1.4,2.3,1]
   const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
@@ -60,7 +61,7 @@ export function kid(o){
     if(open){const G=[cap(lerp(E,h,.5),h,.085,.09),ell(h[0],h[1],h[2],.135,.14,.09)];for(const a of [-.62,-.22,.18,.56])G.push(cap([h[0]+Math.sin(a)*.09,h[1]+.05,h[2]],[h[0]+Math.sin(a)*.31,h[1]+Math.cos(a)*(a<-.5?.27:.31),h[2]+.02],.05,.044));G.push(cap([h[0]+s*.05,h[1]-.02,h[2]],[h[0]+s*.24,h[1]+.07,h[2]+.05],.055,.045));return U(.025,...G)}
     else if(A==='thumb'&&s>0){f.push(ell(h[0],h[1],h[2]+.02,.145,.13,.14),cap([h[0],h[1]+.05,h[2]],[h[0]+.0,h[1]+.27,h[2]-.02],.06,.055))}
     else f.push(cap(h,[h[0]+s*.1,h[1]+.12,h[2]+.03],.06,.05));return U(.045,...f)}
-  m.add(U(.02,hand(rE,rH,1,A==='wave'),hand(lE,lH,-1,false)),o.glove||skin,o.glove?'soft':'skin',AB,.018)
+  m.add(U(.02,hand(rE,rH,1,A==='wave'||A==='stop'),hand(lE,lH,-1,false)),o.glove||skin,o.glove?'soft':'skin',AB,.018)
   // jambes
   const LB=[-.75,-.05,-.55,.75,1.0,.75]
   m.add(U(.07,mir(cap([.2,.72,0],[.215,.28,.02],.2,.175)),ell(0,.74,.02,.41,.2,.36)),pants,'cloth',LB,.022)

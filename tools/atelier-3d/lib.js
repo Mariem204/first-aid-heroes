@@ -40,6 +40,7 @@ export function mesh(f,B,h){
 }
 export const PRESET={skin:{roughness:.5,sheen:.35,sheenRoughness:.5,sheenColor:'#ff9a7a',clearcoat:.08},cloth:{roughness:.78,sheen:.5,sheenRoughness:.6},gloss:{roughness:.25,clearcoat:.9,clearcoatRoughness:.12},hair:{roughness:.42,sheen:.4,clearcoat:.15,clearcoatRoughness:.4},metal:{roughness:.25,metalness:.9},eye:{roughness:.08,clearcoat:1,clearcoatRoughness:.03},soft:{roughness:.55,clearcoat:.25,clearcoatRoughness:.4},glass:{roughness:.05,clearcoat:1,transparent:true,opacity:.35}}
 // Un modèle = liste de pièces [sdf, couleur | (p)=>couleur, matière, boîte, finesse]
+export const MODE={lines:false}
 export class Model{
   constructor(){this.parts=[];this.extra=[]}
   add(f,color,mat='soft',B=[-1.6,-.1,-1.4,1.6,3.6,1.6],h=.024,o={}){this.parts.push({f,color,mat,B,h,o});return this}
@@ -47,7 +48,7 @@ export class Model{
     const all=p=>{let d=9;for(const q of occ){const b=q.B;if(p[0]<b[0]-.3||p[1]<b[1]-.3||p[2]<b[2]-.3||p[0]>b[3]+.3||p[1]>b[4]+.3||p[2]>b[5]+.3)continue;const v=q.f(p);if(v<d)d=v}return d}
     for(const {f,color,mat,B,h,o} of this.parts){const geo=mesh(f,B,h),P=geo.attributes.position.array,N=geo.attributes.normal.array,C=new Float32Array(P.length),c=new THREE.Color()
       const fixed=typeof color==='string'?new THREE.Color(color):null
-      for(let i=0;i<P.length;i+=3){let ao=1;if(mat!=='glass'&&mat!=='eye'){let s=0,w=1;for(const d of [.04,.1,.2,.34]){const v=all([P[i]+N[i]*d,P[i+1]+N[i+1]*d,P[i+2]+N[i+2]*d]);s+=max(0,d-v)*w;w*=.62}ao=clamp(1-s*2.1,.28,1)}
+      if(!MODE.lines)for(let i=0;i<P.length;i+=3){let ao=1;if(mat!=='glass'&&mat!=='eye'){let s=0,w=1;for(const d of [.04,.1,.2,.34]){const v=all([P[i]+N[i]*d,P[i+1]+N[i+1]*d,P[i+2]+N[i+2]*d]);s+=max(0,d-v)*w;w*=.62}ao=clamp(1-s*2.1,.28,1)}
         if(fixed)c.copy(fixed);else{const q=color([P[i],P[i+1],P[i+2]]);Array.isArray(q)?c.set(q[0]).lerp(new THREE.Color(q[1]),clamp(q[2])):c.set(q)}
         C[i]=c.r*ao;C[i+1]=c.g*(ao*.94+.06*ao*ao);C[i+2]=c.b*(ao*.9+.1*ao*ao)}
       geo.setAttribute('color',new THREE.BufferAttribute(C,3))
