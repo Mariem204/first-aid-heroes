@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import { MainLayout } from '../layouts/MainLayout'
 import { AboutPage } from '../pages/AboutPage'
 import { AdminPage } from '../pages/AdminPage'
+import { AdultAccountPage } from '../pages/AdultAccountPage'
 import { AdultHomePage } from '../pages/AdultHomePage'
 import { AdultLessonsPage } from '../pages/AdultLessonsPage'
 import { AdultQuizListPage } from '../pages/AdultQuizListPage'
@@ -48,6 +49,7 @@ export function AppRoutes() {
     <Route path="/adults/lessons/:id" element={<AdultLessonPage />} />
     <Route path="/adults/quiz" element={<AdultQuizListPage />} />
     <Route path="/adults/quiz/:id" element={<AdultQuizPage />} />
+    <Route path="/adults/account" element={<AdultAccountPage />} />
     <Route path="/live" element={<LiveJoinPage />} />
     <Route path="/live/create" element={<LiveCreatePage />} />
     <Route path="/live/:code" element={<LiveGamePage />} />

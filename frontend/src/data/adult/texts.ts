@@ -19,6 +19,7 @@ const fr = {
     together: 'Apprendre ensemble', finalTitle: 'Prêt à commencer ?', progress: 'Leçons réussies',
   },
   lock: { title: 'Leçon fermée', text: 'Réussis au moins deux questions du quiz de cette leçon pour ouvrir la suivante :', after: 'Termine d’abord la leçon', opened: 'Bravo, une nouvelle leçon est ouverte !', retry: 'Il faut au moins deux bonnes réponses pour ouvrir la leçon suivante.' },
+  account: { passed: 'Leçons réussies', perfect: 'Quiz sans faute', answers: 'Bonnes réponses', progress: 'Mon avancement', next: 'Continuer', done: 'Bravo, tu as réussi toutes les leçons !', scores: 'Mes scores', todo: 'À faire', activity: 'Mes activités', premium: { none: 'Option Premium', requested: 'Ta demande Premium est envoyée.', active: 'Premium est actif sur ton compte.' } },
   quizzes: { title: 'Quiz des grands', text: 'Prêt à tester tes réflexes ?', mixTitle: 'Le grand mélange', mixText: 'Dix questions au hasard, sur toutes les leçons.', play: 'Jouer', back: 'Tous les quiz' },
   kidCases: {
     title: 'Histoires vécues', text: 'Quelqu’un s’est fait mal et tu as aidé ? Raconte ton histoire aux autres héros !', open: 'Lire les histoires', urgent: 'Quelqu’un a besoin d’aide maintenant ? Appelle vite un adulte, ou le 190.', tell: 'Raconte ton histoire', reaction: 'Qu’est-ce que tu as fait ?', privacy: 'Demande à un parent de lire avec toi. N’écris pas de nom ni d’adresse : ton histoire sera publiée sans ton nom.',
@@ -68,6 +69,7 @@ const en: AdultTexts = {
     together: 'Learn together', finalTitle: 'Ready to start?', progress: 'Lessons passed',
   },
   lock: { title: 'Lesson locked', text: 'Get at least two questions right in this lesson’s quiz to open the next one:', after: 'First complete lesson', opened: 'Well done, a new lesson is open!', retry: 'You need at least two right answers to open the next lesson.' },
+  account: { passed: 'Lessons passed', perfect: 'Perfect quizzes', answers: 'Right answers', progress: 'My progress', next: 'Continue', done: 'Well done, you have passed every lesson!', scores: 'My scores', todo: 'To do', activity: 'My activities', premium: { none: 'Premium feature', requested: 'Your Premium request has been sent.', active: 'Premium is active on your account.' } },
   quizzes: { title: 'Grown-ups’ quiz', text: 'Ready to test your reflexes?', mixTitle: 'The big mix', mixText: 'Ten random questions from all the lessons.', play: 'Play', back: 'All quizzes' },
   kidCases: {
     title: 'Real stories', text: 'Did someone get hurt and you helped? Tell your story to the other heroes!', open: 'Read the stories', urgent: 'Does someone need help right now? Call a grown-up quickly, or 190.', tell: 'Tell your story', reaction: 'What did you do?', privacy: 'Ask a parent to read it with you. Do not write names or addresses: your story will be published without your name.',
@@ -115,6 +117,7 @@ const ar: AdultTexts = {
     together: 'نتعلّمو مع بعضنا', finalTitle: 'حاضر باش تبدا؟', progress: 'دروس ناجحة',
   },
   lock: { title: 'الدرس مسكّر', text: 'جاوب صحيح على زوز أسئلة على الأقل في كويز الدرس هاذا، باش يتحلّ اللي بعدو:', after: 'كمّل قبل الدرس', opened: 'برافو، اتحلّ درس جديد!', retry: 'يلزم زوز أجوبة صحاح على الأقل باش يتحلّ الدرس الجاي.' },
+  account: { passed: 'دروس ناجحة', perfect: 'كويزات من غير غلطة', answers: 'أجوبة صحيحة', progress: 'وين وصلت', next: 'كمّل', done: 'برافو، نجحت في الدروس الكل!', scores: 'النتائج متاعي', todo: 'مازال', activity: 'النشاطات متاعي', premium: { none: 'ميزة Premium', requested: 'طلب Premium متاعك تبعث.', active: 'Premium مفعّلة في حسابك.' } },
   quizzes: { title: 'كويز الكبار', text: 'حاضر باش تجرّب روحك؟', mixTitle: 'الخلطة الكبيرة', mixText: 'عشرة أسئلة بالزهر، من الدروس الكل.', play: 'العب', back: 'الكويزات الكل' },
   kidCases: {
     title: 'حكايات صارت', text: 'فمّا شكون توجع وإنتي عاونتو؟ احكي حكايتك للأبطال الأخرين!', open: 'اقرا الحكايات', urgent: 'فمّا شكون محتاج معاونة توّا؟ عيّط فيسع لحد كبير، ولا كلّم 190.', tell: 'احكي حكايتك', reaction: 'شنوّة عملت؟', privacy: 'قول لبابا ولا ماما يقراو معاك. ما تكتبش أسامي ولا عناوين: حكايتك تتنشر من غير اسمك.',

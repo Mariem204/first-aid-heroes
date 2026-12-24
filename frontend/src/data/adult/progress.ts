@@ -1,4 +1,4 @@
-import { adultLessons, type AdultLessonId } from './lessons'
+import { adultLessons, adultLessonTexts, type AdultLessonId } from './lessons'
 
 type Scores = Partial<Record<AdultLessonId, number>>
 
@@ -43,6 +43,17 @@ export function isAdultLessonOpen(scores: Scores, position: number) {
 }
 
 export const countPassedLessons = (scores: Scores) => adultLessons.filter((_, position) => isPassed(scores, position)).length
+
+/** Les chiffres de la page « Mon compte ». */
+export function getAdultResults(scores: Scores) {
+  const total = (id: AdultLessonId) => adultLessonTexts.fr[id].quiz.length
+  return {
+    passed: countPassedLessons(scores),
+    perfect: adultLessons.filter(({ id }) => scores[id] === total(id)).length,
+    answers: adultLessons.reduce((sum, { id }) => sum + (scores[id] ?? 0), 0),
+    questions: adultLessons.reduce((sum, { id }) => sum + total(id), 0),
+  }
+}
 
 /** La leçon à faire maintenant. */
 export function getCurrentAdultLesson(scores: Scores) {
