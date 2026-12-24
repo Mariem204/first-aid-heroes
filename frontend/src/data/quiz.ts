@@ -5,7 +5,7 @@ export type RoundQuestion = { topicId: TopicId; index: number; order: number[] }
 export const dailyQuizId = 'defi-du-jour'
 const dailyQuestionCount = 5
 
-function shuffle<T>(items: readonly T[]): T[] {
+export function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items]
   for (let i = result.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1))

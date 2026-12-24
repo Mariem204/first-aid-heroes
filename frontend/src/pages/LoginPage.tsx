@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { HeroAvatar } from '../components/HeroAvatar'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -8,17 +8,19 @@ import { demoAccount, logIn } from '../data/account'
 export function LoginPage() {
   const { text, page } = useLanguage()
   const navigate = useNavigate()
+  const from: unknown = useLocation().state?.from
   const [email, setEmail] = useState(demoAccount.email)
   const [password, setPassword] = useState(demoAccount.password)
   const [message, setMessage] = useState('')
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!(await logIn(email, password))) {
-      setMessage(page.login.wrong)
+    const result = await logIn(email, password)
+    if (result !== 'ok') {
+      setMessage(result === 'wrong' ? page.login.wrong : page.login.tooMany)
       return
     }
-    navigate('/missions')
+    navigate(typeof from === 'string' ? from : '/missions')
   }
 
   return <main className="min-h-[calc(100vh-72px)] bg-[linear-gradient(135deg,#edf8ff_0%,#f7fbff_56%,#dff3ff_100%)] px-4 py-12 sm:px-6 sm:py-16">
@@ -54,7 +56,7 @@ export function LoginPage() {
           <button type="submit" className="w-full rounded-2xl bg-hero-red px-6 py-4 text-base font-black text-white shadow-[0_7px_0_#b51b21] transition hover:-translate-y-0.5 hover:bg-red-700 active:translate-y-1 active:shadow-[0_3px_0_#b51b21]">{text.login.submit}</button>
           {message && <p role="status" className="rounded-xl bg-[#fff2bd] px-4 py-3 text-center text-sm font-black text-[#5c4300]">{message}</p>}
         </form>
-        <p className="mt-8 text-center text-sm font-bold text-slate-600">{text.login.noAccount} <Link to="/register" className="font-black text-hero-red hover:underline">{text.login.create}</Link></p>
+        <p className="mt-8 text-center text-sm font-bold text-slate-600">{text.login.noAccount} <Link to="/register" state={{ from }} className="font-black text-hero-red hover:underline">{text.login.create}</Link></p>
       </section>
     </div>
   </main>

@@ -1,0 +1,28 @@
+import type { AdultLessonId } from './lessons'
+
+type Scores = Partial<Record<AdultLessonId, number>>
+
+// Comme pour les missions des enfants, l'avancement d'un invité n'est pas gardé.
+let guestScores: Scores = {}
+const scoresKey = () => {
+  const account = localStorage.getItem('first-aid-account')
+  return account && `first-aid-adult-scores:${account}`
+}
+
+export function getAdultScores(): Scores {
+  const key = scoresKey()
+  if (!key) return guestScores
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? '{}') as Scores
+  } catch {
+    return {}
+  }
+}
+
+export function saveAdultScore(id: AdultLessonId, score: number) {
+  const scores = getAdultScores()
+  const next = { ...scores, [id]: Math.max(scores[id] ?? 0, score) }
+  const key = scoresKey()
+  if (key) localStorage.setItem(key, JSON.stringify(next))
+  else guestScores = next
+}

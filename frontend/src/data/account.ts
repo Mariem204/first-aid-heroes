@@ -1,6 +1,8 @@
+import { ApiError, registerMember, signIn, signOut } from './api'
 import { emptyHeroProfile, loadProfile, mergeProgress, notifyProfileChange, storeProfile, takeGuestProfile, type HeroProfile } from './user'
 
-// Comptes gardés dans ce navigateur, en attendant un vrai serveur.
+// Les comptes par email sont aussi sur le serveur (quiz en direct, cas vécus, Premium).
+// Sans serveur, le compte gardé dans ce navigateur suffit pour jouer aux missions.
 // Le mot de passe n'est jamais écrit en clair : on garde seulement une empreinte.
 
 export const demoAccount = { email: 'test@gmail.com', password: 'test' }
@@ -34,12 +36,22 @@ function openAccount(id: string, details: Partial<HeroProfile> = {}) {
   notifyProfileChange()
 }
 
-export const openChildAccount = () => openAccount(childAccount)
+export function openChildAccount() {
+  signOut()
+  openAccount(childAccount)
+}
 
-export async function createParentAccount(email: string, password: string, childName: string): Promise<boolean> {
+export async function createParentAccount(email: string, password: string, childName: string, parentName: string): Promise<boolean> {
   const id = normalize(email)
   const accounts = readAccounts()
   if (id === demoAccount.email || Object.hasOwn(accounts, id)) return false
+  try {
+    await registerMember(id, password, parentName)
+  } catch (error) {
+    if (error instanceof ApiError && error.code === 'email_taken') return false
+    signOut()
+    // Serveur éteint : le compte reste dans ce navigateur, et passera au serveur à la prochaine connexion.
+  }
   const salt = crypto.randomUUID()
   const hash = await hashPassword(password, salt)
   localStorage.setItem(accountsKey, JSON.stringify({ ...accounts, [id]: { salt, hash } }))
@@ -49,20 +61,32 @@ export async function createParentAccount(email: string, password: string, child
   return true
 }
 
-export async function logIn(email: string, password: string): Promise<boolean> {
-  const id = normalize(email)
+async function checkLocalAccount(id: string, password: string) {
   if (id === demoAccount.email) {
-    if (password !== demoAccount.password) return false
-  } else {
-    const accounts = readAccounts()
-    if (!Object.hasOwn(accounts, id)) return false
-    if ((await hashPassword(password, accounts[id].salt)) !== accounts[id].hash) return false
+    return password === demoAccount.password
+  }
+  const accounts = readAccounts()
+  return Object.hasOwn(accounts, id) && (await hashPassword(password, accounts[id].salt)) === accounts[id].hash
+}
+
+export async function logIn(email: string, password: string): Promise<'ok' | 'wrong' | 'too_many'> {
+  const id = normalize(email)
+  try {
+    await signIn(id, password)
+  } catch (error) {
+    if (error instanceof ApiError && error.code === 'too_many') return 'too_many'
+    if (!(await checkLocalAccount(id, password))) return 'wrong'
+    signOut()
+    // Compte créé avant le serveur : on l'y ajoute.
+    const name = loadProfile(id)?.displayName || id.split('@')[0]
+    if (id !== demoAccount.email) await registerMember(id, password, name).catch(() => undefined)
   }
   openAccount(id)
-  return true
+  return 'ok'
 }
 
 export function logOut() {
   localStorage.removeItem('first-aid-account')
+  signOut()
   notifyProfileChange()
 }

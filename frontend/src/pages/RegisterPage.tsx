@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import { createParentAccount, openChildAccount } from '../data/account'
@@ -10,6 +10,7 @@ type AccountType = typeof accountTypes[number]
 export function RegisterPage() {
   const { text, page } = useLanguage()
   const navigate = useNavigate()
+  const from: unknown = useLocation().state?.from
   const [step, setStep] = useState(1)
   const [accountType, setAccountType] = useState<AccountType | null>(null)
   const [parentDetails, setParentDetails] = useState({ firstName: '', lastName: '', email: '', phone: '', password: '', confirmation: '', childName: '', childAge: '' })
@@ -46,11 +47,11 @@ export function RegisterPage() {
       setError(text.register.passwordError)
       return
     }
-    if (!(await createParentAccount(parentDetails.email, parentDetails.password, parentDetails.childName))) {
+    if (!(await createParentAccount(parentDetails.email, parentDetails.password, parentDetails.childName, `${parentDetails.firstName} ${parentDetails.lastName}`.trim()))) {
       setError(page.account.emailTaken)
       return
     }
-    navigate('/missions')
+    navigate(typeof from === 'string' ? from : '/missions')
   }
 
   return <main className="min-h-[calc(100vh-72px)] bg-[linear-gradient(135deg,#edf8ff_0%,#f8fbff_58%,#dff3ff_100%)] px-4 py-10 sm:px-6 sm:py-16">

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { adultTexts } from '../data/adult/texts'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import { dailyQuizId } from '../data/quiz'
@@ -24,6 +25,8 @@ export function QuizPage() {
         <span className="flex-1"><span className="block text-sm font-black text-[#8a4b00]">{t.daily.eyebrow}</span><span className="mt-1 block text-3xl font-black text-navy-950 sm:text-5xl">{t.daily.title}</span><span className="mt-2 block text-lg font-bold text-[#5c3a00]">{t.daily.description}</span></span>
         <span className="shrink-0 rounded-2xl bg-hero-red px-7 py-4 text-xl font-black text-white shadow-[0_6px_0_#b51b21]"><span dir="ltr">+500</span> {page.common.xp}</span>
       </Link>
+
+      <Link to="/live" className="mt-7 flex items-center justify-center gap-4 rounded-[28px] bg-white p-4 text-lg font-black text-navy-950 shadow-[0_8px_0_#9264d8] transition hover:-translate-y-1 sm:text-xl"><Icon3D name="rocket" className="shrink-0 text-6xl" />{adultTexts[language].live.kidsLink} {arrow}</Link>
 
       <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
         {topics.map((topic, index) => {

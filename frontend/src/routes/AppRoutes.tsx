@@ -1,6 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { MainLayout } from '../layouts/MainLayout'
 import { AboutPage } from '../pages/AboutPage'
+import { AdminPage } from '../pages/AdminPage'
+import { AdultHomePage } from '../pages/AdultHomePage'
+import { AdultLessonPage } from '../pages/AdultLessonPage'
+import { AdultQuizPage } from '../pages/AdultQuizPage'
+import { CasesPage } from '../pages/CasesPage'
+import { LiveCreatePage } from '../pages/LiveCreatePage'
+import { LiveGamePage } from '../pages/LiveGamePage'
+import { LiveJoinPage } from '../pages/LiveJoinPage'
 import { HomePage } from '../pages/HomePage'
 import { MissionsPage } from '../pages/MissionsPage'
 import { MissionDetailPage } from '../pages/MissionDetailPage'
@@ -33,6 +41,14 @@ export function AppRoutes() {
     <Route path="/create-hero" element={<CreateHeroPage />} />
     <Route path="/profile" element={<ProfilePage />} />
     <Route path="/coloring-books" element={<ColoringPage />} />
+    <Route path="/adults" element={<AdultHomePage />} />
+    <Route path="/adults/:id" element={<AdultLessonPage />} />
+    <Route path="/adults/:id/quiz" element={<AdultQuizPage />} />
+    <Route path="/live" element={<LiveJoinPage />} />
+    <Route path="/live/create" element={<LiveCreatePage />} />
+    <Route path="/live/:code" element={<LiveGamePage />} />
+    <Route path="/cases" element={<CasesPage />} />
+    <Route path="/admin" element={<AdminPage />} />
     <Route path="/dashboard" element={<PlaceholderPage name="dashboard" />} />
     <Route path="/about" element={<AboutPage />} />
     <Route path="*" element={<PlaceholderPage name="notFound" />} />
