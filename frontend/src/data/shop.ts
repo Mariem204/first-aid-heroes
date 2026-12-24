@@ -1,4 +1,5 @@
 import { heroAvatars, type HeroAvatarId } from './avatars'
+import { coloringSheets } from './coloring'
 import type { Language } from './i18n'
 
 export type AccessorySlot = 'head' | 'eyes' | 'bag' | 'pet'
@@ -32,7 +33,7 @@ export const wornUrl = (id: string) => files[`../assets/3d/accessories/worn-${id
 export const itemUrl = (id: string) => files[`../assets/3d/accessories/item-${id}.webp`]
 
 export function getPrice(id: string) {
-  return [...heroAvatars, ...accessories].find((item) => item.id === id)?.price ?? 0
+  return [...heroAvatars, ...accessories, ...coloringSheets].find((item) => item.id === id)?.price ?? 0
 }
 
 export const isAvatarId = (id: string): id is HeroAvatarId => heroAvatars.some((avatar) => avatar.id === id)

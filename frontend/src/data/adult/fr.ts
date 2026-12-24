@@ -3,24 +3,6 @@ import type { AdultLessonId, AdultLessonText } from './lessons'
 const q = (question: string, right: string, wrong1: string, wrong2: string, why: string): AdultLessonText['quiz'][number] => ({ question, answers: [right, wrong1, wrong2], why })
 
 export const fr: Record<AdultLessonId, AdultLessonText> = {
-  movement: {
-    title: 'Le Mouvement et le volontaire',
-    intro: 'D’où viennent les premiers secours organisés, et à quoi s’engage un volontaire.',
-    blocks: [
-      { title: 'Une idée née en 1859', steps: ['À Solferino, Henry Dunant voit des milliers de blessés sans soins et organise l’aide avec les habitants.', 'En 1863, il crée avec quatre amis le comité qui devient le CICR.', 'En 1901, il reçoit le premier prix Nobel de la paix.'] },
-      { title: 'Les sept principes', steps: ['Humanité : soulager la souffrance et respecter la personne.', 'Impartialité : aider d’abord les cas les plus urgents, sans distinction.', 'Neutralité : ne pas prendre parti.', 'Indépendance, volontariat, unité et universalité.'] },
-      { title: 'Le Croissant-Rouge Tunisien', steps: ['Il est créé le 7 octobre 1956 et aide les pouvoirs publics.', 'Il est présent dans chaque gouvernorat.', 'Il agit dans le secours, la santé, l’action sociale et la formation.'] },
-      { title: 'L’engagement du volontaire', steps: ['Se former avant d’agir et travailler en équipe.', 'Respecter la personne et garder le secret.', 'Finir la mission acceptée, ou prévenir pour être remplacé.'] },
-    ],
-    never: ['Utiliser l’emblème de la croix ou du croissant rouge sans y être autorisé.', 'Se servir du volontariat pour un intérêt personnel, politique ou commercial.'],
-    remember: 'On aide la personne qui souffre, quelle qu’elle soit.',
-    quiz: [
-      q('Quel évènement a poussé Henry Dunant à agir ?', 'La bataille de Solferino', 'Un tremblement de terre', 'Une épidémie', 'En 1859, il a vu à Solferino des milliers de blessés laissés sans soins.'),
-      q('Que veut dire « impartialité » ?', 'Aider selon l’urgence, sans distinction', 'Aider d’abord ses proches', 'Aider seulement les adultes', 'Seule compte la souffrance de la personne, pas son origine ni ses idées.'),
-      q('Quand le Croissant-Rouge Tunisien a-t-il été créé ?', 'En 1956', 'En 1901', 'En 1987', 'Il a été créé le 7 octobre 1956.'),
-      q('Un volontaire ne peut pas faire une mission acceptée. Que fait-il ?', 'Il prévient tout de suite pour être remplacé', 'Il ne dit rien', 'Il attend la mission suivante', 'La mission acceptée est un engagement : on prévient son responsable.'),
-    ],
-  },
   risks: {
     title: 'Réduire les risques',
     intro: 'Dans une catastrophe, les secours peuvent être débordés. Une famille préparée se protège mieux.',

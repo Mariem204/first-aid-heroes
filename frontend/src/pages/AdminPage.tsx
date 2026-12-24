@@ -16,6 +16,7 @@ function CaseEditor({ item, run }: { item: VisitorCase; run: Run }) {
   const [isSaved, setIsSaved] = useState(false)
   const save = async (status: VisitorCase['status']) => setIsSaved(await run(() => api('PATCH', `/admin/cases/${item.id}`, { status, reply })))
   return <CaseCard item={item} showStatus showReply={false}>
+    <p className="mt-4 w-fit rounded-full bg-navy-950 px-3 py-1 text-sm font-black text-white">{t[item.audience]}</p>
     <label className="mt-5 block font-black text-navy-950">{t.reply}<textarea rows={4} maxLength={3000} value={reply} onChange={(event) => { setReply(event.target.value); setIsSaved(false) }} className={field} /></label>
     <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" onClick={() => void save('published')} className={mainButton}>{t.publish}</button><button type="button" onClick={() => void save('hidden')} className={lightButton}>{t.hide}</button><button type="button" onClick={() => { if (window.confirm(t.deleteAsk)) void run(() => api('DELETE', `/admin/cases/${item.id}`)) }} className="font-black text-red-700 underline underline-offset-4">{t.delete}</button>{isSaved && <span role="status" className="font-black text-green-800">{t.saved}</span>}</div>
   </CaseCard>

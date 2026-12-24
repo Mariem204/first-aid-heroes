@@ -102,4 +102,12 @@ test('cas vécus : visibles seulement après l’accord de l’admin', async () 
   await call('PATCH', `/api/admin/cases/${item.id}`, { token: admin, body: { status: 'published', reply: 'Bravo' } })
   const [shown] = (await call('GET', '/api/cases')).data
   assert.deepEqual([shown.reply, shown.author], ['Bravo', null])
+
+  // Les histoires des petits restent à part, et toujours sans nom.
+  await call('POST', '/api/cases', { token, body: { ...body, audience: 'kids', anonymous: false } })
+  const kidsCase = (await call('GET', '/api/admin', { token: admin })).data.cases.find(({ audience }) => audience === 'kids')
+  await call('PATCH', `/api/admin/cases/${kidsCase.id}`, { token: admin, body: { status: 'published', reply: '' } })
+  assert.equal((await call('GET', '/api/cases')).data.length, 1)
+  const kidsCases = (await call('GET', '/api/cases?audience=kids')).data
+  assert.deepEqual(kidsCases.map(({ id, author }) => [id, author]), [[kidsCase.id, null]])
 })

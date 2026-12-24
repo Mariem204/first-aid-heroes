@@ -1,4 +1,4 @@
-import type { AdultLessonId } from './lessons'
+import { adultLessons, type AdultLessonId } from './lessons'
 
 type Scores = Partial<Record<AdultLessonId, number>>
 
@@ -25,4 +25,26 @@ export function saveAdultScore(id: AdultLessonId, score: number) {
   const key = scoresKey()
   if (key) localStorage.setItem(key, JSON.stringify(next))
   else guestScores = next
+}
+
+/** Après la connexion, on ajoute au compte ce que l'invité vient de réussir. */
+export function keepGuestAdultScores() {
+  const scores = Object.entries(guestScores) as Array<[AdultLessonId, number]>
+  guestScores = {}
+  scores.forEach(([id, score]) => saveAdultScore(id, score))
+}
+
+const passScore = 2
+const isPassed = (scores: Scores, position: number) => (scores[adultLessons[position].id] ?? 0) >= passScore
+
+/** La première leçon est ouverte ; les autres s'ouvrent quand le quiz de la précédente est réussi. */
+export function isAdultLessonOpen(scores: Scores, position: number) {
+  return position <= 0 || scores[adultLessons[position].id] !== undefined || isPassed(scores, position - 1)
+}
+
+export const countPassedLessons = (scores: Scores) => adultLessons.filter((_, position) => isPassed(scores, position)).length
+
+/** La leçon à faire maintenant. */
+export function getCurrentAdultLesson(scores: Scores) {
+  return adultLessons.find((_, position) => !isPassed(scores, position)) ?? adultLessons[0]
 }

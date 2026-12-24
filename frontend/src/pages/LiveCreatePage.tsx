@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Icon3D } from '../components/Icon3D'
+import { AreaIcon } from '../components/AreaIcon'
 import { useLanguage } from '../contexts/LanguageContext'
 import { questionBank, type Audience, type BankQuestion } from '../data/adult/bank'
 import { forgetPlayer } from '../data/adult/players'
@@ -18,7 +18,7 @@ function PremiumGate() {
   const member = useMember()
   const [error, setError] = useState('')
   return <div className={`${card} mx-auto max-w-xl text-center`}>
-    <Icon3D name="lock" className="mx-auto text-8xl" />
+    <AreaIcon kids="lock" adults="lock" className="mx-auto text-8xl" />
     <h1 className="mt-3 text-2xl font-black text-navy-950 sm:text-3xl">{t.premiumTitle}</h1>
     <p className="mt-3 font-bold leading-7 text-navy-800">{t.premiumText}</p>
     <div className="mt-6">

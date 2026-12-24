@@ -3,24 +3,6 @@ import type { AdultLessonId, AdultLessonText } from './lessons'
 const q = (question: string, right: string, wrong1: string, wrong2: string, why: string): AdultLessonText['quiz'][number] => ({ question, answers: [right, wrong1, wrong2], why })
 
 export const en: Record<AdultLessonId, AdultLessonText> = {
-  movement: {
-    title: 'The Movement and the volunteer',
-    intro: 'Where organised first aid comes from, and what a volunteer commits to.',
-    blocks: [
-      { title: 'An idea born in 1859', steps: ['In Solferino, Henry Dunant saw thousands of wounded people without care and organised help with the locals.', 'In 1863, with four friends, he founded the committee that became the ICRC.', 'In 1901, he received the first Nobel Peace Prize.'] },
-      { title: 'The seven principles', steps: ['Humanity: relieve suffering and respect people.', 'Impartiality: help the most urgent cases first, without distinction.', 'Neutrality: do not take sides.', 'Independence, voluntary service, unity and universality.'] },
-      { title: 'The Tunisian Red Crescent', steps: ['It was founded on 7 October 1956 and supports the public authorities.', 'It is present in every governorate.', 'It works in rescue, health, social action and training.'] },
-      { title: 'The volunteer’s commitment', steps: ['Get trained before acting, and work as a team.', 'Respect people and keep what you see confidential.', 'Finish the mission you accepted, or give notice so someone can replace you.'] },
-    ],
-    never: ['Use the red cross or red crescent emblem without permission.', 'Use volunteering for personal, political or commercial gain.'],
-    remember: 'We help the person who is suffering, whoever they are.',
-    quiz: [
-      q('What event moved Henry Dunant to act?', 'The battle of Solferino', 'An earthquake', 'An epidemic', 'In 1859 he saw thousands of wounded people left without care in Solferino.'),
-      q('What does “impartiality” mean?', 'Helping by urgency, without distinction', 'Helping your relatives first', 'Helping adults only', 'Only the person’s suffering counts, not their origin or ideas.'),
-      q('When was the Tunisian Red Crescent founded?', 'In 1956', 'In 1901', 'In 1987', 'It was founded on 7 October 1956.'),
-      q('A volunteer cannot do a mission they accepted. What should they do?', 'Give notice at once so they can be replaced', 'Say nothing', 'Wait for the next mission', 'Accepting a mission is a commitment: you tell the person in charge.'),
-    ],
-  },
   risks: {
     title: 'Reducing risks',
     intro: 'In a disaster, rescue services can be overwhelmed. A prepared family protects itself better.',

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Écran large mais peu haut, comme un ordinateur portable. */
+@custom-variant short (@media (min-width: 640px) and (max-height: 860px));
+
 @theme {
   --color-navy-950: #061d42;
   --color-navy-900: #0b2b59;

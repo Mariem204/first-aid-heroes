@@ -38,6 +38,7 @@ db.exec(`
     id INTEGER PRIMARY KEY,
     author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     anonymous INTEGER NOT NULL DEFAULT 1,
+    audience TEXT NOT NULL DEFAULT 'adults', -- adults, kids
     chapter TEXT NOT NULL,
     situation TEXT NOT NULL,
     reaction TEXT NOT NULL,
@@ -46,6 +47,9 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 `)
+
+// Base créée avant les histoires des petits : on ajoute la colonne.
+if (!db.prepare('PRAGMA table_info(cases)').all().some(({ name }) => name === 'audience')) db.exec("ALTER TABLE cases ADD COLUMN audience TEXT NOT NULL DEFAULT 'adults'")
 
 export const normalizeEmail = (email) => String(email).trim().toLowerCase()
 

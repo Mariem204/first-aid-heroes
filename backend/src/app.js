@@ -66,8 +66,9 @@ const hostOnly = (context, code) => {
 }
 
 const publicUser = (user) => ({ email: user.email, name: user.name, role: user.role, premium: user.role === 'admin' ? 'active' : user.premium })
-const publicCase = (row) => ({ id: row.id, chapter: row.chapter, situation: row.situation, reaction: row.reaction, reply: row.reply, status: row.status, createdAt: row.created_at, author: row.anonymous ? null : row.name })
+const publicCase = (row) => ({ id: row.id, audience: row.audience, chapter: row.chapter, situation: row.situation, reaction: row.reaction, reply: row.reply, status: row.status, createdAt: row.created_at, author: row.anonymous ? null : row.name })
 const caseColumns = 'SELECT cases.*, users.name FROM cases JOIN users ON users.id = cases.author_id'
+const readAudience = (value) => (value === 'kids' ? 'kids' : 'adults')
 const unknownPassword = await hashPassword('aucun compte')
 
 // ---- Adresses de l'API ----
@@ -131,13 +132,16 @@ const routes = [
   ['DELETE', '/api/games/:code/players/:id', (context, code, id) => removePlayer(hostOnly(context, code), id)],
   ['DELETE', '/api/games/:code', (context, code) => { hostOnly(context, code); endGame(code) }],
 
-  ['GET', '/api/cases', () => db.prepare(`${caseColumns} WHERE status = 'published' ORDER BY cases.id DESC LIMIT 200`).all().map(publicCase)],
-  ['GET', '/api/cases/mine', (context) => db.prepare(`${caseColumns} WHERE author_id = ? ORDER BY cases.id DESC`).all(signedIn(context).id).map(publicCase)],
+  ['GET', '/api/cases', ({ query }) => db.prepare(`${caseColumns} WHERE status = 'published' AND audience = ? ORDER BY cases.id DESC LIMIT 200`).all(readAudience(query.get('audience'))).map(publicCase)],
+  ['GET', '/api/cases/mine', (context) => db.prepare(`${caseColumns} WHERE author_id = ? AND audience = ? ORDER BY cases.id DESC`).all(signedIn(context).id, readAudience(context.query.get('audience'))).map(publicCase)],
   ['POST', '/api/cases', (context) => {
     const user = signedIn(context)
     const { body } = context
     limit(`case:${user.id}`, 10, 60)
-    db.prepare('INSERT INTO cases (author_id, anonymous, chapter, situation, reaction) VALUES (?, ?, ?, ?, ?)').run(user.id, body.anonymous === false ? 0 : 1, text(body.chapter, 40), text(body.situation, 2000, 10), text(body.reaction, 2000, 3))
+    const audience = readAudience(body.audience)
+    // L'histoire d'un enfant est toujours publiée sans nom.
+    const isAnonymous = audience === 'kids' || body.anonymous !== false
+    db.prepare('INSERT INTO cases (author_id, audience, anonymous, chapter, situation, reaction) VALUES (?, ?, ?, ?, ?, ?)').run(user.id, audience, isAnonymous ? 1 : 0, text(body.chapter, 40), text(body.situation, 2000, 10), text(body.reaction, 2000, 3))
   }],
 
   ['GET', '/api/admin', (context) => {
@@ -196,13 +200,13 @@ async function sendSite(pathname, response) {
 export const createApp = () => createServer(async (request, response) => {
   const send = (status, data) => response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(data ?? {}))
   try {
-    const { pathname } = new URL(request.url, 'http://localhost')
+    const { pathname, searchParams: query } = new URL(request.url, 'http://localhost')
     if (!pathname.startsWith('/api/')) return await sendSite(pathname, response)
     for (const { method, pattern, handler } of routes) {
       const match = method === request.method && pattern.exec(pathname)
       if (!match) continue
       const token = request.headers.authorization?.replace(/^Bearer /, '')
-      const context = { token, user: token ? findSessionUser(token) : undefined, player: request.headers['x-player'], ip: request.socket.remoteAddress, body: method === 'GET' ? {} : await readBody(request) }
+      const context = { query, token, user: token ? findSessionUser(token) : undefined, player: request.headers['x-player'], ip: request.socket.remoteAddress, body: method === 'GET' ? {} : await readBody(request) }
       return send(200, await handler(context, ...match.slice(1)))
     }
     throw new HttpError(404, 'not_found')

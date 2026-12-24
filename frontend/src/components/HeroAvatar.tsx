@@ -26,5 +26,6 @@ export function HeroAvatar({ avatarId, outfit = {}, size = 'large', className = 
     <span className={`absolute left-[-35%] w-[170%] ${outfit.head ? 'top-[-4%]' : 'top-[-20%]'}`}>{images}</span>
   </span>
 
-  return <span className={`relative block aspect-[4/5] h-72 w-fit drop-shadow-[0_18px_16px_rgba(7,42,91,.28)] sm:h-96 ${className}`}>{images}</span>
+  // La largeur est écrite en clair : avec `w-fit`, Safari affiche l'image à sa taille d'origine.
+  return <span className={`relative block aspect-[4/5] w-[14.4rem] drop-shadow-[0_18px_16px_rgba(7,42,91,.28)] sm:w-[19.2rem] ${className}`}>{images}</span>
 }

@@ -21,7 +21,7 @@ export type HeroProfile = {
   /** Missions dont l'histoire a été regardée jusqu'au bout. */
   missions: string[]
   badges: string[]
-  /** Héros et accessoires achetés. */
+  /** Héros, accessoires et coloriages achetés. */
   owned: string[]
   outfit: Outfit
 }
@@ -106,7 +106,7 @@ export function getCoins(profile: HeroProfile) {
 
 export const ownsItem = (profile: HeroProfile, id: string) => getPrice(id) === 0 || profile.owned.includes(id)
 
-/** Achète un héros ou un accessoire et le met tout de suite. Renvoie false s'il manque des pièces. */
+/** Achète un coloriage, ou un héros ou un accessoire qu'on met tout de suite. Renvoie false s'il manque des pièces. */
 export function buyItem(id: string) {
   const profile = getHeroProfile()
   if (ownsItem(profile, id) || getCoins(profile) < getPrice(id)) return false

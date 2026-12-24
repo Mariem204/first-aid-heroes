@@ -3,6 +3,8 @@ import { MainLayout } from '../layouts/MainLayout'
 import { AboutPage } from '../pages/AboutPage'
 import { AdminPage } from '../pages/AdminPage'
 import { AdultHomePage } from '../pages/AdultHomePage'
+import { AdultLessonsPage } from '../pages/AdultLessonsPage'
+import { AdultQuizListPage } from '../pages/AdultQuizListPage'
 import { AdultLessonPage } from '../pages/AdultLessonPage'
 import { AdultQuizPage } from '../pages/AdultQuizPage'
 import { CasesPage } from '../pages/CasesPage'
@@ -42,12 +44,15 @@ export function AppRoutes() {
     <Route path="/profile" element={<ProfilePage />} />
     <Route path="/coloring-books" element={<ColoringPage />} />
     <Route path="/adults" element={<AdultHomePage />} />
-    <Route path="/adults/:id" element={<AdultLessonPage />} />
-    <Route path="/adults/:id/quiz" element={<AdultQuizPage />} />
+    <Route path="/adults/lessons" element={<AdultLessonsPage />} />
+    <Route path="/adults/lessons/:id" element={<AdultLessonPage />} />
+    <Route path="/adults/quiz" element={<AdultQuizListPage />} />
+    <Route path="/adults/quiz/:id" element={<AdultQuizPage />} />
     <Route path="/live" element={<LiveJoinPage />} />
     <Route path="/live/create" element={<LiveCreatePage />} />
     <Route path="/live/:code" element={<LiveGamePage />} />
-    <Route path="/cases" element={<CasesPage />} />
+    <Route path="/cases" element={<CasesPage key="adults" audience="adults" />} />
+    <Route path="/stories" element={<CasesPage key="kids" audience="kids" />} />
     <Route path="/admin" element={<AdminPage />} />
     <Route path="/dashboard" element={<PlaceholderPage name="dashboard" />} />
     <Route path="/about" element={<AboutPage />} />

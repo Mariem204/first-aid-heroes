@@ -1,3 +1,4 @@
+import { keepGuestAdultScores } from './adult/progress'
 import { ApiError, registerMember, signIn, signOut } from './api'
 import { emptyHeroProfile, loadProfile, mergeProgress, notifyProfileChange, storeProfile, takeGuestProfile, type HeroProfile } from './user'
 
@@ -33,6 +34,7 @@ function openAccount(id: string, details: Partial<HeroProfile> = {}) {
   const saved = loadProfile(id) ?? { ...emptyHeroProfile, ...details }
   storeProfile(id, mergeProgress(saved, takeGuestProfile()))
   localStorage.setItem('first-aid-account', id)
+  keepGuestAdultScores()
   notifyProfileChange()
 }
 

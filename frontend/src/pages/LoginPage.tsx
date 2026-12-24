@@ -1,14 +1,17 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { HeroAvatar } from '../components/HeroAvatar'
+import { CreditedPhoto } from '../components/CreditedPhoto'
 import { Icon3D } from '../components/Icon3D'
 import { useLanguage } from '../contexts/LanguageContext'
 import { demoAccount, logIn } from '../data/account'
+import { useIsAdultArea } from '../utils/area'
 
 export function LoginPage() {
   const { text, page } = useLanguage()
   const navigate = useNavigate()
   const from: unknown = useLocation().state?.from
+  const isAdult = useIsAdultArea()
   const [email, setEmail] = useState(demoAccount.email)
   const [password, setPassword] = useState(demoAccount.password)
   const [message, setMessage] = useState('')
@@ -20,19 +23,19 @@ export function LoginPage() {
       setMessage(result === 'wrong' ? page.login.wrong : page.login.tooMany)
       return
     }
-    navigate(typeof from === 'string' ? from : '/missions')
+    navigate(typeof from === 'string' ? from : isAdult ? '/adults' : '/missions')
   }
 
   return <main className="min-h-[calc(100vh-72px)] bg-[linear-gradient(135deg,#edf8ff_0%,#f7fbff_56%,#dff3ff_100%)] px-4 py-12 sm:px-6 sm:py-16">
     <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
       <div className="hidden lg:block">
-        <div className="relative mx-auto flex h-[430px] max-w-md items-end justify-center overflow-hidden rounded-[42px] bg-[radial-gradient(circle_at_50%_18%,#ffffff_0%,#c8efff_46%,#8dca8a_47%,#5ca260_100%)] shadow-[0_24px_50px_rgba(18,74,118,.16)]">
+        {isAdult ? <CreditedPhoto id="asleep" /> : <div className="relative mx-auto flex h-[430px] max-w-md items-end justify-center overflow-hidden rounded-[42px] bg-[radial-gradient(circle_at_50%_18%,#ffffff_0%,#c8efff_46%,#8dca8a_47%,#5ca260_100%)] shadow-[0_24px_50px_rgba(18,74,118,.16)]">
           <Icon3D name="heart" className="absolute left-12 top-12 text-7xl" />
           <Icon3D name="star" className="absolute right-12 top-16 text-7xl" />
           <Icon3D name="bandage" className="absolute bottom-24 left-6 text-7xl" />
           <Icon3D name="shield" className="absolute bottom-24 right-6 text-7xl" />
           <HeroAvatar avatarId="hero-girl" className="relative mb-4" />
-        </div>
+        </div>}
       </div>
 
       <section className="mx-auto w-full max-w-lg rounded-[32px] bg-white p-6 shadow-[0_20px_45px_rgba(18,74,118,.12)] ring-1 ring-sky-100 sm:p-10">

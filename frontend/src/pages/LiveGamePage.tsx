@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { Icon3D } from '../components/Icon3D'
+import { AreaIcon } from '../components/AreaIcon'
 import { useLanguage } from '../contexts/LanguageContext'
 import { getPlayer } from '../data/adult/players'
 import { adultPage, card, errorBox, lightButton, mainButton } from '../data/adult/styles'
@@ -50,7 +50,7 @@ function Lobby({ game, isHost, onKick }: { game: LiveGame; isHost: boolean; onKi
         <a href={`https://wa.me/?text=${encodeURIComponent(`${t.shareText} ${game.code} : ${url}`)}`} target="_blank" rel="noreferrer" className={lightButton}>{t.whatsapp}</a>
         <button type="button" onClick={() => navigator.clipboard?.writeText(url).then(() => setIsCopied(true), () => undefined)} className={lightButton}>{isCopied ? t.copied : t.copy}</button>
       </div>
-    </div> : <div className={`${card} text-center`}><Icon3D name="rocket" className="mx-auto text-8xl" /><p className="mt-2 text-2xl font-black text-navy-950">{game.me?.name}</p><p className="mt-1 font-bold text-navy-800">{t.waitStart}</p></div>}
+    </div> : <div className={`${card} text-center`}><AreaIcon kids="rocket" adults="people" className="mx-auto text-8xl" /><p className="mt-2 text-2xl font-black text-navy-950">{game.me?.name}</p><p className="mt-1 font-bold text-navy-800">{t.waitStart}</p></div>}
     <div className={`${card} mt-5`}><h2 className="font-black text-navy-950">{game.players.length > 0 ? <>{game.players.length} {t.players}</> : t.waiting}</h2><ul className="mt-3 flex flex-wrap gap-2">{game.players.map((player) => <li key={player.id} className="flex items-center gap-2 rounded-full bg-sky-100 px-4 py-2 font-black text-navy-950">{player.name}{isHost && <button type="button" aria-label={`${t.kick} ${player.name}`} title={t.kick} onClick={() => onKick(player.id)} className="text-red-700">✕</button>}</li>)}</ul></div>
   </>
 }
@@ -70,7 +70,7 @@ function Question({ game, onAnswer }: { game: LiveGame; onAnswer?: (answer: numb
     <div className="mt-6 grid gap-3 sm:grid-cols-2">{question.answers.map((answer, index) => {
       const isDim = isReveal ? index !== question.correct : me && me.answer !== null && me.answer !== index
       const style = { background: answerColors[index] }
-      const content = <><span className="flex-1">{answer[language]}</span>{isReveal && <span className="flex items-center gap-2"><bdi>{question.counts?.[index]}</bdi>{index === question.correct && <Icon3D name="check" className="text-3xl" />}</span>}{!isReveal && me?.answer === index && <Icon3D name="check" className="text-3xl" />}</>
+      const content = <><span className="flex-1">{answer[language]}</span>{isReveal && <span className="flex items-center gap-2"><bdi>{question.counts?.[index]}</bdi>{index === question.correct && <AreaIcon kids="check" adults="check" className="text-3xl" />}</span>}{!isReveal && me?.answer === index && <AreaIcon kids="check" adults="check" className="text-3xl" />}</>
       const look = `flex min-h-20 items-center gap-3 rounded-2xl p-4 text-start text-lg font-black leading-snug text-white transition ${isDim ? 'opacity-40' : ''}`
       return onAnswer ? <button key={index} type="button" disabled={!canAnswer} onClick={() => onAnswer(index)} className={look} style={style}>{content}</button> : <div key={index} className={look} style={style}>{content}</div>
     })}</div>
@@ -82,7 +82,7 @@ function Ranking({ game }: { game: LiveGame }) {
   const { language } = useLanguage()
   const t = adultTexts[language].live
   const isEnd = game.phase === 'end'
-  return <section className={`${card} mt-5`}><h2 className="flex items-center gap-3 text-xl font-black text-navy-950">{isEnd && <Icon3D name="trophy" className="text-6xl" />}{isEnd ? t.end : t.watch}</h2><ol className="mt-3 space-y-2">{game.players.slice(0, isEnd ? 100 : 5).map((player) => <li key={player.id} className={`flex items-center gap-3 rounded-2xl px-4 py-3 font-black text-navy-950 ${player.id === game.me?.id ? 'bg-yellow-200' : player.rank === 1 ? 'bg-yellow-50' : 'bg-sky-50'}`}><span className="w-8 text-xl text-hero-red">{player.rank}</span><span className="flex-1 break-words">{player.name}</span><span><bdi>{player.score}</bdi> {t.points}</span></li>)}</ol></section>
+  return <section className={`${card} mt-5`}><h2 className="flex items-center gap-3 text-xl font-black text-navy-950">{isEnd && <AreaIcon kids="trophy" adults="trophy" className="text-6xl" />}{isEnd ? t.end : t.watch}</h2><ol className="mt-3 space-y-2">{game.players.slice(0, isEnd ? 100 : 5).map((player) => <li key={player.id} className={`flex items-center gap-3 rounded-2xl px-4 py-3 font-black text-navy-950 ${player.id === game.me?.id ? 'bg-yellow-200' : player.rank === 1 ? 'bg-yellow-50' : 'bg-sky-50'}`}><span className="w-8 text-xl text-hero-red">{player.rank}</span><span className="flex-1 break-words">{player.name}</span><span><bdi>{player.score}</bdi> {t.points}</span></li>)}</ol></section>
 }
 
 export function LiveGamePage() {

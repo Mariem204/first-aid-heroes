@@ -4,7 +4,7 @@ import type { Language } from './i18n'
 export type Member = { email: string; name: string; role: 'user' | 'admin'; premium: 'none' | 'requested' | 'active' }
 export type Translated = Record<Language, string>
 export type LiveQuestion = { question: Translated; answers: Translated[]; why: Translated }
-export type VisitorCase = { id: number; chapter: string; situation: string; reaction: string; reply: string; status: 'pending' | 'published' | 'hidden'; createdAt: string; author: string | null }
+export type VisitorCase = { id: number; audience: 'kids' | 'adults'; chapter: string; situation: string; reaction: string; reply: string; status: 'pending' | 'published' | 'hidden'; createdAt: string; author: string | null }
 export type LiveGame = {
   code: string
   title: string
